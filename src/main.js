@@ -1,12 +1,13 @@
 import { connectHero } from './cinematic.js';
 import { connectPublic } from './public-editorial.js';
+import { connectWorkspace } from './workspace.js';
 import './styles.css';
 import { cells, localDate, productById, sites } from './data.ts';
 import { addCart, advance, assignTruck, checkout, estimate, inventory, priceFor, purchase, quote, receivePurchase, repeatOrder, setCart } from './domain.ts';
 import { localRepository, mutate, storageKey } from './store.ts';
 import { calculator, calculatorResult, cart, cartQuote, catalog, catalogResults, home, information, publicShell } from './commerce.js';
 import { analytics, controlShell, inventoryResults, inventoryView, logistics, orderResults, ordersView, overview, purchases, warehouse, warehouseCell, warehouseMap } from './control.js';
-import { businessCalendar, businessCatalog, businessOrders, businessOverview, businessShell, objectsView } from './business.js';
+import { businessCalendar, businessCatalog, businessOrderResults, businessOrders, businessOverview, businessShell, objectsView } from './business.js';
 import { empty, heading, link, money, number, safe } from './ui.js';
 
 const app = document.querySelector('#app');
@@ -16,6 +17,7 @@ const freshCheckout = () => ({ method: 'delivery', address: '', date: localDate(
 const forms = { commerce: freshCheckout(), business: freshCheckout() };
 const catalogFilters = { category: '', query: '', available: '', sort: 'name' };
 const orderFilters = { query: '', status: '', sort: 'recent' };
+const businessFilters = { query: '', status: '', site: '', channel: 'business' };
 const stockFilters = { query: '', mode: '' };
 const selection = { cell: 'B-02', zone: '', query: '' };
 let calc = { id: 'BLK-500', length: 10, height: 3, thickness: .3, openings: 3, margin: 5, dimensions: [600,300,200] };
@@ -80,7 +82,7 @@ function render(navigate = false) {
     app.innerHTML = controlShell(Object.hasOwn(views, route.page) ? views[route.page]() : missing(), route.page);
   } else if (route.mode === 'business') {
     const site = sites.find(item => item.id === route.params.get('id'));
-    const views = { '': () => businessOverview(state), objects: () => objectsView(state, site), orders: () => businessOrders(state, order),
+    const views = { '': () => businessOverview(state), objects: () => objectsView(state, site), orders: () => businessOrders(state, order, businessFilters, route.params.get('created') === '1'),
       catalog: () => businessCatalog(state, forms.business.site), calendar: () => businessCalendar(state), cart: () => cart(state,'business',forms.business,true) };
     app.innerHTML = businessShell(Object.hasOwn(views, route.page) ? views[route.page]() : missing(),route.page,state);
   } else {
@@ -97,7 +99,8 @@ function render(navigate = false) {
   });
   const disposeHero = connectHero();
   const disposePublic = connectPublic();
-  cleanup = () => { disposeHero(); disposePublic(); };
+  const disposeWorkspace = connectWorkspace();
+  cleanup = () => { disposeHero(); disposePublic(); disposeWorkspace(); };
   const headingText = app.querySelector('h1')?.innerText?.trim().replace(/\s+/g,' ');
   document.title = (headingText ? headingText + ' — ' : '') + 'Промрезерв';
   if (navigate) {
@@ -120,6 +123,7 @@ function filter(form) {
   const state = repository.read();
   switch (form.dataset.form) {
     case 'catalog': Object.assign(catalogFilters, values); document.querySelector('#catalog-results').innerHTML = catalogResults(state,catalogFilters); return true;
+    case 'business-orders': Object.assign(businessFilters, values); document.querySelector('#business-order-results').innerHTML = businessOrderResults(state,businessFilters); return true;
     case 'orders': Object.assign(orderFilters, values); document.querySelector('#order-results').innerHTML = orderResults(state,orderFilters); return true;
     case 'stock': Object.assign(stockFilters, values); document.querySelector('#stock-results').innerHTML = inventoryResults(state,stockFilters); return true;
     case 'warehouse': Object.assign(selection, values); document.querySelector('#map-results').innerHTML = warehouseMap(state,selection); return true;
@@ -258,7 +262,8 @@ app.addEventListener('submit', async event => {
       updateQuote(form);
       form.querySelector('button').disabled = true;
       const order = await command(state => checkout(state, { channel: channel(), ...forms[channel()] }));
-      go('success?id='+encodeURIComponent(order.id));
+      const receipt = order.channel === 'business' ? 'business/orders?created=1&id=' : 'success?id=';
+      go(receipt+encodeURIComponent(order.id));
       tell('Демонстрационный заказ оформлен.');
     }
     if (kind === 'truck') {

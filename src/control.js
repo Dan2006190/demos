@@ -1,6 +1,7 @@
 import { cells, fleet, localDate, productById, products, sites, zoneCapacity, zones } from './data.ts';
-import { metrics, positionStock, states, stock, truckBusy } from './domain.ts';
-import { badge, btn, date, demo, empty, heading, icon, label, link, logo, money, number, option, row, safe, searchField, table } from './ui.js';
+import { metrics, positionStock, states, truckBusy } from './domain.ts';
+import { deliveryDate, orderProgress, workspace } from './workspace.js';
+import { badge, btn, date, empty, heading, icon, label, link, money, number, option, row, safe, searchField, table } from './ui.js';
 
 export const orderBadge = order => badge(states[order.status], {
   new: 'info', reserved: 'warn', picking: 'warn', ready: 'good', transit: 'info', complete: 'good', cancelled: 'bad'
@@ -12,14 +13,10 @@ export const controlPages = [
 ];
 const hrefControl = slug => 'control' + (slug ? '/' + slug : '');
 export function controlShell(view, page) {
-  return `<div class="workspace control">
-    <aside class="workspace-sidebar"><div class="workspace-brand">${logo('ПРОМРЕЗЕРВ','СИСТЕМА УПРАВЛЕНИЯ')}</div>
-    <p class="side-label">Рабочее пространство</p>
-    <nav aria-label="Разделы управления">${controlPages.map(([slug, name, glyph]) => `<a href="#/${hrefControl(slug)}" ${page === slug ? 'aria-current="page"' : ''}>${icon(glyph, 18)}${name}</a>`).join('')}</nav>
-    <div class="sidebar-bottom"><a href="#/business">Кабинет B2B</a><a href="#/">Публичный магазин</a>${btn('Сбросить демонстрацию','reset','','subtle')}</div></aside>
-    <div class="workspace-main"><div class="workspace-top"><span><span class="top-breadcrumb">Промрезерв</span> <b>${controlPages.find(item => item[0] === page)?.[1] ?? ''}</b></span>${demo}</div>
-    <main id="content" class="workspace-content" tabindex="-1">${view}</main></div>
-  </div>`;
+  return workspace(view, {
+    mode: 'control', title: 'Система управления', page, links: controlPages,
+    secondary: `<a href="#/business">Кабинет B2B</a><a href="#/">Публичный сайт</a>${btn('Сбросить демонстрацию','reset','','subtle')}`
+  });
 }
 const kpi = (title, value, note, glyph) => `<article class="kpi"><div>${title}${icon(glyph,18)}</div><strong>${value}</strong><span>${note}</span></article>`;
 function chart(m) {
@@ -50,10 +47,10 @@ export function overview(state) {
     ${kpi('Выручка от отгрузок', money(m.revenue), number(m.shipped.length, 0) + ' отгруженных заказов', 'truck')}
     ${kpi('Активные заказы',number(m.active.length, 0),'В работе и ожидают решения','list')}
     ${kpi('Стоимость запасов',money(m.inventoryValue),'По демосебестоимости','box')}</div>
-    <div class="dashboard-grid">
+    <div class="dashboard-grid control-overview-grid">
       <section class="panel"><div class="panel-title"><div><h2>Динамика заказов</h2><p>Стоимость материалов, ₽ · 3 дня на столбец</p></div><b class="chart-key"><i></i> Заказы</b></div>${chart(m)}</section>
-      <section class="panel"><div class="panel-title"><div><h2>Требуют внимания</h2><p>По состоянию на сейчас</p></div></div>
-      <div class="attention">${[['Ниже складского порога','Открыть остатки','stock'],['Ожидают подтверждения','Открыть заказы','orders?status=new'],['Готовы без транспорта','Открыть логистику','logistics']].map(([title, detail, path], index) => `<a href="#/control/${path}"><b class="attention-num">${attention[index]}</b><span><b>${title}</b><small>${detail}</small></span>${icon('arrow',17)}</a>`).join('')}</div></section>
+      <section class="panel attention-panel"><div class="panel-title"><div><h2>Требуют внимания</h2><p>По состоянию на сейчас</p></div></div>
+      <div class="attention">${[['Ниже складского порога','Открыть остатки','stock'],['Ожидают подтверждения','Открыть заказы','orders?status=new'],['Готовы без транспорта','Открыть логистику','logistics?status=ready']].map(([title, detail, path], index) => `<a href="#/control/${path}"><b class="attention-num">${attention[index]}</b><span><b>${title}</b><small>${detail}</small></span>${icon('arrow',17)}</a>`).join('')}</div></section>
     </div>
     <div class="micro-kpis"><span>Загрузка склада <b>${number(m.load * 100)}%</b></span><span>Оборачиваемость <b>${number(m.turnover, 2)}×</b></span><span>Без отгрузок <b>${m.stagnant.length}</b></span><span>Доставки в пути <b>${m.deliveries}</b></span></div>
     <section class="panel"><div class="panel-title"><h2>Последние заказы</h2>${link('control/orders','Все заказы','secondary')}</div>${orderTable(state.orders.slice(0, 5))}</section>`;
@@ -64,7 +61,7 @@ export function ordersView(state, filters, selected) {
    <form class="filters" data-form="orders">${searchField('query',filters.query,'Номер, объект или адрес')}
    ${label('Статус', `<select name="status">${option('','Все статусы',filters.status)}${Object.entries(states).map(([id,name]) => option(id,name,filters.status)).join('')}</select>`)}
    ${label('Сортировка', `<select name="sort">${option('recent','Сначала новые',filters.sort)}${option('old','Сначала старые',filters.sort)}${option('sum','По сумме',filters.sort)}${option('date','По дате поставки',filters.sort)}</select>`)}</form>
-   <div class="${selected ? 'context-grid' : ''}"><section class="panel" id="order-results">${orderResults(state, filters)}</section>${selected ? orderDetail(state, selected) : ''}</div>`;
+   <div class="${selected ? 'context-grid control-selected' : ''}"><section class="panel" id="order-results">${orderResults(state, filters)}</section>${selected ? orderDetail(state, selected) : ''}</div>`;
 }
 export function orderResults(state, filters) {
   const query = filters.query.trim().toLowerCase();
@@ -87,7 +84,7 @@ export function orderDetail(state, order) {
   const canCancel = ['new','reserved','picking','ready'].includes(order.status);
   const truck = fleet.find(item => item.id === order.truck);
   return `<aside class="panel detail"><div class="panel-title"><div><p class="eyebrow">${safe(orderSite(order))}</p><h2>${safe(order.id)}</h2></div><a href="#/control/orders" aria-label="Закрыть карточку">${icon('close')}</a></div>
-    ${orderBadge(order)}<dl class="facts-list"><div><dt>Получение</dt><dd>${order.method === 'pickup' ? 'Самовывоз' : 'Доставка'}</dd></div><div><dt>Дата</dt><dd>${date(order.date)}</dd></div>
+    ${orderBadge(order)}${orderProgress(order)}<dl class="facts-list"><div><dt>Получение</dt><dd>${order.method === 'pickup' ? 'Самовывоз' : 'Доставка'}</dd></div><div><dt>Дата</dt><dd>${date(order.date)}</dd></div>
     <div><dt>Адрес</dt><dd>${safe(order.address)}</dd></div><div><dt>Груз</dt><dd>${number(order.kg)} кг</dd></div><div><dt>Итого</dt><dd>${money(order.cost + order.freight)}</dd></div></dl>
     <h3>Материалы</h3>${order.lines.map(line => `<div class="detail-line"><span>${productById(line.id).name}</span><b>${number(line.qty)} ${productById(line.id).unit}</b></div>`).join('')}
     ${order.allocations.length ? `<h3>Задание склада</h3>${order.allocations.map(item => `<div class="detail-line"><a class="inline-link mono" href="#/control/warehouse?cell=${item.cell}&q=${item.id}">${item.cell} · ${item.id}</a><b>${number(item.qty)} ${productById(item.id).unit}</b></div>`).join('')}` : ''}
@@ -133,7 +130,7 @@ function movementTable(movements) {
 
 export function warehouse(state, selection) {
   return `${heading('Управление складом','Карта склада','Условная схема. Выберите зону, ячейку или введите артикул.')}
-    <div class="warehouse-grid"><section class="panel map-panel"><div class="panel-title"><div><h2>Демонстрационная база</h2><p>9 ячеек · 3 зоны</p></div></div>
+    <div class="warehouse-grid"><section class="panel map-panel"><div class="panel-title"><div><h2>Демонстрационная база</h2><p>${cells.length} ячеек · ${zones.length} зоны</p></div></div>
       <form class="map-filters filters" data-form="warehouse">${searchField('query',selection.query,'Поиск по товару или SKU')}
       ${label('Зона',`<select name="zone">${option('','Все зоны',selection.zone)}${zones.map(zone => option(zone.id,zone.id + ' · ' + zone.name,selection.zone)).join('')}</select>`)}</form>
       <div id="map-results">${warehouseMap(state,selection)}</div></section>
@@ -150,17 +147,23 @@ export function warehouse(state, selection) {
     <section class="panel section-gap"><div class="panel-title"><h2>Последние операции</h2></div>${movementTable(state.movements.slice(0,8))}</section>`;
 }
 export function warehouseMap(state, selection) {
-  const q = selection.query.trim().toLowerCase();
-  return `<div class="iso-map"><div class="iso-grid">${cells.map((cell, index) => {
-    const zone = zones[Math.floor(index / 3)];
-    const items = state.positions.filter(pos => pos.cell === cell && pos.qty > 0);
-    const match = !q || items.some(pos => `${pos.id} ${productById(pos.id).name}`.toLowerCase().includes(q)) || cell.toLowerCase().includes(q);
-    const visible = (!selection.zone || selection.zone === zone.id) && match;
-    const kg = items.reduce((sum,pos) => sum + pos.qty * productById(pos.id).kg,0);
-    const fill = Math.round(kg / zone.capacitiesKg[index % 3] * 100);
-    return `<button type="button" class="iso-cell ${visible ? '' : 'dimmed'} ${cell === selection.cell ? 'selected' : ''} ${fill > 100 ? 'overload' : ''}" data-action="cell" data-id="${cell}" aria-pressed="${cell === selection.cell}" aria-label="Ячейка ${cell}, загрузка ${fill}%${fill > 100 ? ', превышение вместимости' : ''}">
-      <svg viewBox="0 0 124 86" aria-hidden="true"><path class="iso-face" d="M3 32 62 4l59 28-59 31z"/><path class="iso-left" d="M3 32v19l59 31V63z"/><path class="iso-right" d="m62 63 59-31v19L62 82z"/><path class="iso-lines" d="M32 18l60 29M32 47l60-29"/><text x="62" y="40" text-anchor="middle">${cell}</text></svg><span>${fill}%</span></button>`;
-  }).join('')}</div><div class="iso-legend"><span><i></i> Выбранная ячейка</span><span>Загрузка по массе</span></div></div>`;
+  const query = selection.query.trim().toLowerCase();
+  return `<div class="stock-map">${zones.map(zone => `<section class="stock-zone" aria-label="${zone.name}">
+    <h3><span class="mono">${zone.id}</span> ${zone.name}</h3>
+    <div class="stock-cells">${zone.cells.map((cell, index) => {
+      const items = state.positions.filter(pos => pos.cell === cell && pos.qty > 0);
+      const visible = (!selection.zone || selection.zone === zone.id) &&
+        (!query || cell.toLowerCase().includes(query) || items.some(pos => `${pos.id} ${productById(pos.id).name}`.toLowerCase().includes(query)));
+      const kg = items.reduce((sum,pos) => sum + pos.qty * productById(pos.id).kg,0);
+      const fill = Math.round(kg / zone.capacitiesKg[index] * 100);
+      return `<button type="button" class="iso-cell ${visible ? '' : 'dimmed'} ${cell === selection.cell ? 'selected' : ''} ${fill > 100 ? 'overload' : ''}"
+        data-action="cell" data-id="${cell}" aria-pressed="${cell === selection.cell}" aria-label="Ячейка ${cell}, загрузка ${fill}%${fill > 100 ? ', превышение вместимости' : ''}">
+        <span class="stock-cell-head"><b class="mono">${cell}</b><span>${fill}%</span></span>
+        <span class="stock-fill" aria-hidden="true"><i style="--fill:${Math.min(fill,100)}%"></i></span>
+        <span class="stock-cell-meta">${items.length ? number(kg / 1000, 2) + ' т' : 'Свободна'}</span>
+      </button>`;
+    }).join('')}</div></section>`).join('')}
+    <p class="muted">Загрузка по массе от вместимости ячейки</p></div>`;
 }
 export function warehouseCell(state, selection) {
   const cell = selection.cell;
@@ -211,11 +214,13 @@ export function analytics(state) {
 }
 
 function routeMap(order) {
-  return `<div class="route-map"><svg viewBox="0 0 400 205" role="img" aria-label="Условная схема маршрута от склада до объекта">
-  <path class="map-road" d="M-15 80 165 80 215 28 440 28 M10 180 145 180 220 130 415 130 M60 15v55l70 70v72m202-207v62l-52 57v85m-75-205v175m-235-28h500"/>
-  <path class="map-trail" d="M75 151h82l55-61h61l44-45"/><circle cx="75" cy="151" r="6"/><circle cx="317" cy="45" r="6"/>
-  <text x="72" y="174">БАЗА</text><text x="309" y="69">ОБЪЕКТ</text></svg>
-  <div class="map-caption"><span>${order ? date(order.date) + ' · ' + number(order.distance) + ' км' : 'Склад → объект'}</span><span>Схема без GPS</span></div></div>`;
+  if (!order) return empty('Выберите доставку из очереди.');
+  const truck = fleet.find(item => item.id === order.truck);
+  return `<dl class="dispatch-route">
+    <div><dt>Отправление</dt><dd>Демонстрационная база</dd></div>
+    <div><dt>Транспорт</dt><dd>${truck ? safe(truck.name) : 'Не назначен'} · ${number(order.kg)} кг</dd></div>
+    <div><dt>Место получения</dt><dd>${safe(order.address)}</dd></div>
+  </dl><p class="muted dispatch-distance">${deliveryDate(order)} · ${number(order.distance)} км по заказу</p>`;
 }
 export function logistics(state, selected, status) {
   const delivery = state.orders.filter(order => order.method === 'delivery' && !['cancelled','complete'].includes(order.status));
@@ -232,7 +237,7 @@ export function logistics(state, selected, status) {
       `<a class="table-link mono" href="#/control/logistics?id=${encodeURIComponent(order.id)}&status=${encodeURIComponent(status)}">${safe(order.id)}</a><br><span class="muted">${safe(orderSite(order))}</span>`,date(order.date),number(order.kg)+' кг',orderBadge(order)
     ])),'Очередь доставок') : empty('Нет доставок в выбранном статусе.')}
     </section><section class="panel detail"><div class="panel-title"><div><p class="eyebrow">Карточка доставки</p><h2>${current ? safe(current.id) : 'Рейс не выбран'}</h2></div></div>
-    ${routeMap(current)}${current ? `<p class="route-address">${icon('pin',17)}${safe(current.address)}</p>${orderBadge(current)}
+    ${routeMap(current)}${current ? `${orderBadge(current)}
     ${current.status === 'ready' ? truckForm(state,current) : '<p class="muted">Транспорт назначается после комплектации.</p>'}
     ${link('control/orders?id='+encodeURIComponent(current.id),'Открыть заказ','secondary')}` : ''}</section></div>
     <section class="panel section-gap"><div class="panel-title"><h2>График поставок</h2></div>

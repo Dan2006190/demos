@@ -41,13 +41,13 @@ function footer() {
 export function home() {
   return `${cinematicHero()}
     <div class="cinematic-bridge">${assortment()}</div>
+    ${filmStory('warehouse')}
     <section class="site-figures" aria-label="Промрезерв в цифрах"><dl class="wide">
       <div><dt>Поставки по региону</dt><dd>${masked(['С 2008'])}</dd></div>
       <div><dt>Складские площади</dt><dd>${masked(['7 000+ м²'], true)}</dd></div>
       <div><dt>Доставка на стройплощадку</dt><dd>${masked(['Свой автопарк'])}</dd></div>
     </dl></section>
-    ${filmStory('warehouse')}
-    <section class="wide estimate-invite"><div><p class="eyebrow">Планирование закупки</p>
+    <section class="wide estimate-invite home-estimate"><div><p class="eyebrow">Планирование закупки</p>
       <h2>${masked(['Сколько материала', 'нужно на объект?'])}</h2></div>
       <div><p>Введите размеры кладки и проёмов. Калькулятор покажет количество, массу и стоимость партии.</p>${link('calculator', 'Калькулятор кладки', 'primary', 'calc')}</div>
     </section>
