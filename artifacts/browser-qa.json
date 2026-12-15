@@ -1,0 +1,319 @@
+{
+  "browser": "158.0.8127.109",
+  "responsive": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "home",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "catalog",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "calculator",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "cart",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "business",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "business/catalog",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control/orders",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control/stock",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control/warehouse",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control/purchases",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control/logistics",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "path": "control/analytics",
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "home",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "catalog",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "calculator",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "cart",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "business",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "business/catalog",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control/orders",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control/stock",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control/warehouse",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control/purchases",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control/logistics",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "path": "control/analytics",
+      "scrollWidth": 1440
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "home",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "catalog",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "calculator",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "cart",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "business",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "business/catalog",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control/orders",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control/stock",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control/warehouse",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control/purchases",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control/logistics",
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "path": "control/analytics",
+      "scrollWidth": 768
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "home",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "catalog",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "calculator",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "cart",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "business",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "business/catalog",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control/orders",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control/stock",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control/warehouse",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control/purchases",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control/logistics",
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "path": "control/analytics",
+      "scrollWidth": 390
+    }
+  ],
+  "consoleErrorsBeforeFaultInjection": 0,
+  "steps": "checkout → reserve → pick → assign → ship → complete, B2B checkout, CSV, reload, cancel, reset, media failure, reduced motion"
+}
