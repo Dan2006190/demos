@@ -64,15 +64,17 @@ export function filmStory(name, showAction = true) {
   const asset = '/assets/production/' + name;
   return `<section class="film-story film-${name}" aria-label="${story.label}" data-film>
     <div class="film-scene" aria-hidden="true" style="--film-still:url('${asset}.webp')">
-      <video muted playsinline loop preload="none" data-src="${asset}.mp4" aria-hidden="true"></video>
+      <video id="film-${name}-video" muted playsinline loop preload="none" data-src="${asset}.mp4" aria-hidden="true"></video>
     </div>
     <div class="wide film-content">
       <div class="film-heading"><p class="eyebrow">${story.label}</p><h2>${masked(story.title)}</h2></div>
       <ol class="film-steps" data-reveal>${story.steps.map(([title, text], i) => `
         <li class="sequence-item" style="--delay:${i * 105}ms"><span class="film-step-number">0${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
-      <div class="film-actions">${showAction ? link(...story.action, 'primary', 'arrow') : ''}
-        <button class="btn film-toggle" type="button" hidden>Пауза видео</button></div>
+      ${showAction ? `<div class="film-actions">${link(...story.action, 'primary', 'arrow')}</div>` : ''}
     </div>
+    <button class="film-toggle" type="button" aria-label="Воспроизвести видео" aria-controls="film-${name}-video" hidden>
+      <span class="film-play-icon">${icon('play', 18)}</span><span class="film-pause-icon">${icon('pause', 18)}</span>
+    </button>
   </section>`;
 }
 
@@ -216,9 +218,16 @@ export function connectPublic() {
   for (const section of root.querySelectorAll('[data-film]')) {
     const video = section.querySelector('video');
     const toggle = section.querySelector('.film-toggle');
+    video.controls = false;
     const steps = [...section.querySelectorAll('.film-steps li')];
     const film = { visible: false, paused: false, sync };
     films.set(section, film);
+
+    function updatePlayback() {
+      const playing = !video.paused && !video.ended;
+      toggle.classList.toggle('is-active', playing);
+      toggle.setAttribute('aria-label', playing ? 'Пауза видео' : 'Воспроизвести видео');
+    }
 
     function sync() {
       toggle.hidden = motion.matches || Boolean(navigator.connection?.saveData) || Boolean(video.error);
@@ -227,20 +236,18 @@ export function connectPublic() {
         return;
       }
       if (!video.hasAttribute('src')) video.src = video.dataset.src;
-      video.play().catch(() => {
-        if (film.visible && !video.error && !toggle.hidden) toggle.textContent = 'Воспроизвести видео';
-      });
+      video.play().catch(updatePlayback);
     }
 
     toggle.addEventListener('click', () => {
       film.paused = !video.paused;
-      toggle.textContent = film.paused ? 'Воспроизвести видео' : 'Пауза видео';
       sync();
     }, { signal });
     video.addEventListener('playing', () => {
       section.classList.add('is-playing');
-      toggle.textContent = 'Пауза видео';
+      updatePlayback();
     }, { signal });
+    video.addEventListener('pause', updatePlayback, { signal });
     video.addEventListener('error', () => {
       section.classList.remove('is-playing');
       toggle.hidden = true;

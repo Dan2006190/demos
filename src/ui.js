@@ -3,6 +3,8 @@ export const number = (value, max = 1) => new Intl.NumberFormat('ru-RU', { maxim
 export const date = value => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(new Date(value.slice(0, 10) + 'T12:00:00'));
 export const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const icons = {
+  play: '<path fill="currentColor" stroke="none" d="M8 5.5v13l10-6.5z"/>',
+  pause: '<path fill="currentColor" stroke="none" d="M7 5h3v14H7zm7 0h3v14h-3z"/>',
   box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4V7zm0 0l9 4 9-4m-9 4v10m-5-16l10 4"/>',
   cart: '<path d="M3 4h3l2 11h11l2-8H7"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/>',
   truck: '<path d="M2 5h13v13H2zm13 5h4l3 4v4h-7"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/>',
