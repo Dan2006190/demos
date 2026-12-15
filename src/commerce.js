@@ -1,5 +1,5 @@
 import { cinematicHero } from './cinematic.js';
-import { assortment, contactBlock, filmStory, masked } from './public-editorial.js';
+import { assortment, commercialStory, contactBlock, filmStory, packingStory } from './public-editorial.js';
 import { localDate, productById, products, sites } from './data.ts';
 import { priceFor, quote, stock } from './domain.ts';
 import { badge, btn, demo, empty, heading, icon, label, link, money, number, option, safe, searchField } from './ui.js';
@@ -41,28 +41,24 @@ function footer() {
 export function home() {
   return `${cinematicHero()}
     <div class="cinematic-bridge">${assortment()}</div>
-    ${filmStory('warehouse')}
-    <section class="site-figures" aria-label="Промрезерв в цифрах"><dl class="wide">
-      <div><dt>Поставки по региону</dt><dd>${masked(['С 2008'])}</dd></div>
-      <div><dt>Складские площади</dt><dd>${masked(['7 000+ м²'], true)}</dd></div>
-      <div><dt>Доставка на стройплощадку</dt><dd>${masked(['Свой автопарк'])}</dd></div>
-    </dl></section>
-    <section class="wide estimate-invite home-estimate"><div><p class="eyebrow">Планирование закупки</p>
-      <h2>${masked(['Сколько материала', 'нужно на объект?'])}</h2></div>
-      <div><p>Введите размеры кладки и проёмов. Калькулятор покажет количество, массу и стоимость партии.</p>${link('calculator', 'Калькулятор кладки', 'primary', 'calc')}</div>
-    </section>
-    ${filmStory('logistics')}
+    <div class="operations-story">
+      ${filmStory('warehouse')}
+      ${packingStory()}
+      ${filmStory('logistics')}
+    </div>
+    ${commercialStory()}
     ${contactBlock()}`;
 }
 
 export function catalog(state, filters) {
   return `<section class="wide section catalog-page">
-    ${heading('Прайс и наличие', 'Каталог стройматериалов', 'Выберите категорию или найдите товар по названию и артикулу.', demo)}
+    ${heading('Прайс и наличие', 'Каталог стройматериалов', 'Выберите категорию или найдите товар по названию и артикулу.', link('calculator','Рассчитать кладку','secondary','calc'))}
     <div class="category-strip">${['', ...categories].map(name => `<a class="${name === filters.category ? 'selected' : ''}" href="#/${name ? categoryLink(name) : 'catalog'}">${name || 'Всё'}</a>`).join('')}</div>
     <form class="filters" data-form="catalog">${searchField('query', filters.query, 'Название или артикул')}
       ${label('Наличие', `<select name="available">${option('', 'Всё', filters.available)}${option('yes', 'В наличии', filters.available)}${option('low', 'Низкий остаток', filters.available)}</select>`)}
       ${label('Сортировка', `<select name="sort">${option('name','По названию',filters.sort)}${option('cheap','Сначала дешевле',filters.sort)}${option('expensive','Сначала дороже',filters.sort)}${option('stock','По остатку',filters.sort)}</select>`)}
     </form>
+    <div class="catalog-result-bar"><span class="demo"><i></i> Демонстрационные цены и остатки</span>${btn('Сбросить фильтры','clear-catalog','','subtle')}</div>
     <div id="catalog-results">${catalogResults(state, filters)}</div>
   </section>`;
 }
@@ -157,7 +153,7 @@ export function calculatorResult(id, result, error = '') {
         <div><dt>Масса</dt><dd>${result.kg === null ? 'Нет данных' : number(result.kg) + ' кг'}</dd></div>
       </dl>
       <div class="calc-cost"><span>Стоимость материалов</span><strong class="calc-value" data-metric="cost">${result.cost === null ? 'Нет данных' : money(result.cost)}</strong></div>
-      <p class="calc-note">Расчёт без швов и перевязки. Количество округляется вверх до целого изделия.</p>
+      <p class="calc-note">Без швов и перевязки. Количество округлено вверх. Доставка рассчитывается при оформлении.</p>
       ${result.cost !== null ? btn('Добавить расчёт в корзину', 'calc-add', '', 'primary') : '<p>Для заказа верните размеры из каталога.</p>'}`
       : `<p class="calc-material">${material.name}</p><p class="calc-error">Проверьте параметры кладки для предварительного расчёта.</p>`}`;
 }

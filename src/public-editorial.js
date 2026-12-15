@@ -11,33 +11,28 @@ const materials = [
 
 const stories = {
   warehouse: {
-    label: 'Складская инфраструктура', title: ['Партия начинается', 'на складе'],
+    label: 'Складская инфраструктура', title: ['Склад стройматериалов', 'в Тамбове'],
     steps: [
       ['Хранение', 'Крытый склад для цемента и палетированных материалов.'],
       ['Наличие', 'Проверьте доступное количество в каталоге.'],
-      ['Комплектация', 'Собираем партию по спецификации объекта.']
+      ['Самовывоз', 'Уточните условия получения заказа на базе.']
     ],
     action: ['catalog', 'Проверить наличие']
   },
   logistics: {
     label: 'Доставка и самовывоз', title: ['Со склада', 'прямо на объект'],
     steps: [
-      ['Комплектуем', 'Готовим заказ к согласованному времени.'],
-      ['Подбираем транспорт', 'Учитываем массу, объём и способ разгрузки.'],
-      ['Доставляем', 'Согласуем адрес и окно получения.']
+      ['Выезд со склада', 'Машина выезжает с согласованной партией.'],
+      ['В пути', 'Транспорт подбирается с учётом массы и вида груза.'],
+      ['Подъезд к объекту', 'Адрес и окно доставки согласуются при заказе.']
     ],
     action: ['delivery', 'Условия доставки']
   }
 };
 
-export const masked = (lines, splitNumbers = false) => `<span class="reveal-title" data-reveal><span class="public-sr-only">${lines.join(' ')}</span>${lines.map((line, row) =>
-  `<span class="reveal-line" aria-hidden="true">${line.split(' ').map((word, col) => {
-    if (splitNumbers && /^\d/.test(word)) {
-      return `<span class="reveal-run">${[...word].map((char, i) =>
-        `<span class="reveal-character" style="--delay:${col * 65 + i * 36}ms">${char}</span>`).join('')}</span>`;
-    }
-    return `<span class="reveal-word" style="--delay:${row * 85 + col * 46}ms">${word}</span>`;
-  }).join(' ')}</span>`).join('')}</span>`;
+export const masked = lines => `<span class="reveal-title" data-reveal><span class="public-sr-only">${lines.join(' ')}</span>${lines.map((line, row) =>
+  `<span class="reveal-line" aria-hidden="true">${line.split(' ').map((word, col) =>
+    `<span class="reveal-word" style="--delay:${row * 85 + col * 46}ms">${word}</span>`).join(' ')}</span>`).join('')}</span>`;
 
 const materialImage = item => `/assets/categories/${item.file}.webp`;
 const materialLink = item => item.category
@@ -77,6 +72,44 @@ export function filmStory(name, showAction = true) {
         <li class="sequence-item" style="--delay:${i * 105}ms"><span class="film-step-number">0${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
       <div class="film-actions">${showAction ? link(...story.action, 'primary', 'arrow') : ''}
         <button class="btn film-toggle" type="button" hidden>Пауза видео</button></div>
+    </div>
+  </section>`;
+}
+
+export function packingStory() {
+  return `<section class="packing-story" aria-labelledby="packing-heading">
+    <div class="wide packing-grid">
+      <div>
+        <p class="eyebrow">Комплектация</p>
+        <h2 id="packing-heading">${masked(['От материала', 'к партии'])}</h2>
+        <p>Состав заказа объединяет позиции, количество и способ получения. Для поставки по объекту используйте спецификацию в кабинете организации.</p>
+      </div>
+      <ol class="packing-steps" data-reveal>
+        ${[
+          ['Позиции', 'Выберите материалы и проверьте доступное количество.'],
+          ['Партия', 'Укажите объём по каждой позиции в спецификации.'],
+          ['Получение', 'Выберите доставку на объект или самовывоз.']
+        ].map(([title,text], i) => `<li class="sequence-item" style="--delay:${i * 105}ms"><strong>${title}</strong><p>${text}</p></li>`).join('')}
+      </ol>
+    </div>
+  </section>`;
+}
+
+export function commercialStory() {
+  return `<section class="commercial-story" aria-label="Расчёт и закупка">
+    <div class="wide commercial-grid">
+      <article class="commercial-calc" data-arrive>
+        <p class="eyebrow">Калькулятор кладки</p>
+        <h2>Рассчитать партию</h2>
+        <p>Укажите геометрию кладки и запас. Получите количество изделий, массу и стоимость материалов.</p>
+        ${link('calculator', 'Открыть калькулятор', 'primary', 'calc')}
+      </article>
+      <article class="commercial-business" data-arrive>
+        <p class="eyebrow">Поставка организациям</p>
+        <h2>Закупка по объекту</h2>
+        <p>Соберите спецификацию, назначьте дату получения и отслеживайте заказ в кабинете организации.</p>
+        ${link('business', 'Открыть кабинет B2B', 'secondary', 'arrow')}
+      </article>
     </div>
   </section>`;
 }
@@ -144,7 +177,7 @@ export function connectPublic() {
     }
   }, { rootMargin: '0px 0px -8% 0px' });
 
-  for (const target of root.querySelectorAll('[data-reveal]')) {
+  for (const target of root.querySelectorAll('[data-reveal], [data-arrive]')) {
     target.classList.add('motion-target');
     reveal.observe(target);
   }
@@ -175,7 +208,7 @@ export function connectPublic() {
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const film = films.get(entry.target);
-      film.visible = entry.isIntersecting;
+      film.visible = entry.isIntersecting && entry.intersectionRatio >= .15;
       film.sync();
     }
   }, { threshold: .15 });

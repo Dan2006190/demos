@@ -1,0 +1,114 @@
+/* A paper edge meets the concrete roof, followed by a continuous dark operations sequence. */
+.cinematic-bridge {
+  border: 0;
+  border-radius: 0;
+}
+.cinematic-bridge::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 24px;
+  background: linear-gradient(0deg, var(--cinematic-paper), transparent);
+  pointer-events: none;
+}
+.cinematic-still + .cinematic-bridge::before { display: none; }
+.cinematic-bridge .assortment { padding-bottom: clamp(38px, 5vw, 70px); }
+.public-shell .cinematic-bridge { --cinematic-paper: #f3eee5; }
+.operations-story { background: #1b1b1c; color: var(--public-cream); }
+.operations-story .film-warehouse .film-scene::after {
+  background: linear-gradient(180deg, #15141395, transparent 46%, #1b1b1c 100%),
+    linear-gradient(90deg, #1514136e, transparent 72%);
+}
+.operations-story .film-logistics .film-scene::after {
+  background: linear-gradient(180deg, #1b1b1ca8, transparent 48%, #1b1b1c 100%),
+    linear-gradient(90deg, #15141368, transparent 74%);
+}
+.operations-story .film-content {
+  min-height: clamp(475px, 51vw, 720px);
+  padding-block: clamp(28px,5.5vw,70px) clamp(22px,4vw,49px);
+}
+.operations-story .film-steps { margin: clamp(55px,12vw,177px) 0 19px; }
+
+.packing-story {
+  background: #1b1b1c;
+  border-block: 1px solid #efe7d820;
+}
+.packing-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(20px,6vw,100px);
+  padding-block: clamp(35px,5vw,70px);
+}
+.packing-grid h2,.commercial-story h2 {
+  font-size: clamp(41px,5.2vw,76px);
+  line-height: .95;
+}
+.packing-grid .eyebrow { color: var(--public-ochre-light); }
+.packing-grid p:not(.eyebrow),.packing-steps p { color: #d1c8b9; }
+.packing-grid h2 + p,.commercial-story h2 + p { margin-top: 13px; max-width: 38ch; }
+.packing-steps { margin: 0; padding: 0; list-style: none; }
+.packing-steps li {
+  display: grid;
+  grid-template-columns: minmax(104px,.5fr) minmax(0,1fr);
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid #efe7d838;
+  padding-block: 13px;
+}
+.packing-steps li:last-child { border-bottom: 1px solid #efe7d838; }
+.packing-steps strong { color: var(--public-cream); font: 600 clamp(25px,3vw,36px)/1 var(--public-display); }
+.packing-steps p { font-size: .88rem; }
+
+.commercial-story { background: var(--public-stone); border-bottom: 1px solid var(--public-rule); }
+.commercial-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(25px,6vw,90px);
+  padding-block: clamp(32px,4.5vw,68px);
+}
+.commercial-story article + article {
+  padding-inline-start: clamp(20px,4vw,58px);
+  border-inline-start: 1px solid #c7b9a9;
+}
+.commercial-story article > p:not(.eyebrow) { color: var(--public-muted); }
+.commercial-story .btn { margin-top: 18px; }
+.catalog-result-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 7px 12px; margin-block: 4px 14px;
+}
+.public-shell .catalog-result-bar .btn { min-height: 36px; }
+.work-suite .work-draft {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 9px 16px; padding: 12px 15px; margin-bottom: 15px;
+  background: var(--work-active);
+}
+.work-draft p { font-size: .82rem; color: var(--work-muted); margin-top: 3px; }
+@media (min-width: 821px), (min-width: 601px) and (orientation: landscape) {
+  .cinematic-tone {
+    background: linear-gradient(90deg, #171510a3 0%, #17151069 29%, #17151014 61%, transparent 78%),
+      linear-gradient(180deg, #16140f25, transparent 37%);
+  }
+  .cinematic-script { padding-bottom: calc(var(--view) * 1.39); }
+}
+@media (max-width: 760px) {
+  .operations-story .film-scene::after {
+    background: linear-gradient(180deg, #151413b0, #1514131a 38%, #1b1b1c 96%);
+  }
+  .operations-story .film-content { min-height: 0; }
+  .operations-story .film-steps { margin-top: clamp(100px, 24vw, 163px); }
+  .packing-grid,.commercial-grid { grid-template-columns: minmax(0,1fr); }
+  .commercial-story article + article { padding: 22px 0 0; border: 0; border-top: 1px solid #c7b9a9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* StroyDemo's .rv/.in observer reveal, scoped to supporting copy and actions. */
+  [data-arrive].motion-target {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 900ms var(--public-ease), transform 900ms var(--public-ease);
+  }
+  [data-arrive].motion-target.is-revealed,[data-arrive].motion-target:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}

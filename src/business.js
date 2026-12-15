@@ -59,12 +59,15 @@ export function businessOverview(state) {
   const orders = organizationOrders(state);
   const active = orders.filter(inProgress);
   const next = scheduledDeliveries(active);
+  const draft = state.carts.business;
+  const draftTotal = draft.reduce((sum,line) => sum + line.qty * priceFor(line.id,'business'),0);
   return `${heading('Закупки организации','Обзор закупок','')}
     <div class="business-summary">
       <a href="#/business/orders"><span>Активные заказы</span><strong>${active.length}</strong>${icon('list', 20)}</a>
       <a href="#/business/objects"><span>Объекты</span><strong>${sites.length}</strong>${icon('pin', 20)}</a>
       <a href="#/business/calendar"><span>Ближайшая поставка</span><strong>${next.length ? date(next[0].date) : 'Не запланирована'}</strong>${icon('truck', 20)}</a>
     </div>
+    ${draft.length ? `<div class="panel work-draft"><div><h2>Черновик закупки</h2><p>${draft.length} поз. · ${money(draftTotal)}</p></div>${link('business/cart','Продолжить оформление','primary','arrow')}</div>` : ''}
     <div class="business-overview-grid">
       <section class="panel"><div class="panel-title"><h2>В работе</h2><a class="table-link" href="#/business/orders">Все заказы</a></div>
         ${businessList(active.slice(0,4),'Активных закупок пока нет. Новую закупку можно начать с подбора материалов.')}</section>
@@ -114,7 +117,7 @@ function businessOrderDetail(order, justCreated) {
         <div><dt>Дата</dt><dd>${deliveryDate(order)}</dd></div><div><dt>Масса</dt><dd>${number(order.kg)} кг</dd></div></dl>
         <p class="order-address">${safe(order.address)}</p>
         <h3>История статусов</h3><ol class="history">${[...order.history].reverse().map(event => `<li>${safe(event.label)}<small>${date(event.at)} · ${new Date(event.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small></li>`).join('')}</ol>
-        <div class="actions">${btn('Повторить закупку','repeat',`data-id="${safe(order.id)}"`,'secondary')}</div>
+        <div class="actions">${btn('Повторить закупку','repeat',`data-id="${safe(order.id)}"`,inProgress(order) ? 'secondary' : 'primary')}</div>
       </aside>
     </div>`;
 }

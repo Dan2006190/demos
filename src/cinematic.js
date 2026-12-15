@@ -9,9 +9,9 @@ const steps = [
   ['calc', 'Рассчитать объём', 'Уточните количество кирпича или блоков перед заказом.']
 ];
 
-// The roof first crosses into the frame at different points in the two masters.
+// Match the end of the text sequence to the first roof frames in each master.
 const masters = {
-  desktop: { name: 'hero-desktop', roofTime: 6.5 },
+  desktop: { name: 'hero-desktop', roofTime: 5.083333 },
   mobile: { name: 'hero-mobile', roofTime: 6.25 }
 };
 

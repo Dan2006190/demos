@@ -15,7 +15,8 @@ const notice = document.querySelector('#notice');
 const repository = localRepository(localStorage);
 const freshCheckout = () => ({ method: 'delivery', address: '', date: localDate(1), distance: 18, site: '' });
 const forms = { commerce: freshCheckout(), business: freshCheckout() };
-const catalogFilters = { category: '', query: '', available: '', sort: 'name' };
+const initialCatalogFilters = { category: '', query: '', available: '', sort: 'name' };
+const catalogFilters = { ...initialCatalogFilters };
 const orderFilters = { query: '', status: '', sort: 'recent' };
 const businessFilters = { query: '', status: '', site: '', channel: 'business' };
 const stockFilters = { query: '', mode: '' };
@@ -291,6 +292,12 @@ function exportCsv(lines, file) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 const actions = {
+  'clear-catalog'() {
+    Object.assign(catalogFilters, initialCatalogFilters);
+    if (route.params.has('category')) go('catalog');
+    else render();
+    if (!route.params.has('category')) app.querySelector('[data-action="clear-catalog"]').focus({ preventScroll: true });
+  },
   async remove(target) { await command(state => setCart(state,channel(),target.dataset.id,0)); refreshAfter('Позиция удалена.'); },
   async 'calc-add'() {
     if (!calculation || calculation.cost === null) return;

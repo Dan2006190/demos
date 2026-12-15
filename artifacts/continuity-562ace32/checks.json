@@ -1,0 +1,52 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "routes": 18,
+    "headingGap": -154,
+    "hero": "5.083333 → 8.083333 → 5.083333 → 0",
+    "menu": "pass"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "routes": 18,
+    "headingGap": -130,
+    "hero": "5.083333 → 8.083333 → 5.083333 → 0",
+    "menu": "pass"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "routes": 18,
+    "headingGap": -181,
+    "hero": "6.25 → 9.958333 → 6.25 → 0",
+    "menu": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "routes": 18,
+    "headingGap": -149,
+    "hero": "6.25 → 9.958333 → 6.25 → 0",
+    "menu": "pass"
+  },
+  {
+    "catalog": "search and reset verified at 390px"
+  },
+  {
+    "b2bOrder": "ПР-1051",
+    "states": [
+      "reserved",
+      "picking",
+      "ready",
+      "transit",
+      "complete"
+    ],
+    "documents": "CSV",
+    "filters": "query + status",
+    "repeat": "item and object retained",
+    "inventory": "decremented once",
+    "storage": "synced in two tabs"
+  }
+]

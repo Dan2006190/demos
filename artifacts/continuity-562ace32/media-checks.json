@@ -1,0 +1,57 @@
+[
+  {
+    "viewport": "1440x900",
+    "top": 72,
+    "knee": 2282.3125,
+    "end": 2633,
+    "duration": 8.125,
+    "width": 1280,
+    "height": 720,
+    "source": "http://127.0.0.1:4173/assets/hero/hero-desktop.mp4",
+    "filter": "none",
+    "settledTimes": [
+      0,
+      1.1177,
+      2.5919,
+      5.0826,
+      6.3467,
+      7.4246,
+      8.0833,
+      7.4246,
+      6.3467,
+      5.0826,
+      2.5919,
+      1.1177,
+      0
+    ]
+  },
+  {
+    "viewport": "390x844",
+    "top": 64,
+    "knee": 2488.34375,
+    "end": 2995,
+    "duration": 10,
+    "width": 720,
+    "height": 1280,
+    "source": "http://127.0.0.1:4173/assets/hero/hero-mobile.mp4",
+    "filter": "none",
+    "settledTimes": [
+      0,
+      1.3741,
+      3.1864,
+      6.2491,
+      7.8065,
+      9.1459,
+      9.9583,
+      9.1459,
+      7.8065,
+      6.2491,
+      3.1864,
+      1.3741,
+      0
+    ]
+  },
+  {
+    "reducedMotion": "no video requests, commercial actions visible"
+  }
+]

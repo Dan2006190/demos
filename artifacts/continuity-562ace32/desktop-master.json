@@ -1,0 +1,25 @@
+{
+  "source": "gemini_generated_video_562ace32.mp4",
+  "sourceSHA256": "838882D70BFE2CD288EA77054ACA2EC782418056CA69C480A84FC2E804B3B2AD",
+  "sourceDurationSeconds": 10,
+  "sourceKeyframesSeconds": [
+    0,
+    7.916667
+  ],
+  "webFrames": 195,
+  "frameRate": 24,
+  "webDurationSeconds": 8.125,
+  "finalFrameSeconds": 8.083333,
+  "kneeSeconds": 5.083333,
+  "width": 1280,
+  "height": 720,
+  "videoCodec": "H.264",
+  "pixelFormat": "yuv420p",
+  "CRF": 12,
+  "closedGOPFrames": 4,
+  "audio": false,
+  "faststart": true,
+  "sizeBytes": 16136751,
+  "ssimAgainstRetainedSourceFrames": 0.994698,
+  "mobileAssetsChanged": false
+}
