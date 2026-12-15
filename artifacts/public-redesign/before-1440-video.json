@@ -1,0 +1,12 @@
+{
+  "source": "http://127.0.0.1:4174/assets/hero/hero-desktop.mp4",
+  "w": 1280,
+  "h": 720,
+  "boxW": 1440,
+  "boxH": 900,
+  "filter": "none",
+  "transform": "none",
+  "fit": "cover",
+  "tone": "radial-gradient(at 50% 48%, rgba(12, 16, 12, 0.396), rgba(0, 0, 0, 0) 66%), linear-gradient(rgba(12, 15, 11, 0.7), rgba(21, 22, 17, 0.208) 72%, rgba(14, 17, 13, 0.514))",
+  "poster": "url(\"http://127.0.0.1:4174/assets/hero/hero-desktop.webp\")"
+}

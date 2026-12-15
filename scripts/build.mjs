@@ -14,7 +14,7 @@ for (const name of await readdir(join(root,'src'))) {
   const source = await readFile(join(root,'src',name),'utf8');
   let output = extension === '.ts' ? stripTypeScriptTypes(source, { mode: 'strip' }) : source;
   output = output.replace(/(['"])(\.\/[^'"]+)\.ts\1/g, '$1$2.js$1');
-  if (name === 'main.js') output = output.replace("import './styles.css';\n", '');
+  if (name === 'main.js') output = output.replace(/^import '\.\/styles\.css';\r?\n/m, '');
   await writeFile(join(outputSrc,name.replace(/\.ts$/,'.js')),output);
 }
 const index = await readFile(join(root, 'index.html'), 'utf8');

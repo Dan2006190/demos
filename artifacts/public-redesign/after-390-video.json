@@ -1,0 +1,12 @@
+{
+  "source": "http://127.0.0.1:4173/assets/hero/hero-mobile.mp4",
+  "w": 720,
+  "h": 1280,
+  "boxW": 390,
+  "boxH": 844,
+  "filter": "none",
+  "transform": "none",
+  "fit": "cover",
+  "tone": "linear-gradient(rgba(12, 15, 11, 0.47), rgba(9, 12, 8, 0.27) 40%, rgba(10, 13, 9, 0.15) 72%, rgba(13, 16, 11, 0.325))",
+  "poster": "url(\"http://127.0.0.1:4173/assets/hero/hero-mobile.webp\")"
+}

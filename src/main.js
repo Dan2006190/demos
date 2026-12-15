@@ -1,9 +1,10 @@
 import { connectHero } from './cinematic.js';
+import { connectPublic } from './public-editorial.js';
 import './styles.css';
 import { cells, localDate, productById, sites } from './data.ts';
 import { addCart, advance, assignTruck, checkout, estimate, inventory, priceFor, purchase, quote, receivePurchase, repeatOrder, setCart } from './domain.ts';
 import { localRepository, mutate, storageKey } from './store.ts';
-import { calculator, cart, cartQuote, catalog, catalogResults, home, information, publicShell } from './commerce.js';
+import { calculator, calculatorResult, cart, cartQuote, catalog, catalogResults, home, information, publicShell } from './commerce.js';
 import { analytics, controlShell, inventoryResults, inventoryView, logistics, orderResults, ordersView, overview, purchases, warehouse, warehouseCell, warehouseMap } from './control.js';
 import { businessCalendar, businessCatalog, businessOrders, businessOverview, businessShell, objectsView } from './business.js';
 import { empty, heading, link, safe } from './ui.js';
@@ -94,7 +95,9 @@ function render(navigate = false) {
     confirmAction = null;
     if (event.target.returnValue === 'yes' && execute) execute().catch(error => tell(error.message,true));
   });
-  cleanup = connectHero();
+  const disposeHero = connectHero();
+  const disposePublic = connectPublic();
+  cleanup = () => { disposeHero(); disposePublic(); };
   const headingText = app.querySelector('h1')?.innerText?.trim().replace(/\s+/g,' ');
   document.title = (headingText ? headingText + ' — ' : '') + 'Промрезерв';
   if (navigate) {
@@ -131,8 +134,19 @@ function readCalc(form) {
 }
 function refreshCalc(form) {
   calc = readCalc(form);
+  if (!form.checkValidity()) {
+    calculation = null;
+    calcError = '';
+    return;
+  }
   try { calculation = estimate(calc); calcError = ''; }
   catch (error) { calculation = null; calcError = error.message; }
+}
+function showCalcResult(form) {
+  refreshCalc(form);
+  const result = app.querySelector('.calc-result');
+  result.innerHTML = calculatorResult(calc.id, calculation, calcError);
+  return result;
 }
 function updateQuote(form) {
   const values = formData(form);
@@ -156,10 +170,7 @@ app.addEventListener('input', event => {
   if (!form) return;
   if (input.name === 'query' && input.tagName === 'INPUT') filter(form);
   if (form.dataset.form === 'checkout' && input.tagName === 'INPUT') updateQuote(form);
-  if (form.dataset.form === 'calc' && input.tagName === 'INPUT') {
-    calculation = null;
-    document.querySelector('.calc-result').innerHTML = '<p class="eyebrow">Предварительный расчёт</p><p>Параметры изменены. Нажмите «Рассчитать», чтобы обновить результат.</p>';
-  }
+  if (form.dataset.form === 'calc' && input.tagName === 'INPUT') showCalcResult(form);
 });
 app.addEventListener('change', event => {
   const input = event.target;
@@ -171,9 +182,7 @@ app.addEventListener('change', event => {
     const material = productById(input.value);
     material.dimensions.forEach((value,i) => { form.elements['d'+i].value = String(value); });
     form.elements.thickness.value = String(material.dimensions[1] / 1000);
-    refreshCalc(form);
-    render();
-    app.querySelector('[data-form="calc"] [name="id"]').focus();
+    showCalcResult(form);
   }
   if (form.dataset.form === 'inventory' && input.name === 'command') {
     form.querySelector('#move-to').hidden = input.value !== 'move';
@@ -188,9 +197,9 @@ app.addEventListener('submit', async event => {
   try {
     if (filter(form)) return;
     if (kind === 'calc') {
-      refreshCalc(form); render();
-      document.querySelector('.calc-result').setAttribute('tabindex','-1');
-      document.querySelector('.calc-result').focus({ preventScroll: true });
+      const result = showCalcResult(form);
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ block: 'nearest' });
     }
     if (kind === 'add') {
       await command(state => addCart(state,channel(),form.dataset.id,Number(form.querySelector('input').value)));

@@ -165,7 +165,7 @@ try {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.reload();
   await page.evaluate(() => window.scrollTo(0,160));
-  assert.equal(await page.locator('video').getAttribute('src'),null);
+  assert.equal(await page.locator('.cinematic video').getAttribute('src'),null);
   await open('control');
   await button('Сбросить демонстрацию').click();
   await button('Подтвердить').click();

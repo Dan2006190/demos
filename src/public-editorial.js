@@ -1,0 +1,225 @@
+import { icon, link } from './ui.js';
+
+const materials = [
+  { file: 'brick', name: 'Кирпич', text: 'Рядовая кладка стен и перегородок.', category: 'Кирпич' },
+  { file: 'cement', name: 'Цемент', text: 'Портландцемент в мешках и навалом.', category: 'Цемент' },
+  { file: 'aerated-concrete', name: 'Газобетон', text: 'Газосиликатные блоки для стен и перегородок.', category: 'Газосиликатные блоки' },
+  { file: 'hollow-concrete-blocks', name: 'Бетонные блоки', text: 'Уточните марки и размеры пустотелых блоков у отдела продаж.' },
+  { file: 'gravel', name: 'Щебень', text: 'Уточните наличие и фракцию гранитного щебня у отдела продаж.' },
+  { file: 'sand', name: 'Песок', text: 'Уточните характеристики партии и условия поставки.' }
+];
+
+const stories = {
+  warehouse: {
+    label: 'Складская инфраструктура', title: ['Партия начинается', 'на складе'],
+    steps: [
+      ['Хранение', 'Цемент хранится под крышей. Кирпич и блоки поступают на палетах.'],
+      ['Ассортимент', 'Проверьте остаток нужной позиции перед оформлением.'],
+      ['Комплектация', 'Собираем партию по спецификации объекта.']
+    ],
+    action: ['catalog', 'Проверить наличие']
+  },
+  logistics: {
+    label: 'Доставка и самовывоз', title: ['Со склада', 'прямо на объект'],
+    steps: [
+      ['Комплектуем', 'Готовим заказ к согласованному времени.'],
+      ['Подбираем транспорт', 'Учитываем массу, объём и способ разгрузки.'],
+      ['Доставляем', 'Согласуем адрес и окно получения.']
+    ],
+    action: ['delivery', 'Условия доставки']
+  }
+};
+
+export const masked = (lines, splitNumbers = false) => `<span class="reveal-title" data-reveal><span class="public-sr-only">${lines.join(' ')}</span>${lines.map((line, row) =>
+  `<span class="reveal-line" aria-hidden="true">${line.split(' ').map((word, col) => {
+    if (splitNumbers && /^\d/.test(word)) {
+      return `<span class="reveal-run">${[...word].map((char, i) =>
+        `<span class="reveal-character" style="--delay:${col * 65 + i * 36}ms">${char}</span>`).join('')}</span>`;
+    }
+    return `<span class="reveal-word" style="--delay:${row * 85 + col * 46}ms">${word}</span>`;
+  }).join(' ')}</span>`).join('')}</span>`;
+
+const materialImage = item => `/assets/categories/${item.file}.webp`;
+const materialLink = item => item.category
+  ? link('catalog?category=' + encodeURIComponent(item.category), 'В каталог', 'secondary', 'arrow')
+  : link('contacts', 'Уточнить поставку', 'secondary', 'arrow');
+
+export function assortment() {
+  const first = materials[0];
+  return `<section class="wide assortment" aria-label="Ассортимент стройматериалов">
+    <header class="editorial-head"><div><p class="eyebrow">Материалы со склада</p><h2>${masked(['Ассортимент'])}</h2></div>
+      ${link('catalog', 'Весь каталог', 'secondary', 'arrow')}</header>
+    <div class="assortment-grid">
+      <div class="material-index" role="group" aria-label="Выбор материала">
+        ${materials.map((item, i) => `<button type="button" data-material="${i}" aria-pressed="${i === 0}">${item.name}${icon('arrow', 18)}</button>`).join('')}
+      </div>
+      <figure class="material-figure">
+        <div class="material-stage">
+          <img src="${materialImage(first)}" width="960" height="720" loading="lazy" alt="" class="is-current">
+          <img width="960" height="720" alt="">
+        </div>
+        <figcaption class="material-caption"><div aria-live="polite"><h3>${first.name}</h3><p>${first.text}</p></div><div class="material-link">${materialLink(first)}</div></figcaption>
+      </figure>
+    </div>
+  </section>`;
+}
+
+export function filmStory(name, showAction = true) {
+  const story = stories[name];
+  const asset = '/assets/production/' + name;
+  return `<section class="film-story film-${name}" aria-label="${story.label}" data-film>
+    <div class="film-scene" aria-hidden="true" style="--film-still:url('${asset}.webp')">
+      <video muted playsinline loop preload="none" data-src="${asset}.mp4" aria-hidden="true"></video>
+    </div>
+    <div class="wide film-content">
+      <div class="film-heading"><p class="eyebrow">${story.label}</p><h2>${masked(story.title)}</h2></div>
+      <ol class="film-steps" data-reveal>${story.steps.map(([title, text], i) => `
+        <li class="sequence-item" style="--delay:${i * 105}ms"><span class="film-step-number">0${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
+      <div class="film-actions">${showAction ? link(...story.action, 'primary', 'arrow') : ''}
+        <button class="btn film-toggle" type="button" hidden>Пауза видео</button></div>
+    </div>
+  </section>`;
+}
+
+export function contactBlock() {
+  return `<section class="contact-band" aria-label="Связаться с отделом продаж"><div class="wide contact-grid">
+    <div><p class="eyebrow">База стройматериалов</p><h2>${masked(['Связаться', 'с отделом продаж'])}</h2>
+      <p>Подберём материалы и согласуем комплектацию, самовывоз или доставку на объект.</p></div>
+    <address>
+      <p>${icon('pin', 20)} Тамбов, бульвар Строителей, 6Б</p>
+      <a href="tel:+74752633116">+7 (4752) 63-31-16</a>
+      <a href="tel:+74752633128">+7 (4752) 63-31-28</a>
+      <a class="contact-email" href="mailto:promrest@mail.ru">promrest@mail.ru</a>
+    </address>
+  </div></section>`;
+}
+
+function connectMaterials(root, signal) {
+  const index = root.querySelector('.material-index');
+  if (!index) return;
+  const gallery = index.closest('.assortment');
+  const images = [...gallery.querySelectorAll('.material-stage img')];
+  let selected = 0;
+  let active = 0;
+  let revision = 0;
+
+  index.addEventListener('click', async event => {
+    const button = event.target.closest('[data-material]');
+    if (!button) return;
+    const next = Number(button.dataset.material);
+    const requested = ++revision;
+    if (selected === next) return;
+    const item = materials[next];
+    const layer = 1 - active;
+    const image = images[layer];
+    image.src = materialImage(item);
+    try { await image.decode(); } catch { return; }
+    if (signal.aborted || requested !== revision) return;
+    if (image.naturalWidth) {
+      images[active].classList.remove('is-current');
+      image.classList.add('is-current');
+      active = layer;
+    }
+    index.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+    gallery.querySelector('.material-caption h3').textContent = item.name;
+    gallery.querySelector('.material-caption p').textContent = item.text;
+    gallery.querySelector('.material-link').innerHTML = materialLink(item);
+    selected = next;
+  }, { signal });
+}
+
+export function connectPublic() {
+  const root = document.querySelector('.public-shell');
+  if (!root) return () => {};
+  const events = new AbortController();
+  const { signal } = events;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const films = new Map();
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-revealed');
+      reveal.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  for (const target of root.querySelectorAll('[data-reveal]')) {
+    target.classList.add('motion-target');
+    reveal.observe(target);
+  }
+
+  const nav = root.querySelector('.site-nav');
+  const updateHeader = () => nav.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', updateHeader, { passive: true, signal });
+  updateHeader();
+
+  const menu = root.querySelector('.mobile-menu');
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  }, { signal });
+
+  connectMaterials(root, signal);
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const film = films.get(entry.target);
+      film.visible = entry.isIntersecting;
+      film.sync();
+    }
+  }, { threshold: .15 });
+
+  for (const section of root.querySelectorAll('[data-film]')) {
+    const video = section.querySelector('video');
+    const toggle = section.querySelector('.film-toggle');
+    const steps = [...section.querySelectorAll('.film-steps li')];
+    const film = { visible: false, paused: false, sync };
+    films.set(section, film);
+
+    function sync() {
+      toggle.hidden = motion.matches || Boolean(navigator.connection?.saveData) || Boolean(video.error);
+      if (!film.visible || document.hidden || toggle.hidden || film.paused) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      video.play().catch(() => {
+        if (film.visible && !video.error && !toggle.hidden) toggle.textContent = 'Воспроизвести видео';
+      });
+    }
+
+    toggle.addEventListener('click', () => {
+      film.paused = !video.paused;
+      toggle.textContent = film.paused ? 'Воспроизвести видео' : 'Пауза видео';
+      sync();
+    }, { signal });
+    video.addEventListener('playing', () => {
+      section.classList.add('is-playing');
+      toggle.textContent = 'Пауза видео';
+    }, { signal });
+    video.addEventListener('error', () => {
+      section.classList.remove('is-playing');
+      toggle.hidden = true;
+    }, { signal });
+    video.addEventListener('timeupdate', () => {
+      if (!Number.isFinite(video.duration)) return;
+      const current = Math.min(steps.length - 1, Math.floor(video.currentTime / video.duration * steps.length));
+      if (section.classList.contains('film-logistics')) {
+        steps.forEach((step, i) => step.classList.toggle('is-current', i === current));
+      }
+    }, { signal });
+    visibility.observe(section);
+  }
+  const updateFilms = () => films.forEach(film => film.sync());
+  motion.addEventListener('change', updateFilms, { signal });
+  document.addEventListener('visibilitychange', updateFilms, { signal });
+
+  return () => {
+    events.abort();
+    reveal.disconnect();
+    visibility.disconnect();
+    for (const section of films.keys()) section.querySelector('video').pause();
+  };
+}

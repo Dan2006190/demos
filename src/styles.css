@@ -1,4 +1,5 @@
 @import url('./cinematic.css');
+@import url('./public.css');
 
 :root {
   --ink:#191c16; --paper:#f4f3ec; --white:#fffef8; --line:#d6d7cd; --mute:#5b6054; --lime:#d9ff43;
