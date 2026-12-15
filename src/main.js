@@ -1,8 +1,9 @@
+import { connectHero } from './cinematic.js';
 import './styles.css';
 import { cells, localDate, productById, sites } from './data.ts';
 import { addCart, advance, assignTruck, checkout, estimate, inventory, priceFor, purchase, quote, receivePurchase, repeatOrder, setCart } from './domain.ts';
 import { localRepository, mutate, storageKey } from './store.ts';
-import { calculator, cart, cartQuote, catalog, catalogResults, connectHero, home, information, publicShell } from './commerce.js';
+import { calculator, cart, cartQuote, catalog, catalogResults, home, information, publicShell } from './commerce.js';
 import { analytics, controlShell, inventoryResults, inventoryView, logistics, orderResults, ordersView, overview, purchases, warehouse, warehouseCell, warehouseMap } from './control.js';
 import { businessCalendar, businessCatalog, businessOrders, businessOverview, businessShell, objectsView } from './business.js';
 import { empty, heading, link, safe } from './ui.js';

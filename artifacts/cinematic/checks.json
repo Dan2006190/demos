@@ -1,0 +1,238 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "top": 103,
+    "h": 1080,
+    "end": 3677.59375,
+    "steps": [
+      {
+        "top": 1528.59375,
+        "bottom": 1686.03125,
+        "left": 535.59375
+      },
+      {
+        "top": 1528.59375,
+        "bottom": 1686.03125,
+        "left": 1094.390625
+      },
+      {
+        "top": 2107.21875,
+        "bottom": 2264.65625,
+        "left": 535.59375
+      },
+      {
+        "top": 2107.21875,
+        "bottom": 2264.65625,
+        "left": 1094.390625
+      },
+      {
+        "top": 2685.84375,
+        "bottom": 2867.59375,
+        "left": 815
+      }
+    ],
+    "duration": 10,
+    "asset": "http://127.0.0.1:4173/assets/hero/hero-desktop.mp4",
+    "videoWidth": 1280,
+    "videoHeight": 720,
+    "fonts": [
+      [
+        "loaded",
+        "loaded"
+      ],
+      [
+        "loaded",
+        "loaded"
+      ]
+    ],
+    "sampled": [
+      2.337052,
+      3.696022,
+      5.057343
+    ],
+    "final": 9.958333,
+    "reverse": 6.501733,
+    "initial": 0,
+    "keyboard": "pass"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "top": 103,
+    "h": 900,
+    "end": 3163.84375,
+    "steps": [
+      {
+        "top": 1291,
+        "bottom": 1448.125,
+        "left": 295.59375
+      },
+      {
+        "top": 1291,
+        "bottom": 1448.125,
+        "left": 854.390625
+      },
+      {
+        "top": 1799.125,
+        "bottom": 1956.25,
+        "left": 295.59375
+      },
+      {
+        "top": 1799.125,
+        "bottom": 1956.25,
+        "left": 854.390625
+      },
+      {
+        "top": 2307.25,
+        "bottom": 2488.84375,
+        "left": 575
+      }
+    ],
+    "duration": 10,
+    "asset": "http://127.0.0.1:4173/assets/hero/hero-desktop.mp4",
+    "videoWidth": 1280,
+    "videoHeight": 720,
+    "fonts": [
+      [
+        "loaded",
+        "loaded"
+      ],
+      [
+        "loaded",
+        "loaded"
+      ]
+    ],
+    "sampled": [
+      2.255805,
+      3.639802,
+      5.023799
+    ],
+    "final": 9.958333,
+    "reverse": 6.5008,
+    "initial": 0,
+    "keyboard": "pass"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "top": 103,
+    "h": 1024,
+    "end": 3924.125,
+    "steps": [
+      {
+        "top": 1403.46875,
+        "bottom": 1512.625,
+        "left": 239
+      },
+      {
+        "top": 1799.34375,
+        "bottom": 1908.5,
+        "left": 239
+      },
+      {
+        "top": 2195.21875,
+        "bottom": 2304.375,
+        "left": 239
+      },
+      {
+        "top": 2591.09375,
+        "bottom": 2700.25,
+        "left": 239
+      },
+      {
+        "top": 2986.96875,
+        "bottom": 3156.125,
+        "left": 239
+      }
+    ],
+    "duration": 10,
+    "asset": "http://127.0.0.1:4173/assets/hero/hero-mobile.mp4",
+    "videoWidth": 720,
+    "videoHeight": 1280,
+    "fonts": [
+      [
+        "loaded",
+        "loaded"
+      ],
+      [
+        "loaded",
+        "loaded"
+      ]
+    ],
+    "sampled": [
+      1.82395,
+      2.634595,
+      3.44524,
+      4.253838,
+      5.064483
+    ],
+    "final": 9.958333,
+    "reverse": 6.249744,
+    "initial": 0,
+    "keyboard": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "top": 88,
+    "h": 844,
+    "end": 3343.90625,
+    "steps": [
+      {
+        "top": 1159.875,
+        "bottom": 1269.03125,
+        "left": 50
+      },
+      {
+        "top": 1505.34375,
+        "bottom": 1614.5,
+        "left": 50
+      },
+      {
+        "top": 1850.8125,
+        "bottom": 1959.96875,
+        "left": 50
+      },
+      {
+        "top": 2196.28125,
+        "bottom": 2305.4375,
+        "left": 50
+      },
+      {
+        "top": 2541.75,
+        "bottom": 2710.90625,
+        "left": 50
+      }
+    ],
+    "duration": 10,
+    "asset": "http://127.0.0.1:4173/assets/hero/hero-mobile.mp4",
+    "videoWidth": 720,
+    "videoHeight": 1280,
+    "fonts": [
+      [
+        "loaded",
+        "loaded"
+      ],
+      [
+        "loaded",
+        "loaded"
+      ]
+    ],
+    "sampled": [
+      1.749014,
+      2.573481,
+      3.395565,
+      4.220032,
+      5.042116
+    ],
+    "final": 9.958333,
+    "reverse": 6.250549,
+    "initial": 0,
+    "keyboard": "pass"
+  },
+  {
+    "reducedMotion": "pass; zero MP4 requests",
+    "videoFailure": "pass; poster and catalog link"
+  }
+]

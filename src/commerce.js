@@ -1,3 +1,4 @@
+import { cinematicHero } from './cinematic.js';
 import { localDate, productById, products, sites } from './data.ts';
 import { priceFor, quote, stock } from './domain.ts';
 import { badge, btn, demo, empty, heading, icon, label, link, logo, money, number, option, safe, searchField } from './ui.js';
@@ -8,7 +9,6 @@ const featured = [
   ['Кирпич', 'Рядовой кирпич для кладки', 'brick'],
   ['Газосиликатные блоки', 'Материалы для стен и перегородок', 'block']
 ];
-const heroMedia = { poster: '/assets/yard.webp', video: '/assets/yard.mp4' };
 const categoryLink = name => 'catalog?category=' + encodeURIComponent(name);
 const categoryPicture = name => featured.find(([category]) => category === name)?.[2];
 
@@ -33,60 +33,16 @@ function footer() {
 }
 
 export function home() {
-  return `<section class="hero-track"><div class="hero">
-    <div class="hero-media" style="--poster:url('${heroMedia.poster}')"><video muted playsinline preload="none" poster="${heroMedia.poster}" data-src="${heroMedia.video}" aria-hidden="true"></video></div>
-    <div class="hero-tone"></div>
-    <div class="wide hero-inner">
-      <div class="hero-main"><p class="eyebrow"><span class="rule"></span> Снабжение строительных объектов</p>
-        <h1>Стройматериалы<br>для вашего<br><em>объекта.</em></h1>
-        <p>Цемент, кирпич, блоки и сухие смеси. Комплектуем на складе в Тамбове и доставляем на стройплощадку.</p>
-        <div class="actions">${link('catalog', 'Смотреть каталог')}${link('calculator', 'Рассчитать материалы', 'ghost', 'calc')}</div>
-      </div>
-      <div class="hero-caption"><span class="hero-cross">+</span><span>СКЛАД И ДОСТАВКА<br><b>ТАМБОВСКАЯ ОБЛАСТЬ</b></span></div>
-      <div class="hero-progress"><a href="#/delivery" title="Открыть информацию о доставке">${icon('truck', 16)} Как проходит поставка</a><div class="progress-track"><span></span></div><span class="mono">ПРОМРЕЗЕРВ / ТАМБОВ</span></div>
-    </div>
-    </div></section>
-    <section class="facts"><div class="wide facts-inner"><div><strong>С 2008</strong><span>Поставки по региону</span></div><div><strong>7 000+ м²</strong><span>Складские площади</span></div><div><strong>Свой автопарк</strong><span>Доставка на стройплощадку</span></div><a href="#/delivery" class="fact-link">${icon('truck', 25)} Доставка и самовывоз</a></div></section>
+  return `${cinematicHero()}    <div class="cinematic-bridge">
     <section class="wide section"><div class="section-head"><div><p class="eyebrow">Материалы со склада</p><h2>Основные категории</h2></div>${link('catalog', 'Весь каталог', 'secondary')}</div>
-      <div class="feature-grid">${featured.map(([name, text, photo]) => `<a href="#/${categoryLink(name)}" class="feature"><img src="/assets/${photo}.webp" loading="lazy" alt=""><div><h3>${name}</h3><span>${text}</span></div>${icon('arrow', 23)}</a>`).join('')}</div>
+      <div class="feature-grid">${featured.map(([name, text, photo]) => `<a href="#/${categoryLink(name)}" class="feature"><img src="/assets/categories/${photo === 'block' ? 'aerated-concrete' : photo}.webp" loading="lazy" width="960" height="720" alt=""><div><h3>${name}</h3><span>${text}</span></div>${icon('arrow', 23)}</a>`).join('')}</div>
     </section>
+    </div>
+    <section class="facts"><div class="wide facts-inner"><div><strong>С 2008</strong><span>Поставки по региону</span></div><div><strong>7 000+ м²</strong><span>Складские площади</span></div><div><strong>Свой автопарк</strong><span>Доставка на стройплощадку</span></div><a href="#/delivery" class="fact-link">${icon('truck', 25)} Доставка и самовывоз</a></div></section>
     <section class="supply" id="supply"><div class="wide section"><div class="section-head"><div><p class="eyebrow">Снабжение по графику</p><h2>От завода до объекта</h2></div>${link('business', 'Открыть кабинет B2B', 'primary')}</div>
       <p class="section-lead">«Промрезерв» закупает материалы напрямую у производителей и согласовывает поставки с графиком строительной организации.</p>
       <ol class="supply-steps">${[['Производитель','Прямые закупки'],['Склад','Запас на базе'],['Комплектация','Подбор по спецификации'],['Транспорт','Машина под тип груза'],['Объект','Поставка в нужную дату']].map(([title, detail], i) => `<li><span class="mono">0${i + 1}</span><b>${title}</b><span>${detail}</span></li>`).join('')}</ol>
     </div></section>`;
-}
-
-export function connectHero() {
-  const host = document.querySelector('.hero-track');
-  if (!host) return () => {};
-  const video = host.querySelector('video');
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
-  let loaded = false;
-  function paint() {
-    frame = 0;
-    const rect = host.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, host.offsetHeight * .42)));
-    host.style.setProperty('--shift', String(progress));
-    if (media.matches || progress === 0 || rect.bottom < 0) return;
-    if (!loaded && !navigator.connection?.saveData) {
-      loaded = true;
-      video.src = video.dataset.src;
-      video.load();
-    }
-    if (Number.isFinite(video.duration) && video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime - progress * (video.duration - .06)) > .08) {
-      video.currentTime = progress * (video.duration - .06);
-    }
-  }
-  const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
-  const showVideo = () => { host.classList.add('video-ready'); queue(); };
-  video.addEventListener('loadeddata', showVideo);
-  video.addEventListener('seeked', queue);
-  video.addEventListener('error', () => host.classList.remove('video-ready'));
-  addEventListener('scroll', queue, { passive: true });
-  media.addEventListener('change', queue);
-  queue();
-  return () => { cancelAnimationFrame(frame); removeEventListener('scroll', queue); media.removeEventListener('change', queue); };
 }
 
 export function catalog(state, filters) {
