@@ -7,7 +7,7 @@ import { localRepository, mutate, storageKey } from './store.ts';
 import { calculator, calculatorResult, cart, cartQuote, catalog, catalogResults, home, information, publicShell } from './commerce.js';
 import { analytics, controlShell, inventoryResults, inventoryView, logistics, orderResults, ordersView, overview, purchases, warehouse, warehouseCell, warehouseMap } from './control.js';
 import { businessCalendar, businessCatalog, businessOrders, businessOverview, businessShell, objectsView } from './business.js';
-import { empty, heading, link, safe } from './ui.js';
+import { empty, heading, link, money, number, safe } from './ui.js';
 
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -134,7 +134,7 @@ function readCalc(form) {
 }
 function refreshCalc(form) {
   calc = readCalc(form);
-  if (!form.checkValidity()) {
+  if (!form.matches(':valid')) {
     calculation = null;
     calcError = '';
     return;
@@ -142,10 +142,35 @@ function refreshCalc(form) {
   try { calculation = estimate(calc); calcError = ''; }
   catch (error) { calculation = null; calcError = error.message; }
 }
-function showCalcResult(form) {
+function announceCalcResult() {
+  const status = app.querySelector('[data-calc-status]');
+  const summary = calculation
+    ? number(calculation.qty, 0) + ' шт.' + (calculation.cost === null ? '' : ' · ' + money(calculation.cost))
+    : calcError || 'Проверьте параметры кладки.';
+  if (status.textContent !== summary) status.textContent = summary;
+}
+
+function showCalcResult(form, announce = false) {
   refreshCalc(form);
   const result = app.querySelector('.calc-result');
-  result.innerHTML = calculatorResult(calc.id, calculation, calcError);
+  const body = result.querySelector('.calc-result-body');
+  const next = calculatorResult(calc.id, calculation, calcError);
+  const key = JSON.stringify([calc.id, calculation, calcError]);
+  if (body.dataset.result !== key) {
+    const previous = new Map([...body.querySelectorAll('[data-metric]')].map(el => [el.dataset.metric, el.textContent]));
+    body.innerHTML = next;
+    body.dataset.result = key;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const value of body.querySelectorAll('[data-metric]')) {
+        if (previous.get(value.dataset.metric) === value.textContent) continue;
+        value.animate([
+          { clipPath: 'inset(78% 0 0)', transform: 'translateY(.24em)' },
+          { clipPath: 'inset(-12% 0 -15%)', transform: 'translateY(0)' }
+        ], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+    }
+  }
+  if (announce) announceCalcResult();
   return result;
 }
 function updateQuote(form) {
@@ -170,25 +195,45 @@ app.addEventListener('input', event => {
   if (!form) return;
   if (input.name === 'query' && input.tagName === 'INPUT') filter(form);
   if (form.dataset.form === 'checkout' && input.tagName === 'INPUT') updateQuote(form);
-  if (form.dataset.form === 'calc' && input.tagName === 'INPUT') showCalcResult(form);
+  if (form.dataset.form === 'calc' && input.tagName === 'INPUT' && input.type !== 'radio') {
+    const margin = form.elements.margin;
+    const range = form.querySelector('[data-margin-range]');
+    const hint = form.querySelector('#reserve-hint');
+    if (input === range) margin.value = range.value;
+    if (input === margin && margin.validity.valid) range.value = margin.value;
+    const invalidMargin = !margin.validity.valid;
+    hint.classList.toggle('warn', invalidMargin);
+    hint.textContent = invalidMargin ? 'Введите запас от 0 до 50%.' : 'Передвиньте ползунок или введите точное значение от 0 до 50%.';
+    showCalcResult(form);
+  }
 });
 app.addEventListener('change', event => {
   const input = event.target;
   const form = input.closest('form[data-form]');
-  if (!form || input.tagName !== 'SELECT') return;
-  if (filter(form)) return;
-  if (form.dataset.form === 'checkout') updateQuote(form);
-  if (form.dataset.form === 'calc' && input.name === 'id') {
+  if (form?.dataset.form === 'calc' && input.name === 'id') {
     const material = productById(input.value);
     material.dimensions.forEach((value,i) => { form.elements['d'+i].value = String(value); });
     form.elements.thickness.value = String(material.dimensions[1] / 1000);
-    showCalcResult(form);
+    showCalcResult(form, true);
+    return;
   }
+  if (form?.dataset.form === 'calc') {
+    announceCalcResult();
+    return;
+  }
+  if (!form || input.tagName !== 'SELECT') return;
+  if (filter(form)) return;
+  if (form.dataset.form === 'checkout') updateQuote(form);
   if (form.dataset.form === 'inventory' && input.name === 'command') {
     form.querySelector('#move-to').hidden = input.value !== 'move';
     form.querySelector('#op-qty').textContent = ['adjust','count'].includes(input.value) ? 'Фактическое количество' : 'Количество';
   }
 });
+app.addEventListener('invalid', event => {
+  if (event.target.form?.dataset.form !== 'calc') return;
+  const group = event.target.closest('details');
+  if (group) group.open = true;
+}, true);
 app.addEventListener('submit', async event => {
   const form = event.target;
   const kind = form.dataset.form;
@@ -197,7 +242,7 @@ app.addEventListener('submit', async event => {
   try {
     if (filter(form)) return;
     if (kind === 'calc') {
-      const result = showCalcResult(form);
+      const result = showCalcResult(form, true);
       result.focus({ preventScroll: true });
       result.scrollIntoView({ block: 'nearest' });
     }

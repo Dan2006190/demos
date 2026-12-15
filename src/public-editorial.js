@@ -154,11 +154,20 @@ export function connectPublic() {
   addEventListener('scroll', updateHeader, { passive: true, signal });
   updateHeader();
 
-  const menu = root.querySelector('.mobile-menu');
-  root.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      menu.querySelector('summary').focus();
+  const menu = root.querySelector('#public-menu');
+  const burger = root.querySelector('.public-burger');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')), { signal });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) setMenu(false);
+  }, { signal });
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      setMenu(false);
+      burger.focus();
     }
   }, { signal });
 

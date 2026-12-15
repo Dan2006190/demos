@@ -2,11 +2,18 @@ import { cinematicHero } from './cinematic.js';
 import { assortment, contactBlock, filmStory, masked } from './public-editorial.js';
 import { localDate, productById, products, sites } from './data.ts';
 import { priceFor, quote, stock } from './domain.ts';
-import { badge, btn, demo, empty, heading, icon, label, link, logo, money, number, option, safe, searchField } from './ui.js';
+import { badge, btn, demo, empty, heading, icon, label, link, money, number, option, safe, searchField } from './ui.js';
 
 export const categories = [...new Set(products.map(product => product.category))];
 const categoryLink = name => 'catalog?category=' + encodeURIComponent(name);
 const categoryPictures = { Цемент: 'cement', Кирпич: 'brick', 'Газосиликатные блоки': 'aerated-concrete' };
+
+function publicLogo() {
+  return `<a class="brand" href="#/">
+    <img src="/assets/mark-ochre.svg" alt="" width="38" height="38">
+    <span>Промрезерв<small>Стройматериалы · Тамбов</small></span>
+  </a>`;
+}
 
 export function publicShell(view, state, page) {
   const count = state.carts.commerce.length;
@@ -14,17 +21,21 @@ export function publicShell(view, state, page) {
   const links = nav.map(([path, text]) => `<a href="#/${path}" ${page === path ? 'aria-current="page"' : ''}>${text}</a>`).join('');
   return `<div class="public-shell">
     <header class="site-nav"><div class="wide nav-inner">
-      ${logo('ПРОМРЕЗЕРВ', 'СТРОЙМАТЕРИАЛЫ · ТАМБОВ')}
-      <nav class="site-links" aria-label="Основная навигация">${links}</nav>
-      <div class="nav-actions"><a class="cabinet" href="#/business">Кабинет B2B</a><a class="cart-button" href="#/cart" aria-label="Корзина">${icon('cart', 20)}<span>${count}</span></a>
-      <details class="mobile-menu"><summary aria-label="Меню">${icon('list')}</summary><nav aria-label="Мобильная навигация">${links}<a href="#/business">Кабинет B2B</a></nav></details></div>
+      ${publicLogo()}
+      <nav id="public-menu" class="site-links" aria-label="Основная навигация">${links}<a class="mobile-cabinet" href="#/business">Кабинет B2B</a></nav>
+      <div class="nav-actions">
+        <a class="cabinet" href="#/business">Кабинет B2B</a>
+        <a class="cart-button" href="#/cart" aria-label="Корзина">${icon('cart', 20)}<span>${count}</span></a>
+        <button class="public-burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="public-menu"><span aria-hidden="true"></span></button>
+      </div>
     </div></header>
     <main id="content" tabindex="-1">${view}</main>
     ${footer()}
   </div>`;
 }
+
 function footer() {
-  return `<footer class="footer"><div class="wide footer-inner"><div>${logo()}<p>Поставка стройматериалов · Тамбов</p></div><div><a href="tel:+74752633116">+7 (4752) 63-31-16</a><a href="mailto:promrest@mail.ru">promrest@mail.ru</a><span>бульвар Строителей, 6Б</span></div><div><a href="#/business">Кабинет для организаций</a><a href="#/control">Система управления</a><span>Локальный прототип WEST DIGITAL</span></div></div></footer>`;
+  return `<footer class="footer"><div class="wide footer-inner"><div>${publicLogo()}<p>Поставка стройматериалов · Тамбов</p></div><div><a href="tel:+74752633116">+7 (4752) 63-31-16</a><a href="mailto:promrest@mail.ru">promrest@mail.ru</a><span>бульвар Строителей, 6Б</span></div><div><a href="#/business">Кабинет для организаций</a><a href="#/control">Система управления</a><span>Локальный прототип WEST DIGITAL</span></div></div></footer>`;
 }
 
 export function home() {
@@ -84,45 +95,71 @@ export function catalogResults(state, filters) {
   }).join('')}</div>` : empty('Товары по заданным условиям не найдены.')}`;
 }
 
+function calcField(name, title, unit, value, step, min = step, max = '') {
+  return `<label class="field calc-field"><span>${title}</span>
+    <span class="qty-box"><input name="${name}" type="number" inputmode="decimal" step="${step}" min="${min}" ${max ? `max="${max}"` : ''} value="${safe(value)}" aria-label="${title}, ${unit}" required><span aria-hidden="true">${unit}</span></span>
+  </label>`;
+}
+
 export function calculator(calc, result, error = '') {
-  const field = (name, title, unit, value, step) => `<label class="field calc-field"><span>${title}</span>
-    <span class="calc-number"><input name="${name}" type="number" inputmode="decimal" step="${step}" min="0" value="${safe(value)}" aria-label="${title}, ${unit}" required><span aria-hidden="true">${unit}</span></span></label>`;
-  return `<section class="wide section calculator-page">
+  const materials = products.filter(product => product.dimensions);
+  return `<div class="calculator-surface"><section class="wide section calculator-page">
     ${heading('Планирование закупки', 'Калькулятор кладки', 'Рассчитайте объём кирпича или блоков по размерам стен и проёмов.', demo)}
     <div class="calc-workspace"><form class="calc-form" data-form="calc">
-      <fieldset><legend><span>01</span> Материал</legend>
-        ${label('Позиция из каталога', `<select name="id">${products.filter(product => product.dimensions).map(product => option(product.id, product.name, calc.id)).join('')}</select>`)}
-      </fieldset>
-      <fieldset><legend><span>02</span> Размеры кладки</legend><div class="calc-fields">
-        ${field('length', 'Суммарная длина', 'м', calc.length, '.01')}${field('height', 'Высота', 'м', calc.height, '.01')}
-        ${field('thickness', 'Толщина', 'м', calc.thickness, '.001')}${field('openings', 'Площадь проёмов', 'м²', calc.openings, '.01')}
-        ${field('margin', 'Запас', '%', calc.margin, '.1')}</div>
-      </fieldset>
-      <fieldset><legend><span>03</span> Размеры изделия</legend>
-        <div class="calc-fields calc-dimensions">${['Длина', 'Ширина', 'Высота'].map((title, index) => field('d' + index, title + ' изделия', 'мм', calc.dimensions[index], '1')).join('')}</div>
-        <p class="calc-hint">Размеры из каталога позволяют перенести расчёт в заказ.</p>
-      </fieldset>
+      <div class="calc-step"><fieldset>
+        <legend class="step-title"><span aria-hidden="true">01</span> Материал</legend>
+        <div class="choices">
+          ${materials.map(product => `<label class="choice">
+            <input type="radio" name="id" value="${product.id}" ${product.id === calc.id ? 'checked' : ''}>
+            <span class="choice-body"><b>${product.name}</b><small>${product.dimensions.join(' × ')} мм · ${money(product.price)} / ${product.unit}</small></span>
+          </label>`).join('')}
+        </div>
+      </fieldset></div>
+      <div class="calc-step"><fieldset>
+        <legend class="step-title"><span aria-hidden="true">02</span> Геометрия кладки</legend>
+        <div class="calc-fields">
+          ${calcField('length', 'Суммарная длина', 'м', calc.length, '.01')}
+          ${calcField('height', 'Высота', 'м', calc.height, '.01')}
+          ${calcField('thickness', 'Толщина', 'м', calc.thickness, '.001')}
+          ${calcField('openings', 'Площадь проёмов', 'м²', calc.openings, '.01', 0)}
+        </div>
+      </fieldset></div>
+      <div class="calc-step"><fieldset>
+        <legend class="step-title"><span aria-hidden="true">03</span> Запас материала</legend>
+        <div class="qty-row">
+          <input type="range" min="0" max="50" step=".1" value="${safe(calc.margin)}" aria-label="Запас материала, проценты" aria-describedby="reserve-hint" data-margin-range>
+          ${calcField('margin', 'Запас', '%', calc.margin, '.1', 0, 50)}
+        </div>
+        <p class="calc-hint" id="reserve-hint">Передвиньте ползунок или введите точное значение от 0 до 50%.</p>
+      </fieldset></div>
+      <div class="calc-step"><details ${materials.find(product => product.id === calc.id)?.dimensions.some((value, index) => value !== calc.dimensions[index]) ? 'open' : ''}>
+        <summary class="step-title"><span aria-hidden="true">04</span> Размеры изделия ${icon('plus', 18)}</summary>
+        <div class="calc-fields calc-dimensions">${['Длина', 'Ширина', 'Высота'].map((title, index) => calcField('d' + index, title + ' изделия', 'мм', calc.dimensions[index], '1', 1, 2000)).join('')}</div>
+        <p class="calc-hint">Для переноса расчёта в корзину используйте размеры выбранного товара.</p>
+      </details></div>
       <button class="btn secondary">${icon('calc', 18)}Рассчитать</button>
-    </form><aside class="calc-result" tabindex="-1" aria-label="Результат расчёта" aria-live="polite">
-      ${calculatorResult(calc.id, result, error)}
+    </form><aside class="calc-result" tabindex="-1" aria-label="Результат расчёта">
+      <div class="calc-result-body">${calculatorResult(calc.id, result, error)}</div>
+      <p class="public-sr-only" role="status" data-calc-status></p>
     </aside></div>
-  </section>`;
+  </section></div>`;
 }
 
 export function calculatorResult(id, result, error = '') {
   const material = productById(id);
-  return `<p class="eyebrow">Предварительный расчёт</p><p class="calc-material">${material.name}</p>
-    ${error ? `<p class="calc-error">${safe(error)}</p>` : result ? `
-      <h2>${number(result.qty, 0)} <span>шт.</span></h2>
+  return `<p class="eyebrow">Предварительный расчёт</p>
+    ${error ? `<p class="calc-material">${material.name}</p><p class="calc-error">${safe(error)}</p>` : result ? `
+      <h2><span class="calc-value" data-metric="quantity">${number(result.qty, 0)}</span> <span class="calc-unit">шт.</span></h2>
+      <p class="calc-material">${material.name}</p>
       <dl class="facts-list">
         <div><dt>Объём стен без проёмов</dt><dd>${number(result.volume, 3)} м³</dd></div>
         <div><dt>Объём изделий с запасом</dt><dd>${number(result.materialVolume, 3)} м³</dd></div>
         <div><dt>Масса</dt><dd>${result.kg === null ? 'Нет данных' : number(result.kg) + ' кг'}</dd></div>
       </dl>
-      <div class="calc-cost"><span>Стоимость материалов</span><strong>${result.cost === null ? 'Нет данных' : money(result.cost)}</strong></div>
-      ${result.cost !== null ? btn('Добавить расчёт в корзину', 'calc-add', '', 'primary') : '<p>Для добавления к заказу используйте размеры товара из каталога.</p>'}
-      <p class="calc-note">Без швов и перевязки. Количество округляется вверх до целого изделия. Сверьте расчёт с проектной спецификацией.</p>`
-      : '<p class="calc-error">Заполните параметры кладки для предварительного расчёта.</p>'}`;
+      <div class="calc-cost"><span>Стоимость материалов</span><strong class="calc-value" data-metric="cost">${result.cost === null ? 'Нет данных' : money(result.cost)}</strong></div>
+      <p class="calc-note">Расчёт без швов и перевязки. Количество округляется вверх до целого изделия.</p>
+      ${result.cost !== null ? btn('Добавить расчёт в корзину', 'calc-add', '', 'primary') : '<p>Для заказа верните размеры из каталога.</p>'}`
+      : `<p class="calc-material">${material.name}</p><p class="calc-error">Проверьте параметры кладки для предварительного расчёта.</p>`}`;
 }
 
 export function cart(state, channel, form, business = false) {

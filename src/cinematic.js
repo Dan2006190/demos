@@ -18,6 +18,10 @@ const masters = {
 export function cinematicHero() {
   return `<section class="cinematic" aria-labelledby="cinematic-title">
     <div class="cinematic-scene" aria-hidden="true">
+      <picture class="cinematic-poster">
+        <source media="(max-width: 820px) and (orientation: portrait), (max-width: 600px)" srcset="/assets/hero/hero-mobile.webp">
+        <img src="/assets/hero/hero-desktop.webp" width="1280" height="720" alt="" fetchpriority="high">
+      </picture>
       <video muted playsinline preload="none"></video>
       <div class="cinematic-tone"></div>
       <div class="cinematic-roof"></div>
