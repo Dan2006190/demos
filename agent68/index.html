@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Агент 68 — недвижимость в Тамбове</title>
-<meta name="description" content="Квартиры и дома в Тамбове на 3D-карте города: подлёт к дому, 3D-планировка, ипотечный калькулятор. Агентство недвижимости «Агент 68».">
+<title>Agent 68 V2 — Dubai Business Bay</title>
+<meta name="description" content="Explore fictional Business Bay residences on a 3D map of Dubai, interactive concept floor plans and an illustrative AED mortgage calculator.">
 <meta name="theme-color" content="#eef0f2">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <style>
@@ -30,7 +30,7 @@ section{padding:90px 0}
 .btn.dark:hover{background:#2b3b4f}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
 
-/* шапка */
+/* header */
 .top{position:fixed;inset:0 0 auto;z-index:30;background:rgba(243,244,246,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -40,7 +40,7 @@ section{padding:90px 0}
 nav{display:flex;gap:24px;font-size:14px;font-weight:600}
 nav a{text-decoration:none;color:var(--mut)} nav a:hover{color:var(--ink)}
 
-/* карта */
+/* map */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px}
 #map{position:absolute;inset:0}
 .hero-card{position:absolute;left:20px;top:90px;z-index:5;max-width:430px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:26px;box-shadow:0 20px 50px rgba(20,30,45,.14)}
@@ -52,7 +52,7 @@ nav a{text-decoration:none;color:var(--mut)} nav a:hover{color:var(--ink)}
 .back{position:absolute;right:20px;top:86px;z-index:6;display:none}
 .back.on{display:inline-flex}
 
-/* метки */
+/* pins */
 .pin{transform:translateY(-6px);cursor:pointer;display:flex;flex-direction:column;align-items:center}
 .pin .tag{background:var(--acc);color:#fff;font:700 13px var(--f);padding:7px 11px;border-radius:10px;box-shadow:0 8px 20px rgba(20,30,45,.25);white-space:nowrap;transition:.2s}
 .pin .tag small{display:block;font-weight:500;font-size:11px;opacity:.75}
@@ -61,7 +61,7 @@ nav a{text-decoration:none;color:var(--mut)} nav a:hover{color:var(--ink)}
 .pin.office .tag{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .pin.office:after{background:var(--hi)}
 
-/* панель объекта */
+/* residence panel */
 .panel{position:absolute;right:20px;top:136px;bottom:20px;z-index:6;width:min(400px,calc(100% - 40px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(20,30,45,.2);overflow:auto;transform:translateX(120%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .panel.on{transform:none}
 .ph{height:190px;position:relative;background:linear-gradient(135deg,#cfd6df,#eef1f4);display:grid;place-items:center;overflow:hidden}
@@ -80,7 +80,7 @@ nav a{text-decoration:none;color:var(--mut)} nav a:hover{color:var(--ink)}
 .mini b{font-size:22px}
 .pb .btn{width:100%;margin-top:8px}
 
-/* блоки */
+/* content sections */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.25s}
 .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,30,45,.1)}
@@ -119,7 +119,7 @@ form input::placeholder{color:#93a3b7}
 footer{padding:34px 0 50px;color:var(--mut);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-/* 3D-квартира */
+/* 3D apartment */
 .tour{position:fixed;inset:0;z-index:50;background:rgba(15,19,25,.92);display:none}
 .tour.on{display:block}
 .tour canvas{display:block;width:100%;height:100%}
@@ -151,6 +151,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hint{bottom:14px;font-size:12px;white-space:normal;text-align:center;width:calc(100% - 32px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+
+/* Dubai experience */
+[hidden]{display:none!important}
+body.scene-open{overflow:hidden}
+.map-status{position:absolute;top:72px;left:50%;transform:translateX(-50%);z-index:4;max-width:90%;margin:0;padding:8px 12px;background:#fff;border-radius:8px;font-size:13px;text-align:center}
+.concept{position:absolute;top:12px;left:14px;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.scene-note{font-size:12px;color:var(--mut);margin:8px 0 4px}
+.btn:disabled{opacity:.55;cursor:default}
+.tour .bar{z-index:2;padding:12px;background:rgba(15,19,25,.68);border-radius:12px}
+.tour video{width:100%;height:100%;display:block;object-fit:contain;background:#0f1319}
+.tour .bar p{font-size:13px;margin:5px 0 0;color:#cdd5df}
+.scene-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.map-status{top:auto;bottom:65px}.tour .bar{left:12px;right:12px;top:12px}}
 </style>
 </head>
 <body>
@@ -159,32 +172,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <a class="logo" href="#">
       <svg viewBox="0 0 30 34" aria-hidden="true"><path d="M4 32V12l9-6v26zM15 32V2l11 7v23z" fill="#1e2a38"/><path d="M17 8h2M17 12h2M17 16h2M17 20h2M21 10h2M21 14h2M21 18h2M21 22h2M7 16h2M7 20h2M7 24h2" stroke="#fff" stroke-width="1.6"/></svg>
-      <span><b>АГЕНТ·68</b><small>Недвижимость</small></span>
+      <span><b>AGENT·68</b><small>DUBAI EDITION</small></span>
     </a>
-    <nav><a href="#map-sec">Карта</a><a href="#catalog">Объекты</a><a href="#mortgage">Ипотека</a><a href="#contacts">Контакты</a></nav>
-    <a class="btn dark sm" href="#contacts">Подобрать квартиру</a>
+    <nav><a href="#map-sec">City map</a><a href="#catalog">Residences</a><a href="#mortgage">Mortgage</a><a href="#contacts">Enquire</a></nav>
+    <a class="btn dark sm" href="#contacts">Find a residence</a>
   </div>
 </header>
 
 <main>
 <section class="hero" id="map-sec" style="padding:0">
-  <div id="map" aria-label="3D-карта Тамбова с объектами"></div>
+  <div id="map" aria-label="Interactive 3D map of Dubai Business Bay"></div>
+  <p class="map-status" id="mapStatus" role="status">Loading Dubai map…</p>
   <div class="hero-card">
-    <span class="eyebrow">Тамбов · 3D-карта</span>
-    <h1>Выберите дом,<br>а не объявление</h1>
-    <p>Нажмите на объект — подлетим к дому, покажем двор и что рядом, а потом пройдёмся по квартире в 3D.</p>
-    <div class="row"><a class="btn dark" href="#catalog">Все объекты</a><a class="btn" href="#mortgage">Посчитать ипотеку</a></div>
+    <span class="eyebrow">Dubai · Business Bay</span>
+    <h1>Discover the city.<br>Explore your residence.</h1>
+    <p>Explore Business Bay from above, select a fictional residence and step inside an interactive concept floor plan.</p>
+    <div class="row"><a class="btn dark" href="#catalog">Explore residences</a><a class="btn" href="#mortgage">Estimate mortgage</a></div>
   </div>
-  <button class="btn back" id="back" type="button">← Весь город</button>
+  <button class="btn back" id="back" type="button">← Business Bay</button>
   <aside class="panel" id="panel" aria-live="polite"></aside>
-  <div class="hint" id="hint">Нажмите на метку · перетаскивайте карту, чтобы облететь город</div>
+  <div class="hint" id="hint">Select a residence · drag to explore the city</div>
 </section>
 
 <section id="catalog">
   <div class="wrap">
-    <span class="eyebrow rv">Объекты</span>
-    <h2 class="rv">Квартиры и дома</h2>
-    <p class="mut rv">Это примеры объектов для демонстрации. Здесь будут ваши реальные предложения — агент добавляет их сам.</p>
+    <span class="eyebrow rv">Residences</span>
+    <h2 class="rv">Business Bay residences</h2>
+    <p class="mut rv">Six fictional residences at approximate locations. Prices, floor plans and property details are illustrative.</p>
     <div class="filters rv" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -192,23 +206,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="mortgage" style="padding-top:20px">
   <div class="wrap">
-    <span class="eyebrow rv">Ипотека</span>
-    <h2 class="rv">Сколько в месяц</h2>
+    <span class="eyebrow rv">Mortgage</span>
+    <h2 class="rv">Estimate your monthly payment</h2>
     <div class="calc">
       <div class="box rv">
-        <div class="field"><label>Стоимость квартиры <b id="vPrice"></b></label><input type="range" id="price" min="2000000" max="15000000" step="100000" value="5400000"></div>
-        <div class="field"><label>Первоначальный взнос <b id="vDown"></b></label><input type="range" id="down" min="10" max="80" step="1" value="20"></div>
-        <div class="field"><label>Срок <b id="vTerm"></b></label><input type="range" id="term" min="5" max="30" step="1" value="20"></div>
-        <div class="field"><label>Программа</label>
-          <div class="seg" id="prog"><button type="button" data-r="6" aria-pressed="true">Семейная 6%</button><button type="button" data-r="20">Рыночная ~20%</button><button type="button" data-r="2">Дальневост. 2%</button></div>
+        <div class="field"><label for="price">Property price <b id="vPrice"></b></label><input type="range" id="price" min="800000" max="8000000" step="10000" value="3650000"></div>
+        <div class="field"><label for="down">Down payment <b id="vDown"></b></label><input type="range" id="down" min="10" max="80" step="1" value="20"></div>
+        <div class="field"><label for="term">Loan term <b id="vTerm"></b></label><input type="range" id="term" min="5" max="30" step="1" value="20"></div>
+        <div class="field"><label>Example annual rate</label>
+          <div class="seg" id="prog"><button type="button" data-r="6" aria-pressed="true">6% example</button><button type="button" data-r="4">4% example</button><button type="button" data-r="8">8% example</button></div>
         </div>
       </div>
       <div class="box rv">
-        <span class="eyebrow">Ежемесячный платёж</span>
+        <span class="eyebrow">Monthly payment</span>
         <div class="pay" id="pay"></div>
         <p class="sub" id="paySub"></p>
-        <p class="sub">Ставки — ориентир. Точные условия банков подберёт агент бесплатно.</p>
-        <a class="btn dark" href="#contacts" style="width:100%">Подобрать с этим платежом</a>
+        <p class="sub">Illustrative calculation only. Rates and terms are examples, and fees are excluded.</p>
+        <a class="btn dark" href="#contacts" style="width:100%">Enquire about financing</a>
       </div>
     </div>
   </div>
@@ -218,36 +232,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="lead rv">
       <div>
-        <span class="eyebrow">Заявка</span>
-        <h2>Подберём за 3 дня</h2>
-        <p>Ответьте на три вопроса — агент сразу пришлёт подходящие варианты и расскажет про ипотеку.</p>
-        <p style="margin-top:22px">Тамбов, Интернациональная ул., 16Б, офис 313<br><span data-c="phone"></span><br>68 отзывов на Яндекс Картах</p>
+        <span class="eyebrow">Viewing enquiry</span>
+        <h2>Discover your options</h2>
+        <p>Explore how a prospective buyer could request a viewing and share their preferences.</p>
+        <p style="margin-top:22px">Dubai, United Arab Emirates<br>Business Bay · Demonstration experience</p>
       </div>
       <form id="form" novalidate>
-        <input name="name" placeholder="Имя" autocomplete="name">
-        <input name="phone" type="tel" placeholder="Телефон" autocomplete="tel">
-        <select name="budget"><option>Бюджет до 4 млн</option><option>4–7 млн</option><option>7–10 млн</option><option>Больше 10 млн</option></select>
-        <select name="pay"><option>Ипотека</option><option>Наличные</option><option>Материнский капитал + ипотека</option><option>Продаю свою и покупаю</option></select>
-        <select name="when"><option>Купить в течение месяца</option><option>В течение 3 месяцев</option><option>Пока присматриваюсь</option></select>
-        <button class="btn" type="submit">Отправить заявку</button>
-        <div class="ok" id="ok">Готово! Агент свяжется с вами в течение часа.</div>
-        <p style="font-size:12px;margin:0;color:#93a3b7">Демо-версия: форма показывает, как будет выглядеть заявка.</p>
+        <input name="name" placeholder="Name" aria-label="Name" autocomplete="name">
+        <input name="phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel">
+        <select name="budget" aria-label="Budget"><option>Budget under AED 2M</option><option>AED 2–4M</option><option>AED 4–6M</option><option>Over AED 6M</option></select>
+        <select name="pay" aria-label="Payment preference"><option>Mortgage</option><option>Cash</option><option>Developer payment plan</option><option>Undecided</option></select>
+        <select name="when" aria-label="Purchase timeframe"><option>Within a month</option><option>Within three months</option><option>Just exploring</option></select>
+        <button class="btn" type="submit">Preview enquiry</button>
+        <div class="ok" id="ok">Your demo enquiry is ready. No data has been sent.</div>
+        <p style="font-size:12px;margin:0;color:#93a3b7">Demo form only. No enquiry is submitted or stored.</p>
       </form>
     </div>
     <div class="bot rv">
-      <div><span class="eyebrow">Телеграм-бот</span><h3 style="font-size:22px">Новые объекты — сразу вам</h3><p class="mut" style="margin:0">Задайте фильтр — бот пришлёт квартиру раньше, чем она появится на Авито.</p></div>
-      <div class="msg">🏠 Новая 2-комнатная · Северный · 4,9 млн<br><span class="mut">58 м², 7/10 эт., ремонт. Смотреть в 3D →</span></div>
-      <a class="btn dark" href="#" onclick="return false">Подписаться в Telegram</a>
+      <div><span class="eyebrow">Telegram preview</span><h3 style="font-size:22px">Residence alerts</h3><p class="mut" style="margin:0">Preview a future property alert based on buyer preferences.</p></div>
+      <div class="msg">New concept listing · Nacre Bay · AED 3.65M<br><span class="mut">118 m² · Floor 21/28 · Explore in 3D →</span></div>
+      <button class="btn dark" type="button" disabled>Alerts coming later</button>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><div><b style="color:var(--ink)">АГЕНТ·68</b> · агентство недвижимости в Тамбове</div><div>Демо-сайт · объекты и цены — примеры · карта © OpenStreetMap, OpenFreeMap</div></div></footer>
+<footer><div class="wrap"><div><b style="color:var(--ink)">AGENT·68</b> · Dubai Edition</div><div>Demo · fictional residences and prices · Map © OpenStreetMap, OpenFreeMap</div></div></footer>
 
-<div class="tour" id="tour" role="dialog" aria-label="3D-планировка квартиры">
-  <div class="bar"><h3 id="tourTitle">3D-планировка</h3><button class="btn sm" id="tourClose" type="button">Закрыть ✕</button></div>
-  <div class="rooms" id="tourRooms"></div>
+<div class="tour" id="tour" role="dialog" aria-label="Residence experience" aria-modal="true" data-stage="map">
+  <video id="approachVideo" muted playsinline preload="none" hidden aria-label="Cinematic approach"></video>
+  <div class="bar">
+    <div><h3 id="tourTitle">Interactive concept plan</h3><p id="sceneStatus" role="status"></p></div>
+    <div class="scene-actions"><button class="btn sm" id="skipApproach" type="button" hidden>Skip film</button><button class="btn sm" id="tourClose" type="button">Back to map ✕</button></div>
+  </div>
+  <div class="rooms" id="tourRooms" hidden></div>
 </div>
 
 <script src="vendor/maplibre-gl.js"></script>
