@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>СтройДемо — ремонт и строительство в Тамбове (пример)</title>
-<meta name="description" content="Демо-сайт строительной компании в Тамбове: услуги, калькулятор сметы, ремонт в 3D. Все данные — пример.">
+<title data-ru="СтройДемо — ремонт и строительство в Тамбове (пример)">BuildWorks – Renovation and Construction Demo</title>
+<meta name="description" content="BuildWorks is a construction portfolio demo with sample services, an estimate calculator, and a 3D renovation planner." data-ru-content="Демо-сайт строительной компании в Тамбове: услуги, калькулятор сметы, ремонт в 3D. Все данные — пример.">
 <meta name="theme-color" content="#121314">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap">
 <!-- Цены калькулятора и «Ремонта в 3D» — в общем файле prices.js (объект PRICES) -->
+<script src="../portfolio-locale.js"></script>
+<script src="locale.js"></script>
 <script src="prices.js"></script>
 <script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
 <style>
@@ -90,6 +92,7 @@ section{scroll-margin-top:72px}
   .menu a{padding:16px clamp(16px,4vw,40px);border-bottom:1px solid var(--kline);opacity:1}
 }
 @media(max-width:440px){ .top-right .btn{display:none} .logo .tag{display:none} }
+@media(max-width:360px){ .top .wrap,.top-right{gap:6px} .logo{gap:6px} .logo-t{font-size:20px} html[lang="en"] .hero h1{font-size:44px} }
 
 /* ---------- первый экран ---------- */
 .hero{position:relative;min-height:min(100vh,940px);min-height:min(100svh,940px);display:flex;align-items:flex-end;background:radial-gradient(120% 90% at 78% 30%,#26272a 0%,var(--night) 58%);color:var(--kcream);overflow:hidden;padding:140px 0 0}
@@ -170,7 +173,7 @@ html.js:not(.rm) .hero-art .fade{opacity:0;animation:fadeIn 1.2s ease 1.8s forwa
 .qty-box span{color:var(--muted);font-weight:600}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
 .hint.warn{color:var(--err)}
-@media(max-width:480px){ .qty-row{flex-direction:column;align-items:stretch;gap:8px} .qty-box input{flex:1;width:auto} }
+@media(max-width:480px){ .qty-row{flex-direction:column;align-items:stretch;gap:8px} .qty-box input{flex:1;width:auto;min-width:0} }
 .checks{display:grid;gap:10px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--paper);transition:border-color .2s,background .2s}
 .check:hover{border-color:var(--brass-l)}
@@ -193,7 +196,7 @@ html.js:not(.rm) .hero-art .fade{opacity:0;animation:fadeIn 1.2s ease 1.8s forwa
 .res-btns{display:grid;gap:10px}
 .res-btns .btn-ghost{color:var(--kcream);border-color:rgba(239,231,216,.25)}
 .res-btns .btn-ghost:hover{border-color:var(--brass-l)}
-@media(max-width:900px){ .calc{grid-template-columns:1fr} .result{position:static} }
+@media(max-width:900px){ .calc{grid-template-columns:minmax(0,1fr)} .result{position:static} }
 @media(max-width:400px){ .res-table td:last-child{white-space:normal} .result{padding:22px 18px} }
 
 /* ---------- 3D ---------- */
@@ -230,9 +233,10 @@ html.js:not(.rm) .hero-art .fade{opacity:0;animation:fadeIn 1.2s ease 1.8s forwa
 
 /* ---------- контакты ---------- */
 .contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-@media(max-width:860px){ .contacts{grid-template-columns:1fr} }
+@media(max-width:860px){ .contacts{grid-template-columns:minmax(0,1fr)} }
 .c-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--kline)}
 .c-list li{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--kline)}
+.c-list li>div{min-width:0;overflow-wrap:anywhere}
 .c-list .ico{width:42px;height:42px;border-radius:50%;border:1px solid var(--kline);display:grid;place-items:center;flex:none;color:var(--brass-l)}
 .c-list small{display:block;color:var(--kmut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .c-list a,.c-list b{color:var(--kcream);font:600 22px/1.25 var(--f-d);text-decoration:none}
@@ -303,28 +307,30 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
 .hero-chips .mk-chip:nth-child(1){right:5%;top:24%}.hero-chips .mk-chip:nth-child(2){right:3%;top:58%}.hero-chips .mk-chip:nth-child(3){right:24%;top:69%}
 @media(max-width:900px){.hero-chips{display:none}}
 </style>
+<style>.stroy-language{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.stroy-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.stroy-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.stroy-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.stroy-language{display:none}}</style>
 </head>
 <body>
 
-<div class="demo-bar">Демо-сайт: компания «СтройДемо» — цены, работы и контакты <b>пример</b></div>
+<div class="demo-bar"><span data-ru="Демо-сайт: компания «СтройДемо» — цены, работы и контакты ">BuildWorks portfolio demo covering services, sample estimates, and contacts </span><b><span data-ru="пример">Sample</span></b></div>
 
 <header class="top" id="top-bar">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="СтройДемо — наверх">
+    <a href="#top" class="logo" aria-label="BuildWorks, back to top" data-ru-label="СтройДемо — наверх">
       <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg></span>
-      <span class="logo-t">СтройДемо</span> <span class="tag">пример</span>
+      <span class="logo-t"><span data-ru="СтройДемо">BuildWorks</span></span> <span class="tag"><span data-ru="пример">Sample</span></span>
     </a>
-    <nav class="menu" id="menu" aria-label="Меню">
-      <a href="#services">Услуги</a>
-      <a href="#calc">Калькулятор</a>
-      <a href="viz.html">Ремонт в 3D</a>
-      <a href="#portfolio">Объекты</a>
-      <a href="#steps">Этапы</a>
-      <a href="#contacts">Контакты</a>
+    <nav class="menu" id="menu" aria-label="Menu" data-ru-label="Меню">
+      <a href="#services"><span data-ru="Услуги">Services</span></a>
+      <a href="#calc"><span data-ru="Калькулятор">Estimator</span></a>
+      <a href="viz.html"><span data-ru="Ремонт в 3D">3D planner</span></a>
+      <a href="#portfolio"><span data-ru="Объекты">Projects</span></a>
+      <a href="#steps"><span data-ru="Этапы">Our process</span></a>
+      <a href="#contacts"><span data-ru="Контакты">Contact</span></a>
     </nav>
     <div class="top-right">
-      <a href="#calc" class="btn btn-acc btn-sm">Рассчитать</a>
-      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <div class="stroy-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+      <a href="#calc" class="btn btn-acc btn-sm"><span data-ru="Рассчитать">Estimate</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" data-ru-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
   </div>
 </header>
@@ -356,65 +362,65 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
         <text x="270" y="594">12 000</text><text x="560" y="594">8 400</text>
         <text x="812" y="420" transform="rotate(90 812 420)">6 900</text>
         <text x="84" y="430" transform="rotate(-90 84 430)">3 300</text>
-        <text x="600" y="134">ФАСАД А–Б · М 1:100</text>
+        <text x="600" y="134" data-ru="ФАСАД А–Б · М 1:100">ELEVATION A–B · 1:100</text>
       </g>
     </svg>
-    <div class="hero-chips" data-mk-chips aria-hidden="true"><span class="mk-chip">Смета фиксируется в договоре</span><span class="mk-chip">Ремонт в 3D до начала работ</span><span class="mk-chip">Гарантия 3 года</span></div>
+    <div class="hero-chips" data-mk-chips aria-hidden="true"><span class="mk-chip"><span data-ru="Смета фиксируется в договоре">Fixed contract price</span></span><span class="mk-chip"><span data-ru="Ремонт в 3D до начала работ">Preview your renovation in 3D</span></span><span class="mk-chip"><span data-ru="Гарантия 3 года">Three-year workmanship warranty</span></span></div>
     <div class="wrap hero-in">
-      <p class="kicker">Тамбов · ремонт и строительство <span class="tag">пример</span></p>
-      <h1 data-mk-split>Строим так, <em>как&nbsp;для&nbsp;себя</em></h1>
-      <p class="lead">Квартиры под ключ, фундаменты, кровля и фасады — с фиксированной сметой в договоре. Узнайте примерную стоимость за минуту в онлайн-калькуляторе.</p>
+      <p class="kicker"><span data-ru="Тамбов · ремонт и строительство ">Alder Bay, Oregon · Renovation and construction </span><span class="tag"><span data-ru="пример">Sample</span></span></p>
+      <h1 data-mk-split><span data-ru="Строим так, ">Renovations built </span><em><span data-ru="как для себя">with care</span></em></h1>
+      <p class="lead"><span data-ru="Квартиры под ключ, фундаменты, кровля и фасады — с фиксированной сметой в договоре. Узнайте примерную стоимость за минуту в онлайн-калькуляторе.">From complete renovations to foundations, roofs, and siding, we work to a fixed contract price. Get an initial estimate in minutes.</span></p>
       <div class="hero-btns">
-        <a href="#calc" class="btn btn-acc">Рассчитать стоимость <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button type="button" class="btn btn-ghost" data-open-lead>Заказать замер</button>
+        <a href="#calc" class="btn btn-acc"><span data-ru="Рассчитать стоимость ">Get an estimate </span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button type="button" class="btn btn-ghost" data-open-lead><span data-ru="Заказать замер">Request a site visit</span></button>
       </div>
       <div class="facts">
-        <div class="fact"><b data-mk-count>12<i> лет</i></b><span>на рынке Тамбова</span></div>
-        <div class="fact"><b data-mk-count>340<i>+</i></b><span>сданных объектов</span></div>
-        <div class="fact"><b data-mk-count>3<i> года</i></b><span>гарантии на работы</span></div>
+        <div class="fact"><b data-mk-count>12<i><span data-ru=" лет"> years</span></i></b><span><span data-ru="на рынке Тамбова">serving Alder Bay</span></span></div>
+        <div class="fact"><b data-mk-count>340<i>+</i></b><span><span data-ru="сданных объектов">projects completed</span></span></div>
+        <div class="fact"><b data-mk-count>3<i><span data-ru=" года"> years</span></i></b><span><span data-ru="гарантии на работы">workmanship coverage</span></span></div>
       </div>
     </div>
-    <small>* Цифры условные — демонстрационный пример.</small>
+    <small><span data-ru="* Цифры условные — демонстрационный пример.">* Illustrative figures for this portfolio demo.</span></small>
   </section>
 
   <!-- SERVICES -->
   <section class="sec" id="services">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker">Что мы делаем</p>
-        <h2 class="h2">Услуги</h2>
-        <p>Цены «от» — примерные, по уровню «Эконом» (работы + материалы). Нажмите «Рассчитать», чтобы получить вилку под ваш объект.</p>
+        <p class="kicker"><span data-ru="Что мы делаем">What we do</span></p>
+        <h2 class="h2"><span data-ru="Услуги">Services</span></h2>
+        <p><span data-ru="Цены «от» — примерные, по уровню «Эконом» (работы + материалы). Нажмите «Рассчитать», чтобы получить вилку под ваш объект.">Sample starting prices cover labor and Essential materials. Choose a service to estimate your project.</span></p>
       </div>
       <ul class="svc">
         <li class="rv">
-          <h3>Ремонт квартир под ключ</h3>
-          <p>Черновые и чистовые работы, электрика, сантехника, отделка. Один договор, одна ответственность.</p>
-          <div class="price-from"><span data-from="turnkey"></span><small>пример</small></div>
-          <button type="button" class="btn btn-light btn-sm" data-work="turnkey">Рассчитать</button>
+          <h3><span data-ru="Ремонт квартир под ключ">Complete apartment renovation</span></h3>
+          <p><span data-ru="Черновые и чистовые работы, электрика, сантехника, отделка. Один договор, одна ответственность.">From rough-in and utilities to finished surfaces, one team handles your renovation under one contract.</span></p>
+          <div class="price-from"><span data-from="turnkey"></span><small><span data-ru="пример">Sample</span></small></div>
+          <button type="button" class="btn btn-light btn-sm" data-work="turnkey"><span data-ru="Рассчитать">Estimate</span></button>
         </li>
         <li class="rv">
-          <h3>Косметический ремонт</h3>
-          <p>Обои, покраска, напольные покрытия, замена дверей — освежим интерьер без капитальных работ.</p>
-          <div class="price-from"><span data-from="cosmetic"></span><small>пример</small></div>
-          <button type="button" class="btn btn-light btn-sm" data-work="cosmetic">Рассчитать</button>
+          <h3><span data-ru="Косметический ремонт">Cosmetic renovation</span></h3>
+          <p><span data-ru="Обои, покраска, напольные покрытия, замена дверей — освежим интерьер без капитальных работ.">Refresh your space with wallpaper, painting, flooring, and replacement doors.</span></p>
+          <div class="price-from"><span data-from="cosmetic"></span><small><span data-ru="пример">Sample</span></small></div>
+          <button type="button" class="btn btn-light btn-sm" data-work="cosmetic"><span data-ru="Рассчитать">Estimate</span></button>
         </li>
         <li class="rv">
-          <h3>Фундамент</h3>
-          <p>Ленточные, плитные и свайные фундаменты для домов, бань и пристроек. Армирование и бетон с паспортом.</p>
-          <div class="price-from"><span data-from="foundation"></span><small>пример</small></div>
-          <button type="button" class="btn btn-light btn-sm" data-work="foundation">Рассчитать</button>
+          <h3><span data-ru="Фундамент">Foundations</span></h3>
+          <p><span data-ru="Ленточные, плитные и свайные фундаменты для домов, бань и пристроек. Армирование и бетон с паспортом.">Strip, slab, and pile foundations for homes, saunas, and additions, with reinforcement and certified concrete.</span></p>
+          <div class="price-from"><span data-from="foundation"></span><small><span data-ru="пример">Sample</span></small></div>
+          <button type="button" class="btn btn-light btn-sm" data-work="foundation"><span data-ru="Рассчитать">Estimate</span></button>
         </li>
         <li class="rv">
-          <h3>Кровля</h3>
-          <p>Металлочерепица, профнастил, мягкая и фальцевая кровля. Монтаж, ремонт, утепление.</p>
-          <div class="price-from"><span data-from="roof"></span><small>пример</small></div>
-          <button type="button" class="btn btn-light btn-sm" data-work="roof">Рассчитать</button>
+          <h3><span data-ru="Кровля">Roofing</span></h3>
+          <p><span data-ru="Металлочерепица, профнастил, мягкая и фальцевая кровля. Монтаж, ремонт, утепление.">Metal tile, corrugated panels, asphalt shingles, and standing seam. Installation, repairs, and insulation.</span></p>
+          <div class="price-from"><span data-from="roof"></span><small><span data-ru="пример">Sample</span></small></div>
+          <button type="button" class="btn btn-light btn-sm" data-work="roof"><span data-ru="Рассчитать">Estimate</span></button>
         </li>
         <li class="rv">
-          <h3>Фасад</h3>
-          <p>Утепление, штукатурка, сайдинг, вентфасады и облицовка камнем — тепло и внешний вид дома.</p>
-          <div class="price-from"><span data-from="facade"></span><small>пример</small></div>
-          <button type="button" class="btn btn-light btn-sm" data-work="facade">Рассчитать</button>
+          <h3><span data-ru="Фасад">Siding and cladding</span></h3>
+          <p><span data-ru="Утепление, штукатурка, сайдинг, вентфасады и облицовка камнем — тепло и внешний вид дома.">Improve the exterior with insulation, stucco, siding, rainscreen cladding, or stone veneer.</span></p>
+          <div class="price-from"><span data-from="facade"></span><small><span data-ru="пример">Sample</span></small></div>
+          <button type="button" class="btn btn-light btn-sm" data-work="facade"><span data-ru="Рассчитать">Estimate</span></button>
         </li>
       </ul>
     </div>
@@ -424,49 +430,49 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   <section class="sec calc-sec" id="calc">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker">Смета за минуту</p>
-        <h2 class="h2">Калькулятор</h2>
-        <p>Четыре шага — и вы видите вилку цены с разбивкой по работам и материалам. Цены примерные: компания заменит их на актуальные.</p>
+        <p class="kicker"><span data-ru="Смета за минуту">Quick project estimate</span></p>
+        <h2 class="h2"><span data-ru="Калькулятор">Estimator</span></h2>
+        <p><span data-ru="Четыре шага — и вы видите вилку цены с разбивкой по работам и материалам. Цены примерные: компания заменит их на актуальные.">Four steps give you a price range with a breakdown for labor and materials. Rates are illustrative.</span></p>
       </div>
       <div class="calc">
         <div>
           <div class="step">
-            <div class="step-title"><span class="step-num">1</span>Вид работ</div>
-            <div class="choices works" id="workGrid" role="radiogroup" aria-label="Вид работ"></div>
+            <div class="step-title"><span class="step-num">1</span><span data-ru="Вид работ">Project type</span></div>
+            <div class="choices works" id="workGrid" role="radiogroup" aria-label="Project type" data-ru-label="Вид работ"></div>
           </div>
           <div class="step">
-            <div class="step-title"><span class="step-num">2</span><span id="qtyLabel">Площадь</span></div>
+            <div class="step-title"><span class="step-num">2</span><span id="qtyLabel"><span data-ru="Площадь">Area</span></span></div>
             <div class="qty-row">
-              <input type="range" id="qtyRange" aria-label="Площадь или объём">
+              <input type="range" id="qtyRange" aria-label="Area or volume" data-ru-label="Площадь или объём">
               <div class="qty-box">
-                <input type="text" id="qtyInput" inputmode="decimal" autocomplete="off" aria-label="Значение площади или объёма">
-                <span id="qtyUnit">м²</span>
+                <input type="text" id="qtyInput" inputmode="decimal" autocomplete="off" aria-label="Area or volume value" data-ru-label="Значение площади или объёма">
+                <span id="qtyUnit"><span data-ru="м²">m²</span></span>
               </div>
             </div>
             <p class="hint" id="qtyHint"></p>
           </div>
           <div class="step">
-            <div class="step-title"><span class="step-num">3</span>Уровень материалов</div>
-            <div class="choices levels" id="levelGrid" role="radiogroup" aria-label="Уровень материалов"></div>
+            <div class="step-title"><span class="step-num">3</span><span data-ru="Уровень материалов">Materials tier</span></div>
+            <div class="choices levels" id="levelGrid" role="radiogroup" aria-label="Materials tier" data-ru-label="Уровень материалов"></div>
           </div>
           <div class="step">
-            <div class="step-title"><span class="step-num">4</span>Дополнительные опции</div>
+            <div class="step-title"><span class="step-num">4</span><span data-ru="Дополнительные опции">Options</span></div>
             <div class="checks" id="optList"></div>
             <p class="na" id="optNa" hidden></p>
           </div>
         </div>
 
         <aside class="result" id="result" aria-live="polite">
-          <div class="lbl">Примерная стоимость</div>
+          <div class="lbl"><span data-ru="Примерная стоимость">Estimated cost</span></div>
           <div class="res-price" id="resPrice">—</div>
           <div class="res-meta" id="resMeta"></div>
           <div class="res-per" id="resPer"></div>
           <table class="res-table"><tbody id="resBody"></tbody></table>
-          <div class="res-note">Цены примерные (демо) — компания заменит их на свои. Точная смета — после бесплатного выезда замерщика.</div>
+          <div class="res-note"><span data-ru="Цены примерные (демо) — компания заменит их на свои. Точная смета — после бесплатного выезда замерщика.">Prices are illustrative. A site visit would determine the final estimate.</span></div>
           <div class="res-btns">
-            <button type="button" class="btn btn-acc" data-open-lead>Получить точную смету</button>
-            <button type="button" class="btn btn-ghost" data-print>Скачать расчёт PDF</button>
-            <a href="viz.html" class="btn btn-ghost">Посмотреть ремонт в 3D</a>
+            <button type="button" class="btn btn-acc" data-open-lead><span data-ru="Получить точную смету">Request an itemized estimate</span></button>
+            <button type="button" class="btn btn-ghost" data-print><span data-ru="Скачать расчёт PDF">Download estimate PDF</span></button>
+            <a href="viz.html" class="btn btn-ghost"><span data-ru="Посмотреть ремонт в 3D">Preview your renovation in 3D</span></a>
           </div>
         </aside>
       </div>
@@ -477,11 +483,11 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   <section class="sec dark viz" id="viz3d">
     <div class="wrap">
       <div class="rv">
-        <p class="kicker">Ремонт в 3D <span class="tag">пример</span></p>
-        <h2 class="h2">Посмотрите ремонт до&nbsp;того, как он начнётся</h2>
-        <p data-mk-words>Задайте размеры комнаты, где окно и дверь, выберите пол, стены и потолок — и посмотрите комнату сверху или изнутри. Смета пересчитывается сразу.</p>
+        <p class="kicker"><span data-ru="Ремонт в 3D ">3D planner </span><span class="tag"><span data-ru="пример">Sample</span></span></p>
+        <h2 class="h2"><span data-ru="Посмотрите ремонт до того, как он начнётся">See your renovation before work begins</span></h2>
+        <p data-mk-words><span data-ru="Задайте размеры комнаты, где окно и дверь, выберите пол, стены и потолок — и посмотрите комнату сверху или изнутри. Смета пересчитывается сразу.">Set the room dimensions, position the window and door, and choose your floor, wall, and ceiling finishes. Explore from above or step inside while the estimate updates.</span></p>
         <div class="btns" style="margin-top:28px">
-          <a href="viz.html" class="btn btn-acc">Открыть 3D-планировщик <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="viz.html" class="btn btn-acc"><span data-ru="Открыть 3D-планировщик ">Open the 3D planner </span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
       <svg class="viz-art rv" viewBox="0 0 520 420" fill="none" stroke="currentColor" aria-hidden="true">
@@ -501,8 +507,8 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
         <path stroke-width="1.1" d="M150 300l70 36 60-31-70-36zM150 300v18l70 36v-18M220 336v18l60-31v-18"/>
         <path stroke-width="1.1" d="M300 330l40 20 34-18-40-20zM300 330v26M374 312v26M340 350v26"/>
         <g fill="currentColor" stroke="none" font-family="Manrope,Arial,sans-serif" font-size="11" letter-spacing="1.4" opacity=".8">
-          <text x="380" y="372">4,0 × 3,0 м</text>
-          <text x="60" y="345">ЛАМИНАТ · ДУБ</text>
+          <text x="380" y="372" data-ru="4,0 × 3,0 м">4.0 × 3.0 m</text>
+          <text x="60" y="345" data-ru="ЛАМИНАТ · ДУБ">OAK LAMINATE</text>
         </g>
       </svg>
     </div>
@@ -512,31 +518,31 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   <section class="sec" id="portfolio">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker">Объекты</p>
-        <h2 class="h2">До и после <span class="tag">пример</span></h2>
-        <p>Здесь будут реальные фотографии объектов компании. Сейчас — эскизы-заглушки.</p>
+        <p class="kicker"><span data-ru="Объекты">Projects</span></p>
+        <h2 class="h2"><span data-ru="До и после ">Before and after </span><span class="tag"><span data-ru="пример">Sample</span></span></h2>
+        <p><span data-ru="Здесь будут реальные фотографии объектов компании. Сейчас — эскизы-заглушки.">Concept sketches show the scope of each sample project.</span></p>
       </div>
       <div class="pf">
         <article class="pf-card rv">
           <div class="ba">
-            <div class="ph before"><span class="badge">до</span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 75h90M15 75V25h70v50M15 25l35-20 35 20" stroke-dasharray="3 3"/><path d="M30 40h18v20H30zM58 40h14v35"/></svg>черновая</div>
-            <div class="ph after"><span class="badge">после</span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 75h90M15 75V25h70v50M15 25l35-20 35 20"/><path d="M30 40h18v20H30zM39 40v20M58 40h14v35"/><path d="M20 70h20M60 70h20" opacity=".6"/></svg>под ключ</div>
+            <div class="ph before"><span class="badge"><span data-ru="до">before</span></span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 75h90M15 75V25h70v50M15 25l35-20 35 20" stroke-dasharray="3 3"/><path d="M30 40h18v20H30zM58 40h14v35"/></svg><span data-ru="черновая">unfinished</span></div>
+            <div class="ph after"><span class="badge"><span data-ru="после">after</span></span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 75h90M15 75V25h70v50M15 25l35-20 35 20"/><path d="M30 40h18v20H30zM39 40v20M58 40h14v35"/><path d="M20 70h20M60 70h20" opacity=".6"/></svg><span data-ru="под ключ">move-in ready</span></div>
           </div>
-          <div class="pf-body"><h3>Квартира 54 м², под ключ</h3><p>Тамбов · 2 месяца · уровень «Стандарт» (пример)</p></div>
+          <div class="pf-body"><h3><span data-ru="Квартира 54 м², под ключ">54 m² apartment renovation</span></h3><p><span data-ru="Тамбов · 2 месяца · уровень «Стандарт» (пример)">Alder Bay · 2 months · Standard materials (sample)</span></p></div>
         </article>
         <article class="pf-card rv">
           <div class="ba">
-            <div class="ph before"><span class="badge">до</span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 75h90M15 75V40h70v35" /><path d="M10 42 50 12l40 30" stroke-dasharray="3 3"/></svg>старая кровля</div>
-            <div class="ph after"><span class="badge">после</span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 75h90M15 75V40h70v35M8 43 50 10l42 33"/><path d="M18 36l32-25 32 25M28 29l22-17 22 17" opacity=".6"/></svg>металлочерепица</div>
+            <div class="ph before"><span class="badge"><span data-ru="до">to</span></span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 75h90M15 75V40h70v35" /><path d="M10 42 50 12l40 30" stroke-dasharray="3 3"/></svg><span data-ru="старая кровля">Existing roof</span></div>
+            <div class="ph after"><span class="badge"><span data-ru="после">after</span></span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 75h90M15 75V40h70v35M8 43 50 10l42 33"/><path d="M18 36l32-25 32 25M28 29l22-17 22 17" opacity=".6"/></svg><span data-ru="металлочерепица">Metal tile</span></div>
           </div>
-          <div class="pf-body"><h3>Кровля частного дома 140 м²</h3><p>Тамбовский район · 12 дней · металлочерепица (пример)</p></div>
+          <div class="pf-body"><h3><span data-ru="Кровля частного дома 140 м²">140 m² roof replacement</span></h3><p><span data-ru="Тамбовский район · 12 дней · металлочерепица (пример)">Alder Bay area · 12 days · Metal tile (sample)</span></p></div>
         </article>
         <article class="pf-card rv">
           <div class="ba">
-            <div class="ph before"><span class="badge">до</span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 75h90M12 75V20h76v55" stroke-dasharray="3 3"/><path d="M24 32h16v16H24zM60 32h16v16H60z"/></svg>голый газоблок</div>
-            <div class="ph after"><span class="badge">после</span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 75h90M12 75V20h76v55M8 20h84"/><path d="M24 32h16v16H24zM60 32h16v16H60zM44 55h12v20H44z"/><path d="M12 60h76" opacity=".5"/></svg>утепление + штукатурка</div>
+            <div class="ph before"><span class="badge"><span data-ru="до">to</span></span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 75h90M12 75V20h76v55" stroke-dasharray="3 3"/><path d="M24 32h16v16H24zM60 32h16v16H60z"/></svg><span data-ru="голый газоблок">Bare aerated concrete</span></div>
+            <div class="ph after"><span class="badge"><span data-ru="после">after</span></span><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 75h90M12 75V20h76v55M8 20h84"/><path d="M24 32h16v16H24zM60 32h16v16H60zM44 55h12v20H44z"/><path d="M12 60h76" opacity=".5"/></svg><span data-ru="утепление + штукатурка">Insulation and stucco</span></div>
           </div>
-          <div class="pf-body"><h3>Фасад коттеджа 210 м²</h3><p>Тамбов · 3 недели · утепление + штукатурка (пример)</p></div>
+          <div class="pf-body"><h3><span data-ru="Фасад коттеджа 210 м²">210 m² home exterior</span></h3><p><span data-ru="Тамбов · 3 недели · утепление + штукатурка (пример)">Alder Bay · 3 weeks · Insulation and stucco (sample)</span></p></div>
         </article>
       </div>
     </div>
@@ -546,16 +552,16 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   <section class="sec" id="steps" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker">Как мы работаем</p>
-        <h2 class="h2">Пять шагов до ключей</h2>
-        <p>Прозрачный процесс: вы знаете, что происходит на объекте и за что платите.</p>
+        <p class="kicker"><span data-ru="Как мы работаем">Our process</span></p>
+        <h2 class="h2"><span data-ru="Пять шагов до ключей">Five steps to handover</span></h2>
+        <p><span data-ru="Прозрачный процесс: вы знаете, что происходит на объекте и за что платите.">See what is happening on site and how your budget is spent.</span></p>
       </div>
       <ol class="steps rv">
-        <li><b>Заявка и расчёт</b><span>Онлайн-калькулятор или звонок — сразу называем примерную вилку.</span></li>
-        <li><b>Выезд замерщика</b><span>Бесплатно по Тамбову: замеры, осмотр, консультация.</span></li>
-        <li><b>Смета и договор</b><span>Точная смета с фиксированной ценой и сроками в договоре.</span></li>
-        <li><b>Работы и контроль</b><span>Поэтапная приёмка, фото- и видеоотчёты в Telegram.</span></li>
-        <li><b>Сдача и гарантия</b><span>Подписываем акт, даём гарантию на выполненные работы.</span></li>
+        <li><b><span data-ru="Заявка и расчёт">Request an estimate</span></b><span><span data-ru="Онлайн-калькулятор или звонок — сразу называем примерную вилку.">Use the estimator or call for an initial price range.</span></span></li>
+        <li><b><span data-ru="Выезд замерщика">Site visit</span></b><span><span data-ru="Бесплатно по Тамбову: замеры, осмотр, консультация.">Complimentary measurements, inspection, and consultation in the Alder Bay area.</span></span></li>
+        <li><b><span data-ru="Смета и договор">Estimate and contract</span></b><span><span data-ru="Точная смета с фиксированной ценой и сроками в договоре.">Review an itemized estimate, fixed pricing, and a project schedule.</span></span></li>
+        <li><b><span data-ru="Работы и контроль">Work and progress checks</span></b><span><span data-ru="Поэтапная приёмка, фото- и видеоотчёты в Telegram.">Review milestones and receive site photos and videos in Telegram.</span></span></li>
+        <li><b><span data-ru="Сдача и гарантия">Handover and warranty</span></b><span><span data-ru="Подписываем акт, даём гарантию на выполненные работы.">Sign off on the completed work and receive your workmanship warranty.</span></span></li>
       </ol>
     </div>
   </section>
@@ -564,28 +570,28 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   <section class="sec dark" id="contacts">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker">Контакты <span class="tag">пример</span></p>
-        <h2 class="h2">Обсудим ваш объект</h2>
-        <p>Все контакты условные — компания подставит свои.</p>
+        <p class="kicker"><span data-ru="Контакты ">Contact </span><span class="tag"><span data-ru="пример">Sample</span></span></p>
+        <h2 class="h2"><span data-ru="Обсудим ваш объект">Let’s discuss your project</span></h2>
+        <p><span data-ru="Все контакты условные — компания подставит свои.">All contact details are sample data.</span></p>
       </div>
       <div class="contacts">
         <ul class="c-list rv">
           <li><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-            <div><small>Телефон (пример)</small><a href="tel:+70000000000">+7 (000) 000-00-00</a></div></li>
+            <div><small><span data-ru="Телефон (пример)">Sample phone number</span></small><a href="tel:+15035550147" data-ru-href="tel:+70000000000" data-ru="+7 (000) 000-00-00">+1 (503) 555-0147</a></div></li>
           <li><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <div><small>Офис (пример)</small><b>г. Тамбов, ул. Примерная, д. 1</b></div></li>
+            <div><small><span data-ru="Офис (пример)">Sample office</span></small><b><span data-ru="г. Тамбов, ул. Примерная, д. 1">210 Sample Lane, Alder Bay, OR</span></b></div></li>
           <li><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div><small>Режим работы (пример)</small><b>Пн–Сб, 9:00–19:00</b></div></li>
+            <div><small><span data-ru="Режим работы (пример)">Sample business hours</span></small><b><span data-ru="Пн–Сб, 9:00–19:00">Mon–Sat, 9 AM–7 PM</span></b></div></li>
           <li><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg></span>
-            <div><small>Telegram (пример)</small><b>@stroydemo_example</b></div></li>
+            <div><small><span data-ru="Telegram (пример)">Sample Telegram contact</span></small><b>@stroydemo_example</b></div></li>
         </ul>
         <div class="cta rv">
-          <p class="kicker">Бесплатно</p>
-          <h3>Выезд замерщика</h3>
-          <p>Оставьте имя, телефон и адрес объекта — менеджер перезвонит, уточнит детали и пришлёт точную смету.</p>
+          <p class="kicker"><span data-ru="Бесплатно">Complimentary</span></p>
+          <h3><span data-ru="Выезд замерщика">Site visit</span></h3>
+          <p><span data-ru="Оставьте имя, телефон и адрес объекта — менеджер перезвонит, уточнит детали и пришлёт точную смету.">Enter sample contact and site details to preview how a request would appear.</span></p>
           <div class="btns">
-            <button type="button" class="btn btn-acc" data-open-lead>Оставить заявку</button>
-            <a href="#calc" class="btn btn-ghost">Сначала рассчитать</a>
+            <button type="button" class="btn btn-acc" data-open-lead><span data-ru="Оставить заявку">Request a site visit</span></button>
+            <a href="#calc" class="btn btn-ghost"><span data-ru="Сначала рассчитать">Estimate first</span></a>
           </div>
         </div>
       </div>
@@ -595,8 +601,8 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> СтройДемо — демонстрационный сайт, все данные примерные.</span>
-    <a href="#top">Наверх ↑</a>
+    <span>© <span id="year">2026</span><span data-ru=" СтройДемо — демонстрационный сайт, все данные примерные."> BuildWorks is a WEST DIGITAL portfolio demo. All figures and details are illustrative.</span></span>
+    <a href="#top"><span data-ru="Наверх ↑">Back to top ↑</span></a>
   </div>
 </footer>
 
@@ -604,38 +610,38 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
 <div class="modal" id="modal" hidden>
   <div class="modal-bg" data-close></div>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button type="button" class="modal-x" data-close aria-label="Закрыть">×</button>
+    <button type="button" class="modal-x" data-close aria-label="Close" data-ru-label="Закрыть">×</button>
     <div id="formView">
-      <h3 id="modalTitle">Получить точную смету</h3>
+      <h3 id="modalTitle"><span data-ru="Получить точную смету">Request an itemized estimate</span></h3>
       <div class="sum" id="modalSum"></div>
       <form id="leadForm" novalidate>
         <div class="field">
-          <label for="fName">Имя</label>
-          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          <label for="fName"><span data-ru="Имя">Name</span></label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Your name" data-ru-placeholder="Как к вам обращаться">
           <span class="err-msg"></span>
         </div>
         <div class="field">
-          <label for="fPhone">Телефон</label>
-          <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
+          <label for="fPhone"><span data-ru="Телефон">Phone</span></label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 (___) ___-____" data-ru-placeholder="+7 (___) ___-__-__">
           <span class="err-msg"></span>
         </div>
         <div class="field">
-          <label for="fAddr">Адрес объекта</label>
-          <input id="fAddr" name="address" type="text" autocomplete="street-address" placeholder="Тамбов, ул. …, д. …">
+          <label for="fAddr"><span data-ru="Адрес объекта">Site address</span></label>
+          <input id="fAddr" name="address" type="text" autocomplete="street-address" placeholder="Street address and city" data-ru-placeholder="Тамбов, ул. …, д. …">
           <span class="err-msg"></span>
         </div>
-        <button type="submit" class="btn btn-acc btn-block" id="submitBtn">Отправить заявку</button>
-        <p class="demo-note">Демо-режим: данные никуда не передаются.</p>
+        <button type="submit" class="btn btn-acc btn-block" id="submitBtn"><span data-ru="Отправить заявку">Preview request</span></button>
+        <p class="demo-note"><span data-ru="Демо-режим: данные никуда не передаются.">Details stay in this browser.</span></p>
       </form>
     </div>
     <div id="okView" class="ok" hidden>
       <div class="ok-ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg></div>
-      <h3>Расчёт отправлен</h3>
+      <h3><span data-ru="Расчёт отправлен">Estimate preview</span></h3>
       <p id="okText"></p>
-      <p class="demo-note">Это демонстрация: на рабочем сайте заявка придёт менеджеру в Telegram-бот. Сейчас данные никуда не отправлены.</p>
+      <p class="demo-note"><span data-ru="Это демонстрация: на рабочем сайте заявка придёт менеджеру в Telegram-бот. Сейчас данные никуда не отправлены.">This shows how a live Telegram integration would present the request to the project manager. The demo sends no message.</span></p>
       <div class="btns">
-        <button type="button" class="btn btn-light" data-print>Скачать расчёт PDF</button>
-        <button type="button" class="btn btn-acc" data-close>Готово</button>
+        <button type="button" class="btn btn-light" data-print><span data-ru="Скачать расчёт PDF">Download estimate PDF</span></button>
+        <button type="button" class="btn btn-acc" data-close><span data-ru="Готово">Done</span></button>
       </div>
     </div>
   </div>
@@ -644,6 +650,7 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
 <!-- Print-only estimate -->
 <div id="printSheet"></div>
 
+<script>window.portfolioLocale.init();</script>
 <script>
 /* шапка: прозрачная над первым экраном, плотная при прокрутке; появление блоков */
 (function(){
@@ -662,11 +669,8 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   var W = PRICES.works, O = PRICES.options, LV = PRICES.levels;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var nf0 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
-  var nf1 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
-  var CUR = ' ' + PRICES.currency;
-  var money = function (n) { return nf0.format(n) + CUR; };
-  var range = function (lo, hi) { return nf0.format(lo) + ' – ' + nf0.format(hi) + CUR; };
+  var nf1 = new Intl.NumberFormat(window.portfolioLocale.locale, { maximumFractionDigits: 1 });
+  var money = stroyFormat.money, range = stroyFormat.range;
   var r100 = function (n) { return Math.round(n / 100) * 100; };
   var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
   var esc = function (s) {
@@ -681,15 +685,15 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   /* ---------- prices "from" in services ---------- */
   $$('[data-from]').forEach(function (el) {
     var k = el.getAttribute('data-from');
-    if (W[k]) el.textContent = 'от ' + nf0.format(fromPrice(k)) + ' ₽/' + W[k].unit;
+    if (W[k]) el.textContent = stroyText("from ", "от ") + money(fromPrice(k)) + '/' + W[k].unit;
   });
 
   /* ---------- step 1: work type ---------- */
   var workGrid = $('#workGrid');
   workGrid.innerHTML = Object.keys(W).map(function (k) {
     return '<label class="choice"><input type="radio" name="work" value="' + k + '">' +
-      '<span class="choice-body"><b>' + esc(W[k].name) + '</b><small>от ' + nf0.format(fromPrice(k)) +
-      ' ₽/' + W[k].unit + '</small></span></label>';
+      '<span class="choice-body"><b>' + esc(W[k].name) + '</b><small>' + stroyText('From ', 'от ') +
+      money(fromPrice(k)) + '/' + W[k].unit + '</small></span></label>';
   }).join('');
   workGrid.addEventListener('change', function (e) {
     if (e.target.name === 'work') setWork(e.target.value);
@@ -700,7 +704,7 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   function qtyStr(v) { return String(v).replace('.', ','); }
   function baseHint() {
     var w = W[state.work];
-    qtyHint.textContent = 'От ' + nf1.format(w.min) + ' до ' + nf1.format(w.max) + ' ' + w.unit + '. Двигайте ползунок или введите число.';
+    qtyHint.textContent = stroyText("From ", "От ") + nf1.format(w.min) + stroyText(" to ", " до ") + nf1.format(w.max) + ' ' + w.unit + stroyText(". Use the slider or enter a value.", ". Двигайте ползунок или введите число.");
     qtyHint.classList.remove('warn');
   }
   function syncQty() {
@@ -723,7 +727,7 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
     var raw = qtyInput.value.replace(',', '.').replace(/\s/g, '');
     var v = parseFloat(raw);
     if (!isFinite(v) || v <= 0) {
-      qtyHint.textContent = 'Введите число больше нуля';
+      qtyHint.textContent = stroyText("Enter a number greater than zero", "Введите число больше нуля");
       qtyHint.classList.add('warn');
       return;
     }
@@ -731,7 +735,7 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
     state.qty = c;
     qtyRange.value = c;
     if (c !== v) {
-      qtyHint.textContent = 'Допустимо от ' + nf1.format(w.min) + ' до ' + nf1.format(w.max) + ' ' + w.unit + ' — считаем по ' + nf1.format(c) + ' ' + w.unit;
+      qtyHint.textContent = stroyText("Allowed range: ", "Допустимо от ") + nf1.format(w.min) + stroyText(" to ", " до ") + nf1.format(w.max) + ' ' + w.unit + stroyText(" . Estimating at ", " — считаем по ") + nf1.format(c) + ' ' + w.unit;
       qtyHint.classList.add('warn');
     } else baseHint();
     render();
@@ -759,11 +763,11 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
       var o = O[k];
       return '<label class="check"><input type="checkbox" value="' + k + '"' + (state.opts[k] ? ' checked' : '') + '>' +
         '<span><b>' + esc(o.name) + '</b><small>' + esc(o.desc) + '</small><em>' +
-        nf0.format(o.prices[state.work]) + ' ₽/' + w.unit + (o.min ? ', мин. ' + nf0.format(o.min) + ' ₽' : '') +
+        money(o.prices[state.work]) + '/' + w.unit + (o.min ? stroyText(", minimum ", ", мин. ") + money(o.min) : '') +
         '</em></span></label>';
     }).join('');
     optNa.hidden = !na.length;
-    optNa.textContent = na.length ? 'Для вида «' + w.name + '» не применяется: ' + na.map(function (k) { return O[k].name.toLowerCase(); }).join(', ') + '.' : '';
+    optNa.textContent = na.length ? stroyText("For “", "Для вида «") + w.name + stroyText("”, unavailable options: ", "» не применяется: ") + na.map(function (k) { return O[k].name.toLowerCase(); }).join(', ') + '.' : '';
   }
   optList.addEventListener('change', function (e) {
     if (e.target.type === 'checkbox') {
@@ -792,8 +796,8 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
     var w = W[state.work], q = state.qty, L = state.level, s = PRICES.spread;
     var rows = [];
     function add(label, base) { rows.push({ label: label, lo: r100(base * (1 - s)), hi: r100(base * (1 + s)) }); }
-    add('Работы: ' + w.name.toLowerCase(), w.work[L] * q);
-    add('Материалы: уровень «' + LV[L].name + '»', w.materials[L] * q);
+    add(stroyText("Labor: ", "Работы: ") + w.name.toLowerCase(), w.work[L] * q);
+    add(stroyText("Materials tier: “", "Материалы: уровень «") + LV[L].name + '»', w.materials[L] * q);
     var optNames = [];
     Object.keys(O).forEach(function (k) {
       var p = O[k].prices[state.work];
@@ -813,10 +817,10 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
     var r = calc();
     $('#resPrice').textContent = range(r.lo, r.hi);
     $('#resMeta').textContent = paramsText(r) + (r.optNames.length ? ' · ' + r.optNames.join(', ').toLowerCase() : '');
-    $('#resPer').textContent = '≈ ' + money(r100(r.mid / state.qty)) + ' за ' + r.w.unit + ' в среднем';
+    $('#resPer').textContent = '≈ ' + money(r100(r.mid / state.qty)) + stroyText(" per ", " за ") + r.w.unit + stroyText(" typical", " в среднем");
     $('#resBody').innerHTML = r.rows.map(function (x) {
       return '<tr><td>' + esc(x.label) + '</td><td>' + range(x.lo, x.hi) + '</td></tr>';
-    }).join('') + '<tr class="total"><td>Итого</td><td>' + range(r.lo, r.hi) + '</td></tr>';
+    }).join('') + stroyText("<tr class=\"total\"><td>Total</td><td>", "<tr class=\"total\"><td>Итого</td><td>") + range(r.lo, r.hi) + '</td></tr>';
   }
 
   /* ---------- print / PDF ---------- */
@@ -824,25 +828,25 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   function buildPrint() {
     var r = calc();
     var d = new Date();
-    var num = 'Д-' + String(d.getTime()).slice(-6);
+    var num = stroyText("Q-", "Д-") + String(d.getTime()).slice(-6);
     printSheet.innerHTML =
-      '<div class="ps-head"><div><div class="ps-logo">СтройДемо <span>пример</span></div>' +
-      '<div class="ps-sub">Строительная компания · г. Тамбов</div></div>' +
-      '<div class="ps-meta">Предварительный расчёт № ' + num + '<br>от ' + d.toLocaleDateString('ru-RU') + '</div></div>' +
-      '<h1>Предварительный расчёт стоимости</h1>' +
+      stroyText("<div class=\"ps-head\"><div><div class=\"ps-logo\">BuildWorks <span>Sample</span></div>", "<div class=\"ps-head\"><div><div class=\"ps-logo\">СтройДемо <span>пример</span></div>") +
+      stroyText("<div class=\"ps-sub\">Construction company · Alder Bay, Oregon</div></div>", "<div class=\"ps-sub\">Строительная компания · г. Тамбов</div></div>") +
+      stroyText("<div class=\"ps-meta\">Preliminary estimate # ", "<div class=\"ps-meta\">Предварительный расчёт № ") + num + stroyText("<br>from ", "<br>от ") + d.toLocaleDateString(window.portfolioLocale.locale) + '</div></div>' +
+      stroyText("<h1>Preliminary project estimate</h1>", "<h1>Предварительный расчёт стоимости</h1>") +
       '<table class="ps-params">' +
-      '<tr><td>Вид работ</td><td><b>' + esc(r.w.name) + '</b></td></tr>' +
+      stroyText("<tr><td>Project type</td><td><b>", "<tr><td>Вид работ</td><td><b>") + esc(r.w.name) + '</b></td></tr>' +
       '<tr><td>' + esc(r.w.qtyLabel) + '</td><td><b>' + nf1.format(state.qty) + ' ' + r.w.unit + '</b></td></tr>' +
-      '<tr><td>Уровень материалов</td><td><b>' + esc(LV[state.level].name) + '</b> — ' + esc(LV[state.level].desc.toLowerCase()) + '</td></tr>' +
-      '<tr><td>Дополнительные опции</td><td><b>' + (r.optNames.length ? esc(r.optNames.join(', ')) : 'не выбраны') + '</b></td></tr>' +
+      stroyText("<tr><td>Materials tier</td><td><b>", "<tr><td>Уровень материалов</td><td><b>") + esc(LV[state.level].name) + '</b> — ' + esc(LV[state.level].desc.toLowerCase()) + '</td></tr>' +
+      stroyText("<tr><td>Options</td><td><b>", "<tr><td>Дополнительные опции</td><td><b>") + (r.optNames.length ? esc(r.optNames.join(', ')) : stroyText("none selected", "не выбраны")) + '</b></td></tr>' +
       '</table>' +
-      '<table class="ps-table"><thead><tr><th>Статья</th><th>Стоимость (вилка)</th></tr></thead><tbody>' +
+      stroyText("<table class=\"ps-table\"><thead><tr><th>Line item</th><th>Estimated range</th></tr></thead><tbody>", "<table class=\"ps-table\"><thead><tr><th>Статья</th><th>Стоимость (вилка)</th></tr></thead><tbody>") +
       r.rows.map(function (x) { return '<tr><td>' + esc(x.label) + '</td><td>' + range(x.lo, x.hi) + '</td></tr>'; }).join('') +
-      '</tbody><tfoot><tr><td>Итого</td><td>' + range(r.lo, r.hi) + '</td></tr></tfoot></table>' +
-      '<p>В среднем ≈ <b>' + money(r100(r.mid / state.qty)) + '</b> за ' + r.w.unit + '. Вилка цены ±' + Math.round(PRICES.spread * 100) + '% от базовой оценки.</p>' +
-      '<div class="ps-note">Расчёт предварительный и не является публичной офертой. Цены примерные (демо) — компания заменит их на актуальные. ' +
-      'Точная смета с фиксированной ценой составляется после бесплатного выезда замерщика.</div>' +
-      '<div class="ps-foot">СтройДемо (демо-сайт, пример) · +7 (000) 000-00-00 · г. Тамбов, ул. Примерная, д. 1 · все данные условные</div>';
+      stroyText("</tbody><tfoot><tr><td>Total</td><td>", "</tbody><tfoot><tr><td>Итого</td><td>") + range(r.lo, r.hi) + '</td></tr></tfoot></table>' +
+      stroyText("<p>Typical estimate ≈ <b>", "<p>В среднем ≈ <b>") + money(r100(r.mid / state.qty)) + stroyText("</b> per ", "</b> за ") + r.w.unit + stroyText(". Estimated range ±", ". Вилка цены ±") + Math.round(PRICES.spread * 100) + stroyText("% of the base estimate.</p>", "% от базовой оценки.</p>") +
+      stroyText("<div class=\"ps-note\">This preliminary estimate uses illustrative pricing and is for demonstration purposes. ", "<div class=\"ps-note\">Расчёт предварительный и не является публичной офертой. Цены примерные (демо) — компания заменит их на актуальные. ") +
+      stroyText("An itemized, fixed-price quote would follow a complimentary site visit.</div>", "Точная смета с фиксированной ценой составляется после бесплатного выезда замерщика.</div>") +
+      stroyText("<div class=\"ps-foot\">BuildWorks portfolio demo · +1 (503) 555-0147 · 210 Sample Lane, Alder Bay, OR · Sample details</div>", "<div class=\"ps-foot\">СтройДемо (демо-сайт, пример) · +7 (000) 000-00-00 · г. Тамбов, ул. Примерная, д. 1 · все данные условные</div>");
   }
   function doPrint() { buildPrint(); window.print(); }
   window.addEventListener('beforeprint', buildPrint);
@@ -881,13 +885,13 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   function openModal() {
     lastFocus = document.activeElement;
     var r = calc();
-    $('#modalSum').innerHTML = 'Ваш расчёт: ' + esc(paramsText(r)) +
+    $('#modalSum').innerHTML = stroyText("Your estimate: ", "Ваш расчёт: ") + esc(paramsText(r)) +
       (r.optNames.length ? ' · ' + esc(r.optNames.join(', ').toLowerCase()) : '') +
       '<br><b>' + range(r.lo, r.hi) + '</b>';
     $('#formView').hidden = false;
     $('#okView').hidden = true;
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Отправить заявку';
+    submitBtn.textContent = stroyText("Preview request", "Отправить заявку");
     [fName, fPhone, fAddr].forEach(function (i) { setErr(i, ''); });
     modal.hidden = false;
     document.body.classList.add('no-scroll');
@@ -908,25 +912,12 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
   });
 
   function phoneDigits(v) { return v.replace(/\D/g, ''); }
-  function fmtPhone(v) {
-    var d = phoneDigits(v);
-    if (!d) return '';
-    if (d[0] === '8') d = '7' + d.slice(1);
-    if (d[0] !== '7') d = '7' + d;
-    d = d.slice(0, 11);
-    var s = '+7';
-    if (d.length > 1) s += ' (' + d.slice(1, 4);
-    if (d.length >= 4) s += ')';
-    if (d.length > 4) s += ' ' + d.slice(4, 7);
-    if (d.length > 7) s += '-' + d.slice(7, 9);
-    if (d.length > 9) s += '-' + d.slice(9, 11);
-    return s;
-  }
+  function fmtPhone(v) { return stroyFormat.phone(v); }
   fPhone.addEventListener('input', function (e) {
     if (e.inputType && e.inputType.indexOf('delete') === 0) return; // let user erase freely
     fPhone.value = fmtPhone(fPhone.value);
   });
-  fPhone.addEventListener('focus', function () { if (!fPhone.value) fPhone.value = '+7 '; });
+  fPhone.addEventListener('focus', function () { if (!fPhone.value) fPhone.value = stroyText('+1 ', '+7 '); });
   fPhone.addEventListener('blur', function () {
     fPhone.value = phoneDigits(fPhone.value).length > 1 ? fmtPhone(fPhone.value) : '';
   });
@@ -937,19 +928,19 @@ html.js:not(.rm) .rv.in{opacity:1;transform:none}
     var name = fName.value.trim(), addr = fAddr.value.trim();
     var phone = fmtPhone(fPhone.value), digits = phoneDigits(phone);
     var bad = [];
-    if (name.length < 2) { setErr(fName, 'Укажите имя'); bad.push(fName); }
-    if (digits.length !== 11) { setErr(fPhone, 'Введите номер полностью: +7 (XXX) XXX-XX-XX'); bad.push(fPhone); }
+    if (name.length < 2) { setErr(fName, stroyText("Enter a name", "Укажите имя")); bad.push(fName); }
+    if (digits.length !== 11) { setErr(fPhone, stroyText("Enter a full phone number: +1 (XXX) XXX-XXXX", "Введите номер полностью: +7 (XXX) XXX-XX-XX")); bad.push(fPhone); }
     else fPhone.value = phone;
-    if (addr.length < 5) { setErr(fAddr, 'Укажите адрес объекта'); bad.push(fAddr); }
+    if (addr.length < 5) { setErr(fAddr, stroyText("Enter the site address", "Укажите адрес объекта")); bad.push(fAddr); }
     if (bad.length) { bad[0].focus(); return; }
 
     var r = calc();
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправляем…';
+    submitBtn.textContent = stroyText("Preparing preview…", "Отправляем…");
     // Demo: here a real site would POST the lead to its backend / Telegram bot.
     sendTimer = setTimeout(function () {
-      $('#okText').textContent = name + ', спасибо! Расчёт (' + paramsText(r) + ', ' + range(r.lo, r.hi) +
-        ') и адрес объекта «' + addr + '» отправлены менеджеру. Мы перезвоним на ' + phone + '.';
+      $('#okText').textContent = name + stroyText(", thank you. The estimate (", ", спасибо! Расчёт (") + paramsText(r) + ', ' + range(r.lo, r.hi) +
+        stroyText(") and site address “", ") и адрес объекта «") + addr + stroyText("” appear in the request preview. Sample callback number: ", "» отправлены менеджеру. Мы перезвоним на ") + phone + '.';
       $('#formView').hidden = true;
       $('#okView').hidden = false;
       form.reset();

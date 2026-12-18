@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Панель персонала — Колибри & Клондайк (демо)</title>
+<title data-ru="Панель персонала — Колибри &amp; Клондайк (демо)">Colibri & Klondike – Staff Dashboard Demo</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#100e0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +85,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
 
 /* ===== брони: схема + таймлайн ===== */
 .bk-grid{display:grid;grid-template-columns:minmax(300px,.78fr) 1.5fr;gap:18px;align-items:start}
-@media(max-width:980px){.bk-grid{grid-template-columns:1fr}}
+@media(max-width:980px){.bk-grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--paper);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);padding:14px}
 .card-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
 .card-h h2{font:600 22px/1.1 var(--f-d);margin-right:auto}
@@ -231,6 +231,9 @@ dl.kv dd{margin:0}
 .toast.off{opacity:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
+<script src="../portfolio-locale.js"></script>
+<script src="locale.js"></script>
+<style>.klondike-language{display:inline-flex;align-items:center;gap:3px;flex:none;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.klondike-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.klondike-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.klondike-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:500px){.top-in{gap:5px}.hdr-in .book{display:none}}</style>
 </head>
 <body>
 
@@ -246,51 +249,52 @@ dl.kv dd{margin:0}
 
 <header class="top">
   <div class="top-in pad">
-    <a class="brand" href="index.html" aria-label="На сайт">
+    <a class="brand" href="index.html" aria-label="Back to website" data-ru-label="На сайт">
       <span class="bl c"><img src="img/logoColibri.jpg" alt="" onerror="this.parentNode.hidden=true"></span>
       <span class="bl k"><img src="img/logoKlondike.jpg" alt="" onerror="this.parentNode.hidden=true"></span>
-      <span class="bn">Колибри & Клондайк<small>панель персонала</small></span>
+      <span class="bn"><span data-ru="Колибри &amp; Клондайк">Colibri & Klondike</span><small><span data-ru="панель персонала">Staff dashboard</span></small></span>
     </a>
-    <button class="snd" id="sndBtn" aria-pressed="true" title="Звук нового заказа"><svg class="i"><use href="#i-bell"/></svg><span id="sndTxt">Звук вкл.</span></button>
-    <a class="back" href="index.html">← на сайт</a>
+    <button class="snd" id="sndBtn" aria-pressed="true" title="New order sounds" data-ru-title="Звук нового заказа"><svg class="i"><use href="#i-bell"/></svg><span id="sndTxt"><span data-ru="Звук вкл.">Sound on</span></span></button>
+    <div class="klondike-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+    <a class="back" href="index.html"><span data-ru="← на сайт">← Website</span></a>
   </div>
-  <nav class="tabs pad" role="tablist" aria-label="Разделы панели">
-    <button class="tab on" role="tab" data-tab="book" aria-selected="true">Брони<span class="bdg am" id="bdgBook" hidden></span></button>
-    <button class="tab" role="tab" data-tab="orders" aria-selected="false">Заказы<span class="bdg" id="bdgOrd" hidden></span></button>
-    <button class="tab" role="tab" data-tab="banq" aria-selected="false">Банкеты<span class="bdg" id="bdgBanq" hidden></span></button>
+  <nav class="tabs pad" role="tablist" aria-label="Dashboard sections" data-ru-label="Разделы панели">
+    <button class="tab on" role="tab" data-tab="book" aria-selected="true"><span data-ru="Брони">Reservations</span><span class="bdg am" id="bdgBook" hidden></span></button>
+    <button class="tab" role="tab" data-tab="orders" aria-selected="false"><span data-ru="Заказы">Orders</span><span class="bdg" id="bdgOrd" hidden></span></button>
+    <button class="tab" role="tab" data-tab="banq" aria-selected="false"><span data-ru="Банкеты">Private events</span><span class="bdg" id="bdgBanq" hidden></span></button>
   </nav>
 </header>
-<div class="demo"><div class="pad"><b>Демо: данные хранятся только в этом браузере</b><span>Вход без пароля, ничего никуда не отправляется. Брони, заказы и заявки, оформленные на сайте в этом же браузере, появляются здесь.</span><button id="resetBtn">Сбросить демо-данные</button></div></div>
+<div class="demo"><div class="pad"><b><span data-ru="Демо: данные хранятся только в этом браузере">Demo data stays in this browser</span></b><span><span data-ru="Вход без пароля, ничего никуда не отправляется. Брони, заказы и заявки, оформленные на сайте в этом же браузере, появляются здесь.">Orders, reservations, and inquiries submitted on the site in this browser appear here.</span></span><button id="resetBtn"><span data-ru="Сбросить демо-данные">Reset demo data</span></button></div></div>
 
 <main class="pad">
   <!-- ============ БРОНИ ============ -->
   <section class="pane" id="pane-book" role="tabpanel">
     <div class="pane-h">
-      <h1>Брони «Клондайка»</h1>
+      <h1><span data-ru="Брони «Клондайка»">Klondike reservations</span></h1>
       <div class="ctl">
-        <button class="btn ghost sm icon" data-day="-1" aria-label="Предыдущий день"><svg class="i"><use href="#i-left"/></svg></button>
-        <input type="date" id="bkDate" aria-label="Дата" style="width:auto;min-height:36px;padding:5px 8px">
-        <button class="btn ghost sm icon" data-day="1" aria-label="Следующий день"><svg class="i"><use href="#i-right"/></svg></button>
-        <button class="btn ghost sm" id="bkToday">Сегодня</button>
-        <button class="btn amber" id="bkNew"><svg class="i"><use href="#i-plus"/></svg>Бронь по телефону</button>
+        <button class="btn ghost sm icon" data-day="-1" aria-label="Previous day" data-ru-label="Предыдущий день"><svg class="i"><use href="#i-left"/></svg></button>
+        <input type="date" id="bkDate" aria-label="Date" data-ru-label="Дата" style="width:auto;min-height:36px;padding:5px 8px">
+        <button class="btn ghost sm icon" data-day="1" aria-label="Next day" data-ru-label="Следующий день"><svg class="i"><use href="#i-right"/></svg></button>
+        <button class="btn ghost sm" id="bkToday"><span data-ru="Сегодня">Today</span></button>
+        <button class="btn amber" id="bkNew"><svg class="i"><use href="#i-plus"/></svg><span data-ru="Бронь по телефону">Phone reservation</span></button>
       </div>
     </div>
     <p class="summary" id="bkSum"></p>
     <div class="bk-grid">
       <div class="card">
         <div class="card-h">
-          <h2>Зал</h2><span class="tag">схема — пример</span>
-          <label class="field">на<select id="hallTime" style="min-height:36px;padding:4px 6px"></select></label>
+          <h2><span data-ru="Зал">Dining room</span></h2><span class="tag"><span data-ru="схема — пример">Sample floor plan</span></span>
+          <label class="field"><span data-ru="на">at</span><select id="hallTime" style="min-height:36px;padding:4px 6px"></select></label>
         </div>
         <div class="hall" id="hallView"></div>
-        <div class="legend"><span><i></i>свободен</span><span><i class="lb"></i>забронирован</span><span><i class="ls"></i>гости пришли</span></div>
-        <p class="tl-hint">Расстановка условная — заменить реальной схемой зала. Нажмите на стол, чтобы найти его в таймлайне.</p>
+        <div class="legend"><span><i></i><span data-ru="свободен">Available</span></span><span><i class="lb"></i><span data-ru="забронирован">Reserved</span></span><span><i class="ls"></i><span data-ru="гости пришли">Arrived</span></span></div>
+        <p class="tl-hint"><span data-ru="Расстановка условная — заменить реальной схемой зала. Нажмите на стол, чтобы найти его в таймлайне.">Sample seating plan. Select a table to find it on the timeline.</span></p>
       </div>
       <div class="card">
-        <div class="card-h"><h2>Таймлайн дня, 12:00–24:00</h2></div>
+        <div class="card-h"><h2><span data-ru="Таймлайн дня, 12:00–24:00">Daily timeline · noon to midnight</span></h2></div>
         <div class="tl-scroll"><div class="tl" id="tl"></div></div>
-        <div class="legend"><span><i class="lb"></i>подтверждена</span><span><i class="ls"></i>пришли</span><span><i style="background:#e9e2d5"></i>не пришли</span><span><i style="border:1.5px dashed var(--rasp)"></i>с сайта, ждёт звонка</span></div>
-        <p class="tl-hint">Нажмите на бронь — откроется карточка. Нажмите на пустое место строки — новая бронь на этот стол и время.</p>
+        <div class="legend"><span><i class="lb"></i><span data-ru="подтверждена">Confirmed</span></span><span><i class="ls"></i><span data-ru="пришли">Arrived</span></span><span><i style="background:#e9e2d5"></i><span data-ru="не пришли">No-show</span></span><span><i style="border:1.5px dashed var(--rasp)"></i><span data-ru="с сайта, ждёт звонка">Web request awaiting callback</span></span></div>
+        <p class="tl-hint"><span data-ru="Нажмите на бронь — откроется карточка. Нажмите на пустое место строки — новая бронь на этот стол и время.">Select a reservation to view details. Select an empty time slot to book that table.</span></p>
       </div>
     </div>
   </section>
@@ -298,22 +302,22 @@ dl.kv dd{margin:0}
   <!-- ============ ЗАКАЗЫ ============ -->
   <section class="pane" id="pane-orders" role="tabpanel" hidden>
     <div class="pane-h">
-      <h1>Заказы «Колибри»</h1>
+      <h1><span data-ru="Заказы «Колибри»">Colibri orders</span></h1>
       <div class="feed">
-        <label class="sw"><input type="checkbox" id="feedOn" checked> Тестовый заказ раз в 40 с</label>
+        <label class="sw"><input type="checkbox" id="feedOn" checked><span data-ru=" Тестовый заказ раз в 40 с"> Create a test order every 40 sec</span></label>
         <span id="feedLeft"></span>
       </div>
     </div>
-    <p class="summary">Перетащите карточку в другую колонку (на телефоне — за значок <svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-grip"/></svg>) или нажмите кнопку на карточке.</p>
+    <p class="summary"><span data-ru="Перетащите карточку в другую колонку (на телефоне — за значок ">Drag a card to another column (use the handle </span><svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-grip"/></svg><span data-ru=") или нажмите кнопку на карточке.">on a phone), or select the action on the card.</span></p>
     <div class="kb" id="kb"></div>
   </section>
 
   <!-- ============ БАНКЕТЫ ============ -->
   <section class="pane" id="pane-banq" role="tabpanel" hidden>
     <div class="pane-h">
-      <h1>Заявки на банкет</h1>
+      <h1><span data-ru="Заявки на банкет">Private-event inquiries</span></h1>
     </div>
-    <p class="summary">Менеджер обещает гостю перезвонить в течение часа. Заявки без ответа дольше часа помечены красным.</p>
+    <p class="summary"><span data-ru="Менеджер обещает гостю перезвонить в течение часа. Заявки без ответа дольше часа помечены красным.">Inquiries without a response for more than an hour are highlighted in red.</span></p>
     <div class="bq-list" id="bqList"></div>
   </section>
 </main>
@@ -322,62 +326,63 @@ dl.kv dd{margin:0}
 
 <!-- карточка брони -->
 <aside class="sheet" id="shCard" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
-  <div class="sh-h"><h2 id="cardTitle">Бронь</h2><button class="x" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sh-h"><h2 id="cardTitle"><span data-ru="Бронь">Reservation</span></h2><button class="x" data-close aria-label="Close" data-ru-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="sh-b" id="cardBody"></div>
-  <div class="sh-f"><button class="btn ghost" id="cardDel">Отменить бронь</button><button class="btn amber" data-close>Готово</button></div>
+  <div class="sh-f"><button class="btn ghost" id="cardDel"><span data-ru="Отменить бронь">Cancel reservation</span></button><button class="btn amber" data-close><span data-ru="Готово">Done</span></button></div>
 </aside>
 
 <!-- новая бронь по телефону: 2 шага -->
 <aside class="sheet wide" id="shForm" role="dialog" aria-modal="true" aria-labelledby="formTitle">
-  <div class="sh-h"><h2 id="formTitle">Бронь по телефону</h2><button class="x" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sh-h"><h2 id="formTitle"><span data-ru="Бронь по телефону">Phone reservation</span></h2><button class="x" data-close aria-label="Close" data-ru-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
   <form class="sh-b" id="bkForm" novalidate>
-    <ol class="steps"><li class="on">1. Когда и сколько</li><li>2. Стол и гость</li></ol>
+    <ol class="steps"><li class="on"><span data-ru="1. Когда и сколько">1. Date, time, and party size</span></li><li><span data-ru="2. Стол и гость">2. Table and guest</span></li></ol>
     <div id="fStep1">
       <div class="row2">
-        <label class="lbl">Дата<input type="date" name="date"></label>
-        <label class="lbl">Время<select name="time"></select></label>
+        <label class="lbl"><span data-ru="Дата">Date</span><input type="date" name="date"></label>
+        <label class="lbl"><span data-ru="Время">Time</span><select name="time"></select></label>
       </div>
       <div class="row2">
-        <label class="lbl">На сколько<select name="dur"><option value="60">1 час</option><option value="90">1,5 часа</option><option value="120" selected>2 часа</option><option value="180">3 часа</option><option value="0">до закрытия</option></select></label>
-        <label class="lbl">Гостей<input type="number" name="guests" min="1" max="40" value="2" inputmode="numeric"></label>
+        <label class="lbl"><span data-ru="На сколько">Duration</span><select name="dur"><option value="60" data-ru="1 час">1 hour</option><option value="90" data-ru="1,5 часа">1.5 hours</option><option value="120" selected data-ru="2 часа">2 hours</option><option value="180" data-ru="3 часа">3 hours</option><option value="0" data-ru="до закрытия">Until close</option></select></label>
+        <label class="lbl"><span data-ru="Гостей">Guests</span><input type="number" name="guests" min="1" max="40" value="2" inputmode="numeric"></label>
       </div>
     </div>
     <div id="fStep2" hidden>
       <div class="pick-sum" id="pickSum"></div>
       <div class="hall" id="hallPick"></div>
-      <div class="legend"><span><i class="lf"></i>свободен</span><span><i class="lx"></i>занят</span><span><i style="opacity:.55"></i>мало мест</span></div>
+      <div class="legend"><span><i class="lf"></i><span data-ru="свободен">Available</span></span><span><i class="lx"></i><span data-ru="занят">Occupied</span></span><span><i style="opacity:.55"></i><span data-ru="мало мест">Too few seats</span></span></div>
       <p class="pick-info" id="pickInfo"></p>
       <div class="row2">
-        <label class="lbl">Имя<input name="name" autocomplete="off" placeholder="Как записать"></label>
-        <label class="lbl">Телефон<input name="phone" type="tel" autocomplete="off" placeholder="+7 900 000-00-00"></label>
+        <label class="lbl"><span data-ru="Имя">Name</span><input name="name" autocomplete="off" placeholder="Guest name" data-ru-placeholder="Как записать"></label>
+        <label class="lbl"><span data-ru="Телефон">Phone</span><input name="phone" type="tel" autocomplete="off" placeholder="+1 (503) 555-0188" data-ru-placeholder="+7 900 000-00-00"></label>
       </div>
-      <label class="lbl">Комментарий<textarea name="comment" rows="2" placeholder="Повод, детский стул, диван…"></textarea></label>
+      <label class="lbl"><span data-ru="Комментарий">Notes</span><textarea name="comment" rows="2" placeholder="Occasion, high chair, booth…" data-ru-placeholder="Повод, детский стул, диван…"></textarea></label>
     </div>
     <p class="err" id="fErr" hidden></p>
   </form>
-  <div class="sh-f"><button class="btn ghost" id="fBack" hidden>Назад</button><button class="btn amber" id="fNext">Далее</button><button class="btn amber" id="fSave" hidden>Сохранить бронь</button></div>
+  <div class="sh-f"><button class="btn ghost" id="fBack" hidden><span data-ru="Назад">Back</span></button><button class="btn amber" id="fNext"><span data-ru="Далее">Next</span></button><button class="btn amber" id="fSave" hidden><span data-ru="Сохранить бронь">Save reservation</span></button></div>
 </aside>
 
 <div class="toast off" id="toast" role="status"></div>
 
+<script>window.portfolioLocale.init();</script>
 <script>
 'use strict';
 /* ===== утилиты ===== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rub=n=>Number(n||0).toLocaleString('ru-RU')+' ₽';
+const rub=kkMoney;
 const pad=n=>String(n).padStart(2,'0');
-const mm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const mm=m=>kkClock(pad(Math.floor(m/60))+':'+pad(m%60));
 const toMin=s=>{const p=String(s||'').match(/(\d{1,2}):(\d{2})/);return p?+p[1]*60+ +p[2]:1140};
-const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const hm=ts=>kkTime(new Date(ts));
 const isoOf=d=>{d=new Date(d);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 const isoToday=()=>isoOf(new Date());
 const addDays=(iso,n)=>{const d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return isoOf(d)};
-const fmtDay=iso=>new Date(iso+'T12:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+const fmtDay=iso=>new Date(iso+'T12:00').toLocaleDateString(kkLocale,{weekday:'short',day:'numeric',month:'long'});
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const digits=s=>String(s||'').replace(/\D/g,'').length;
-const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
-const ago=ms=>{const m=Math.max(0,Math.floor(ms/60000));return m<60?m+' мин':Math.floor(m/60)+' ч '+(m%60?m%60+' мин':'')};
+const plural=(n,a,b,c)=>kkEnglish?(n===1?a:b):n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
+const ago=ms=>{const m=Math.max(0,Math.floor(ms/60000));return m<60?m+kkText(" min", " мин"):Math.floor(m/60)+kkText(" hr ", " ч ")+(m%60?m%60+kkText(" min", " мин"):'')};
 const uid=p=>p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
 const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 let toastT;
@@ -385,27 +390,27 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('off
 
 /* ===== справочники (схема зала — пример) ===== */
 const TABLES=[
- {n:1,s:2,x:11,y:14,z:'у окна',r:1},
- {n:2,s:2,x:25,y:14,z:'у окна',r:1},
- {n:3,s:4,x:43,y:15,z:'у проигрывателя'},
- {n:4,s:4,x:10,y:42,z:'диван'},
- {n:5,s:6,x:12,y:69,z:'диван'},
- {n:6,s:4,x:30,y:44,z:'центр',r:1},
- {n:7,s:4,x:47,y:44,z:'центр',r:1},
- {n:8,s:8,x:34,y:70,z:'большой стол'},
- {n:9,s:2,x:53,y:70,z:'у бара',r:1},
- {n:10,s:6,x:81,y:20,z:'зал с часами'},
- {n:11,s:10,x:81,y:50,z:'зал с часами'}
+ {n:1,s:2,x:11,y:14,z:kkText("by the window", "у окна"),r:1},
+ {n:2,s:2,x:25,y:14,z:kkText("by the window", "у окна"),r:1},
+ {n:3,s:4,x:43,y:15,z:kkText("near the record player", "у проигрывателя")},
+ {n:4,s:4,x:10,y:42,z:kkText("booth", "диван")},
+ {n:5,s:6,x:12,y:69,z:kkText("booth", "диван")},
+ {n:6,s:4,x:30,y:44,z:kkText("center", "центр"),r:1},
+ {n:7,s:4,x:47,y:44,z:kkText("center", "центр"),r:1},
+ {n:8,s:8,x:34,y:70,z:kkText("large table", "большой стол")},
+ {n:9,s:2,x:53,y:70,z:kkText("by the bar", "у бара"),r:1},
+ {n:10,s:6,x:81,y:20,z:kkText("Clock Room", "зал с часами")},
+ {n:11,s:10,x:81,y:50,z:kkText("Clock Room", "зал с часами")}
 ];
 const TBL=Object.fromEntries(TABLES.map(t=>[t.n,t]));
-const ST_NAME={new:'с сайта, ждёт звонка',confirmed:'подтверждена',came:'пришли',noshow:'не пришли'};
-const SRC_NAME={site:'с сайта',phone:'по телефону',demo:'демо'};
+const ST_NAME={new:kkText("Web request awaiting callback", "с сайта, ждёт звонка"),confirmed:kkText("Confirmed", "подтверждена"),came:kkText("Arrived", "пришли"),noshow:kkText("No-show", "не пришли")};
+const SRC_NAME={site:kkText("website", "с сайта"),phone:kkText("phone", "по телефону"),demo:kkText("demo", "демо")};
 /* блюда и цены — из меню «Колибри» на сайте */
-const DISH=[['Маргарита',440],['Пепперони',585],['Пицца «Колибри»',580],['Ветчина с грибами',480],['4 сыра',545],['Супермясная',735],['Дары моря',745],['Баварские колбаски',520],['Рёбра по-чешски, в мёде',695],['Салат «Вальдбах»',595]];
-const NAMES=['Анна','Игорь','Светлана','Дмитрий','Ксения','Павел','Олег','Марина','Алексей','Наталья','Евгений','Юлия'];
-const STREETS=['ул. Советская','ул. Мичуринская','ул. Интернациональная','ул. Гастелло','ул. Карла Маркса'];
-const COLS=[['new','Новый'],['acc','Принят'],['cook','Готовится'],['done','Отдан']];
-const NEXT={new:'Принять',acc:'Готовится',cook:'Отдан'};
+const DISH=[[kkText("Margherita", "Маргарита"),440],[kkText("Pepperoni", "Пепперони"),585],[kkText("Colibri pizza", "Пицца «Колибри»"),580],[kkText("Ham and mushroom", "Ветчина с грибами"),480],[kkText("Four cheese", "4 сыра"),545],[kkText("Meat lovers", "Супермясная"),735],[kkText("Seafood", "Дары моря"),745],[kkText("Bavarian sausages", "Баварские колбаски"),520],[kkText("Czech-style honey ribs", "Рёбра по-чешски, в мёде"),695],[kkText("Waldbach salad", "Салат «Вальдбах»"),595]];
+const NAMES=[kkText("Avery", "Анна"),kkText("Jordan", "Игорь"),kkText("Morgan", "Светлана"),kkText("Casey", "Дмитрий"),kkText("Taylor", "Ксения"),kkText("Elliot", "Павел"),kkText("Cameron", "Олег"),kkText("Riley", "Марина"),kkText("Sage", "Алексей"),kkText("Natalie", "Наталья"),kkText("Evan", "Евгений"),kkText("Jamie", "Юлия")];
+const STREETS=[kkText("Sample Lane", "ул. Советская"),kkText("Demo Way", "ул. Мичуринская"),kkText("Example Avenue", "ул. Интернациональная"),kkText("Sample Avenue", "ул. Гастелло"),kkText("Model Street", "ул. Карла Маркса")];
+const COLS=[['new',kkText("New", "Новый")],['acc',kkText("Accepted", "Принят")],['cook',kkText("Preparing", "Готовится")],['done',kkText("Completed", "Отдан")]];
+const NEXT={new:kkText("Accept", "Принять"),acc:kkText("Preparing", "Готовится"),cook:kkText("Completed", "Отдан")};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const demoPhone=i=>`+7 900 ${pad(100+(i*137)%900).slice(-3)}-${pad((i*29+11)%100)}-${pad((i*53+7)%100)}`;
 
@@ -420,23 +425,23 @@ function seed(keep){
   const k=keep||{bookings:[],orders:[],banquets:[]};
   S={day:d,seq:(S&&S.seq)||{order:130,banq:20},imported:(S&&S.imported)||[],
      bookings:k.bookings.filter(b=>b.src!=='demo'),orders:k.orders.filter(o=>o.src!=='demo'&&o.src!=='test'),banquets:k.banquets.filter(b=>b.src!=='demo')};
-  const B=[[1,'13:00',60,'Елена',2,''],[1,'19:00',120,'Кирилл',2,'Годовщина, просили свечу на стол'],[2,'20:00',120,'Виктория',2,''],
-    [3,'18:30',150,'Сергей',4,'Хотят поставить свою пластинку'],[4,'14:00',90,'Татьяна',3,''],[4,'20:00',180,'Максим',4,''],
-    [5,'19:30',150,'Алина',6,'День рождения, торт свой'],[6,'12:30',60,'Николай',2,'Обед, торопится'],[6,'21:00',120,'Роман',4,''],
-    [7,'19:00',120,'Ирина',3,'Нужен детский стул'],[8,'20:00',240,'Артём',8,'Компания, придут к началу концерта'],[9,'22:00',90,'Глеб',2,''],
-    [10,'18:00',180,'Ольга',5,''],[11,'20:00',180,'Евгений',10,'Корпоратив, предзаказ сета «Старатель»']];
+  const B=[[1,'13:00',60,kkText("Eleanor", "Елена"),2,''],[1,'19:00',120,kkText("Kai", "Кирилл"),2,kkText("Anniversary. Asked for a candle at the table.", "Годовщина, просили свечу на стол")],[2,'20:00',120,kkText("Victoria", "Виктория"),2,''],
+    [3,'18:30',150,kkText("Sam", "Сергей"),4,kkText("Bringing their own record to play", "Хотят поставить свою пластинку")],[4,'14:00',90,kkText("Tessa", "Татьяна"),3,''],[4,'20:00',180,kkText("Max", "Максим"),4,''],
+    [5,'19:30',150,kkText("Alina", "Алина"),6,kkText("Birthday. Bringing their own cake.", "День рождения, торт свой")],[6,'12:30',60,kkText("Nicholas", "Николай"),2,kkText("Lunch. Short on time.", "Обед, торопится")],[6,'21:00',120,kkText("Roman", "Роман"),4,''],
+    [7,'19:00',120,kkText("Irene", "Ирина"),3,kkText("Needs a high chair", "Нужен детский стул")],[8,'20:00',240,kkText("Arthur", "Артём"),8,kkText("Group arriving when the show starts", "Компания, придут к началу концерта")],[9,'22:00',90,kkText("Glen", "Глеб"),2,''],
+    [10,'18:00',180,kkText("Morgan", "Ольга"),5,''],[11,'20:00',180,kkText("Evan", "Евгений"),10,kkText("Company party. Prospector package preordered.", "Корпоратив, предзаказ сета «Старатель»")]];
   let ns=0;
   B.forEach((r,i)=>{const st=toMin(r[1]),en=Math.min(1440,st+r[2]);
     let s='confirmed';if(st<=now){s=(!ns&&en<=now&&r[4]<=3)?'noshow':'came';if(s==='noshow')ns=1}
     S.bookings.push({id:uid('b'),src:'demo',date:d,table:r[0],start:st,end:en,name:r[3],phone:demoPhone(i+1),guests:r[4],comment:r[5],st:s,ts:t0-86400e3})});
-  S.bookings.push({id:uid('b'),src:'demo',date:d,table:7,start:1290,end:1410,name:'Дарья',phone:demoPhone(40),guests:2,comment:'Пожелание: у окна (демо-заявка «с сайта»)',st:'new',ts:t0-20*60e3});
+  S.bookings.push({id:uid('b'),src:'demo',date:d,table:7,start:1290,end:1410,name:kkText("Daria", "Дарья"),phone:demoPhone(40),guests:2,comment:kkText("Window seating requested in this sample web inquiry", "Пожелание: у окна (демо-заявка «с сайта»)"),st:'new',ts:t0-20*60e3});
   const O=[['new',3,[[0,1],[1,1]],'pickup'],['acc',9,[[2,2],[9,1]],'delivery'],['cook',18,[[5,1],[7,2]],'delivery'],['cook',26,[[3,1]],'pickup'],['done',55,[[8,1],[4,1]],'delivery'],['done',80,[[6,1]],'pickup']];
   O.forEach((r,i)=>{const items=r[2].map(([j,q])=>[DISH[j][0],q,DISH[j][1]]);
-    S.orders.push({id:uid('o'),no:++S.seq.order,src:'demo',ts:t0-r[1]*60e3,stTs:t0-Math.max(1,r[1]-4)*60e3,st:r[0],name:NAMES[i],phone:demoPhone(i+60),mode:r[3],addr:r[3]==='delivery'?STREETS[i%STREETS.length]+', '+(10+i*7):'',time:'Как можно скорее (40–60 мин)',comment:i===2?'Без лука':'',items,sum:items.reduce((a,x)=>a+x[1]*x[2],0)})});
-  const Q=[[12,25,'День рождения','Зал с часами (до 25 гостей)','Мария',130,'new','Нужен проектор для слайд-шоу'],
-    [20,40,'Корпоратив','Основной зал (до 50 гостей, фуршет до 70)','Андрей',25,'new','Бюджет около 2 000 ₽ на человека'],
-    [6,12,'Юбилей','Уголок у проигрывателя (до 10 гостей)','Галина',1500,'called','Перезвонили, думает над меню'],
-    [9,30,'Выпускной','Основной зал (до 50 гостей, фуршет до 70)','Ирина',4300,'agreed','Сет «Старатель», живая музыка']];
+    S.orders.push({id:uid('o'),no:++S.seq.order,src:'demo',ts:t0-r[1]*60e3,stTs:t0-Math.max(1,r[1]-4)*60e3,st:r[0],name:NAMES[i],phone:demoPhone(i+60),mode:r[3],addr:r[3]==='delivery'?STREETS[i%STREETS.length]+', '+(10+i*7):'',time:kkText("As soon as possible (40–60 min)", "Как можно скорее (40–60 мин)"),comment:i===2?kkText("No onions", "Без лука"):'',items,sum:items.reduce((a,x)=>a+x[1]*x[2],0)})});
+  const Q=[[12,25,kkText("Birthday", "День рождения"),kkText("Clock Room (up to 25 guests)", "Зал с часами (до 25 гостей)"),kkText("Maria", "Мария"),130,'new',kkText("Needs a projector for a slideshow", "Нужен проектор для слайд-шоу")],
+    [20,40,kkText("Company party", "Корпоратив"),kkText("Main dining room (50 seated or 70 standing)", "Основной зал (до 50 гостей, фуршет до 70)"),kkText("Andrew", "Андрей"),25,'new',kkText("Budget around $40 per guest", "Бюджет около 2 000 ₽ на человека")],
+    [6,12,kkText("Anniversary", "Юбилей"),kkText("Record Player Nook (up to 10 guests)", "Уголок у проигрывателя (до 10 гостей)"),kkText("Gail", "Галина"),1500,'called',kkText("Called back. Reviewing menu options.", "Перезвонили, думает над меню")],
+    [9,30,kkText("Graduation", "Выпускной"),kkText("Main dining room (50 seated or 70 standing)", "Основной зал (до 50 гостей, фуршет до 70)"),kkText("Irene", "Ирина"),4300,'agreed',kkText("Prospector package and live music", "Сет «Старатель», живая музыка")]];
   Q.forEach((r,i)=>S.banquets.push({id:uid('q'),no:++S.seq.banq,src:'demo',date:addDays(d,r[0]),guests:r[1],reason:r[2],hall:r[3],name:r[4],phone:demoPhone(i+80),ts:t0-r[5]*60e3,st:r[6],ansTs:r[6]==='new'?0:t0-(r[5]-45)*60e3,comment:r[7]}));
   save();
 }
@@ -454,7 +459,7 @@ function importInbox(){
     S.imported.push(x.id);
     if(x.kind==='book'){
       const g=parseInt(x.guests,10)||13, st=toMin(x.time), en=Math.min(1440,st+120), date=x.date||isoToday();
-      S.bookings.push({id:uid('b'),src:'site',date,table:freeTable(date,st,en,g),start:st,end:en,name:x.name,phone:x.phone,guests:g,comment:(x.comment?'Пожелание: '+x.comment:'')+(isNaN(parseInt(x.guests,10))?' (гостей: '+x.guests+')':''),st:'new',ts:x.ts});
+      S.bookings.push({id:uid('b'),src:'site',date,table:freeTable(date,st,en,g),start:st,end:en,name:x.name,phone:x.phone,guests:g,comment:(x.comment?kkText("Seating preference: ", "Пожелание: ")+x.comment:'')+(isNaN(parseInt(x.guests,10))?kkText(" (guests: ", " (гостей: ")+x.guests+')':''),st:'new',ts:x.ts});
       got.book++;
     }else if(x.kind==='order'){
       S.orders.push({id:uid('o'),no:++S.seq.order,src:'site',ts:x.ts,stTs:x.ts,st:'new',name:x.name,phone:x.phone,mode:x.mode,addr:x.addr||'',time:x.time||'',comment:x.comment||'',items:x.items||[],sum:x.sum||0,fresh:1});
@@ -468,7 +473,7 @@ function importInbox(){
   if(got.book+got.order+got.banq){
     save();renderAll();
     if(got.order){ding();setTimeout(clearFresh,8000)}
-    toast('С сайта: '+[got.book&&'броней — '+got.book,got.order&&'заказов — '+got.order,got.banq&&'заявок на банкет — '+got.banq].filter(Boolean).join(', '));
+    toast(kkText("From the website: ", "С сайта: ")+[got.book&&kkText("reservations: ", "броней — ")+got.book,got.order&&kkText("orders: ", "заказов — ")+got.order,got.banq&&kkText("private-event inquiries: ", "заявок на банкет — ")+got.banq].filter(Boolean).join(', '));
   }
 }
 
@@ -499,19 +504,19 @@ function busyAt(date,n,t){return S.bookings.find(b=>b.date===date&&b.table===n&&
 function conflict(date,n,s,e,skip){return S.bookings.find(b=>b.id!==skip&&b.date===date&&b.table===n&&b.st!=='noshow'&&b.start<e&&s<b.end)}
 
 function hallHtml(mode,o){
-  let h='<div class="win"></div><div class="wall"></div><div class="bar">бар</div><div class="stage">сцена</div>'+
-    '<span class="zl" style="left:4%;top:4.5%">окна</span><span class="zl" style="left:66%;top:4.5%">зал с часами</span><span class="zl" style="left:3%;top:79%">диваны</span>';
+  let h=kkText("<div class=\"win\"></div><div class=\"wall\"></div><div class=\"bar\">Bar</div><div class=\"stage\">Stage</div>", "<div class=\"win\"></div><div class=\"wall\"></div><div class=\"bar\">бар</div><div class=\"stage\">сцена</div>")+
+    kkText("<span class=\"zl\" style=\"left:4%;top:4.5%\">Windows</span><span class=\"zl\" style=\"left:66%;top:4.5%\">Clock Room</span><span class=\"zl\" style=\"left:3%;top:79%\">Booths</span>", "<span class=\"zl\" style=\"left:4%;top:4.5%\">окна</span><span class=\"zl\" style=\"left:66%;top:4.5%\">зал с часами</span><span class=\"zl\" style=\"left:3%;top:79%\">диваны</span>");
   TABLES.forEach(t=>{
     let cls='tb s'+t.s+(t.r?' rd':''),note='';
     if(mode==='view'){
       const b=busyAt(o.date,t.n,o.t);
-      if(b){cls+=b.st==='came'?' seated':' busy';note='до '+mm(b.end)}else note=t.s+' мест';
+      if(b){cls+=b.st==='came'?' seated':' busy';note=kkText("until ", "до ")+mm(b.end)}else note=t.s+kkText(" seats", " мест");
     }else{
       cls+=' pick';const c=conflict(o.date,t.n,o.start,o.end);
-      if(c){cls+=' busy';note='занят'}else if(t.s<o.guests){cls+=' small';note=t.s+' мест'}else{cls+=' free';note=t.s+' мест'}
+      if(c){cls+=' busy';note=kkText("Occupied", "занят")}else if(t.s<o.guests){cls+=' small';note=t.s+kkText(" seats", " мест")}else{cls+=' free';note=t.s+kkText(" seats", " мест")}
     }
     if(o.sel===t.n)cls+=' sel';
-    h+=`<button type="button" class="${cls}" data-tb="${t.n}" style="left:${t.x}%;top:${t.y}%" aria-label="Стол ${t.n}, ${t.s} мест, ${note}"><b>${t.n}</b><small>${note}</small></button>`;
+    h+=`<button type="button" class="${cls}" data-tb="${t.n}" style="left:${t.x}%;top:${t.y}${kkText("%\" aria-label=\"Table ", "%\" aria-label=\"Стол ")}${t.n}, ${t.s}${kkText(" seats, ", " мест, ")}${note}"><b>${t.n}</b><small>${note}</small></button>`;
   });
   return h;
 }
@@ -520,24 +525,24 @@ function renderHall(){$('#hallView').innerHTML=hallHtml('view',{date:V.date,t:V.
 function slotHtml(b){
   const s=Math.max(b.start,720),e=Math.min(b.end,1440);if(e<=s)return '';
   const l=(s-720)/720*100,w=(e-s)/720*100;
-  return `<button type="button" class="slot st-${b.st}${V.hl===b.id?' hl':''}" data-bk="${b.id}" style="left:${l}%;width:${w}%" title="${mm(b.start)}–${mm(b.end)} · ${esc(b.name)} · ${b.guests} гост. · ${ST_NAME[b.st]}"><span>${mm(b.start)} ${esc(b.name)}</span><small>${b.guests} ${plural(b.guests,'гость','гостя','гостей')}</small></button>`;
+  return `<button type="button" class="slot st-${b.st}${V.hl===b.id?' hl':''}" data-bk="${b.id}" style="left:${l}%;width:${w}%" title="${mm(b.start)}–${mm(b.end)} · ${esc(b.src==='demo'||b.src==='test'?kkDisplay(b.name):b.name)} · ${b.guests}${kkText(" guests · ", " гост. · ")}${ST_NAME[b.st]}"><span>${mm(b.start)} ${esc(b.src==='demo'||b.src==='test'?kkDisplay(b.name):b.name)}</span><small>${b.guests} ${plural(b.guests,kkText("guest", "гость"),kkText("guests", "гостя"),kkText("guests", "гостей"))}</small></button>`;
 }
 function renderTimeline(){
   const list=dayList(V.date), today=V.date===isoToday(), nm=nowMin();
   const now=today&&nm>=720&&nm<1440?`<i class="now" style="left:${(nm-720)/720*100}%"></i>`:'';
-  let h='<div class="tl-row tl-h"><div class="tl-lab">Стол</div><div class="tl-scale">'+Array.from({length:13},(_,i)=>`<span style="left:${i/12*100}%">${12+i}</span>`).join('')+'</div></div>';
+  let h=kkText("<div class=\"tl-row tl-h\"><div class=\"tl-lab\">Table</div><div class=\"tl-scale\">", "<div class=\"tl-row tl-h\"><div class=\"tl-lab\">Стол</div><div class=\"tl-scale\">")+Array.from({length:13},(_,i)=>`<span style="left:${i/12*100}%">${12+i}</span>`).join('')+'</div></div>';
   const loose=list.filter(b=>!b.table);
-  if(loose.length)h+=`<div class="tl-row loose"><div class="tl-lab"><b>Без стола</b><small>посадите в карточке</small></div><div class="tl-track" data-track="0">${loose.map(slotHtml).join('')}${now}</div></div>`;
+  if(loose.length)h+=`<div class="tl-row loose"><div class="tl-lab"><b>${kkText("Unassigned", "Без стола")}</b><small>${kkText("assign a table in the reservation", "посадите в карточке")}</small></div><div class="tl-track" data-track="0">${loose.map(slotHtml).join('')}${now}</div></div>`;
   TABLES.forEach(t=>{
-    h+=`<div class="tl-row${V.sel===t.n?' sel':''}" data-row="${t.n}"><div class="tl-lab" data-tb="${t.n}"><b>Стол ${t.n}</b><small>${t.s} ${plural(t.s,'место','места','мест')} · ${t.z}</small></div><div class="tl-track" data-track="${t.n}">${list.filter(b=>b.table===t.n).map(slotHtml).join('')}${now}</div></div>`;
+    h+=`<div class="tl-row${V.sel===t.n?' sel':''}" data-row="${t.n}"><div class="tl-lab" data-tb="${t.n}"><b>${kkText("Table ", "Стол ")}${t.n}</b><small>${t.s} ${plural(t.s,kkText("seat", "место"),kkText("seats", "места"),kkText("seats", "мест"))} · ${t.z}</small></div><div class="tl-track" data-track="${t.n}">${list.filter(b=>b.table===t.n).map(slotHtml).join('')}${now}</div></div>`;
   });
   $('#tl').innerHTML=h;
 }
 function renderSummary(){
   const l=dayList(V.date).filter(b=>b.st!=='noshow'),all=dayList(V.date);
   const g=l.reduce((a,b)=>a+b.guests,0),c=(st)=>all.filter(b=>b.st===st).length;
-  $('#bkSum').innerHTML=`<b>${fmtDay(V.date)}</b>${V.date===isoToday()?' (сегодня)':''}: ${all.length} ${plural(all.length,'бронь','брони','броней')}, ожидается ${g} ${plural(g,'гость','гостя','гостей')}`+
-    (all.length?` · пришли ${c('came')}, не пришли ${c('noshow')}`:'')+(c('new')?` · <b style="color:var(--rasp-d)">с сайта ждут звонка: ${c('new')}</b>`:'');
+  $('#bkSum').innerHTML=`<b>${fmtDay(V.date)}</b>${V.date===isoToday()?kkText(" (today)", " (сегодня)"):''}: ${all.length} ${plural(all.length,kkText("reservation", "бронь"),kkText("reservations", "брони"),kkText("reservations", "броней"))}${kkText(", expected ", ", ожидается ")}${g} ${plural(g,kkText("guest", "гость"),kkText("guests", "гостя"),kkText("guests", "гостей"))}`+
+    (all.length?`${kkText(" · Arrived ", " · пришли ")}${c('came')}${kkText(", no-shows ", ", не пришли ")}${c('noshow')}`:'')+(c('new')?` · <b style="color:var(--rasp-d)">${kkText("web requests awaiting callback: ", "с сайта ждут звонка: ")}${c('new')}</b>`:'');
 }
 function fillHallTimes(){
   const sel=$('#hallTime');let o='';
@@ -572,33 +577,33 @@ let cardId=null;
 function openCard(id){cardId=id;V.hl=id;renderTimeline();renderCard();openSheet('#shCard')}
 function renderCard(){
   const b=S.bookings.find(x=>x.id===cardId);if(!b){closeSheets();return}
-  $('#cardTitle').textContent=b.table?'Стол '+b.table+' · '+mm(b.start):'Бронь без стола · '+mm(b.start);
-  const opts=TABLES.map(t=>{const c=conflict(b.date,t.n,b.start,b.end,b.id);return `<option value="${t.n}"${b.table===t.n?' selected':''}${c?' disabled':''}>Стол ${t.n} — ${t.s} ${plural(t.s,'место','места','мест')}${c?' (занят '+mm(c.start)+'–'+mm(c.end)+')':t.s<b.guests?' (мало мест)':''}</option>`}).join('');
+  $('#cardTitle').textContent=b.table?kkText("Table ", "Стол ")+b.table+' · '+mm(b.start):kkText("Unassigned table · ", "Бронь без стола · ")+mm(b.start);
+  const opts=TABLES.map(t=>{const c=conflict(b.date,t.n,b.start,b.end,b.id);return `<option value="${t.n}"${b.table===t.n?' selected':''}${c?' disabled':''}${kkText(">Table ", ">Стол ")}${t.n} — ${t.s} ${plural(t.s,kkText("seat", "место"),kkText("seats", "места"),kkText("seats", "мест"))}${c?kkText(" (occupied ", " (занят ")+mm(c.start)+'–'+mm(c.end)+')':t.s<b.guests?kkText(" (too few seats)", " (мало мест)"):''}</option>`}).join('');
   $('#cardBody').innerHTML=`<dl class="kv">
-    <dt>Имя</dt><dd><b>${esc(b.name)}</b></dd>
-    <dt>Телефон</dt><dd><a href="tel:${esc(b.phone.replace(/[^\d+]/g,''))}">${esc(b.phone)}</a></dd>
-    <dt>Гостей</dt><dd>${b.guests}</dd>
-    <dt>Время</dt><dd>${fmtDay(b.date)}, ${mm(b.start)}–${mm(b.end)}</dd>
-    <dt>Комментарий</dt><dd>${b.comment?esc(b.comment):'<span class="mut">—</span>'}</dd>
-    <dt>Источник</dt><dd>${SRC_NAME[b.src]||b.src}${b.ts?', '+hm(b.ts):''}</dd>
+    <dt>${kkText("Name", "Имя")}</dt><dd><b>${esc(b.src==='demo'||b.src==='test'?kkDisplay(b.name):b.name)}</b></dd>
+    <dt>${kkText("Phone", "Телефон")}</dt><dd><a href="tel:${esc(String(kkContactPhone(b)).replace(/[^\d+]/g,''))}">${esc(kkContactPhone(b))}</a></dd>
+    <dt>${kkText("Guests", "Гостей")}</dt><dd>${b.guests}</dd>
+    <dt>${kkText("Time", "Время")}</dt><dd>${fmtDay(b.date)}, ${mm(b.start)}–${mm(b.end)}</dd>
+    <dt>${kkText("Notes", "Комментарий")}</dt><dd>${b.comment?esc(b.src==='demo'||b.src==='test'?kkDisplay(b.comment):b.comment):'<span class="mut">—</span>'}</dd>
+    <dt>${kkText("Source", "Источник")}</dt><dd>${SRC_NAME[b.src]||b.src}${b.ts?', '+hm(b.ts):''}</dd>
   </dl>
-  ${b.st==='new'?'<p class="mark red" style="margin-bottom:10px">Бронь с сайта — перезвоните гостю и подтвердите</p>':''}
-  <p class="lbl" style="margin-bottom:4px">Статус</p>
-  <div class="stat" id="cardSt">${['confirmed','came','noshow'].map(s=>`<button type="button" data-st="${s}" class="${b.st===s?'on':''}" aria-pressed="${b.st===s}">${s==='confirmed'?'Подтверждена':s==='came'?'Пришли':'Не пришли'}</button>`).join('')}</div>
-  <label class="lbl">Стол${b.table?'':' — не назначен'}<select id="cardTable">${b.table?'':'<option value="0" selected>— выберите стол —</option>'}${opts}</select></label>`;
+  ${b.st==='new'?kkText("<p class=\"mark red\" style=\"margin-bottom:10px\">Web request. Call the guest to confirm.</p>", "<p class=\"mark red\" style=\"margin-bottom:10px\">Бронь с сайта — перезвоните гостю и подтвердите</p>"):''}
+  <p class="lbl" style="margin-bottom:4px">${kkText("Status", "Статус")}</p>
+  <div class="stat" id="cardSt">${['confirmed','came','noshow'].map(s=>`<button type="button" data-st="${s}" class="${b.st===s?'on':''}" aria-pressed="${b.st===s}">${s==='confirmed'?kkText("Confirmed", "Подтверждена"):s==='came'?kkText("Arrived", "Пришли"):kkText("No-show", "Не пришли")}</button>`).join('')}</div>
+  <label class="lbl">${kkText("Table", "Стол")}${b.table?'':kkText(" — unassigned", " — не назначен")}<select id="cardTable">${b.table?'':kkText("<option value=\"0\" selected>— select a table —</option>", "<option value=\"0\" selected>— выберите стол —</option>")}${opts}</select></label>`;
 }
 $('#cardBody').addEventListener('click',e=>{
   const s=e.target.closest('[data-st]');if(!s)return;const b=S.bookings.find(x=>x.id===cardId);if(!b)return;
-  b.st=s.dataset.st;save();renderCard();renderBook();badges();toast('Статус: '+ST_NAME[b.st]);
+  b.st=s.dataset.st;save();renderCard();renderBook();badges();toast(kkText("Status: ", "Статус: ")+ST_NAME[b.st]);
 });
 $('#cardBody').addEventListener('change',e=>{
   if(e.target.id!=='cardTable')return;const b=S.bookings.find(x=>x.id===cardId);if(!b)return;const n=+e.target.value;if(!n)return;
-  b.table=n;save();renderCard();renderBook();toast('Бронь перенесена на стол '+n);
+  b.table=n;save();renderCard();renderBook();toast(kkText("Reservation moved to table ", "Бронь перенесена на стол ")+n);
 });
 $('#cardDel').addEventListener('click',()=>{
   const b=S.bookings.find(x=>x.id===cardId);if(!b)return;
-  if(!confirm('Отменить бронь: '+b.name+', '+mm(b.start)+'?'))return;
-  S.bookings=S.bookings.filter(x=>x.id!==cardId);save();closeSheets();renderBook();badges();toast('Бронь отменена');
+  if(!confirm(kkText("Cancel reservation: ", "Отменить бронь: ")+b.name+', '+mm(b.start)+'?'))return;
+  S.bookings=S.bookings.filter(x=>x.id!==cardId);save();closeSheets();renderBook();badges();toast(kkText("Reservation canceled", "Бронь отменена"));
 });
 
 /* новая бронь по телефону, 2 шага */
@@ -608,7 +613,7 @@ function openForm(pre){
   pre=pre||{};fm.reset();F={step:1,table:pre.table||0};
   fm.date.value=V.date;fm.date.min=isoToday();fillFormTimes(pre.start||V.t);
   fErr('');formStep(1);openSheet('#shForm');
-  if(pre.table)toast('Стол '+pre.table+', '+mm(pre.start)+' — проверьте и нажмите «Далее»');
+  if(pre.table)toast(kkText("Table ", "Стол ")+pre.table+', '+mm(pre.start)+kkText(" . Review and select Next.", " — проверьте и нажмите «Далее»"));
 }
 function fData(){const st=+fm.time.value,dur=+fm.dur.value;return {date:fm.date.value,start:st,end:dur?Math.min(1440,st+dur):1440,guests:parseInt(fm.guests.value,10)||0}}
 function fErr(t){const e=$('#fErr');e.textContent=t;e.hidden=!t}
@@ -620,34 +625,34 @@ function formStep(n){
 }
 function renderPick(){
   const d=fData();
-  $('#pickSum').innerHTML=`<b>${fmtDay(d.date)}, ${mm(d.start)}–${mm(d.end)}</b> · ${d.guests} ${plural(d.guests,'гость','гостя','гостей')}. Свободные столы — зелёные.`;
+  $('#pickSum').innerHTML=`<b>${fmtDay(d.date)}, ${mm(d.start)}–${mm(d.end)}</b> · ${d.guests} ${plural(d.guests,kkText("guest", "гость"),kkText("guests", "гостя"),kkText("guests", "гостей"))}${kkText(". Available tables are green.", ". Свободные столы — зелёные.")}`;
   $('#hallPick').innerHTML=hallHtml('pick',Object.assign({sel:F.table},d));
   const t=TBL[F.table];
-  $('#pickInfo').textContent=t?`Выбран стол ${t.n}: ${t.s} ${plural(t.s,'место','места','мест')}, ${t.z}${t.s<d.guests?'. Мест меньше, чем гостей — приставят стулья?':''}`:'Нажмите на свободный стол на схеме.';
+  $('#pickInfo').textContent=t?`${kkText("Selected table ", "Выбран стол ")}${t.n}: ${t.s} ${plural(t.s,kkText("seat", "место"),kkText("seats", "места"),kkText("seats", "мест"))}, ${t.z}${t.s<d.guests?kkText(". There are fewer seats than guests. Add chairs if available.", ". Мест меньше, чем гостей — приставят стулья?"):''}`:kkText("Select an available table on the floor plan.", "Нажмите на свободный стол на схеме.");
 }
 $('#fNext').addEventListener('click',()=>{
   const d=fData();
-  const er=!d.date?'Выберите дату':d.date<isoToday()?'Дата уже прошла':!(d.guests>=1&&d.guests<=40)?'Гостей: от 1 до 40':'';
+  const er=!d.date?kkText("Select a date", "Выберите дату"):d.date<isoToday()?kkText("This date has passed", "Дата уже прошла"):!(d.guests>=1&&d.guests<=40)?kkText("Party size: 1 to 40", "Гостей: от 1 до 40"):'';
   if(er){fErr(er);return}fErr('');
   if(F.table&&conflict(d.date,F.table,d.start,d.end))F.table=0;
   if(!F.table)F.table=freeTable(d.date,d.start,d.end,d.guests)||0;
   formStep(2);
-  if(!F.table)fErr('На это время нет свободного стола нужной вместимости — выберите другой или измените время.');
+  if(!F.table)fErr(kkText("No available table fits this party size at this time. Choose another time or table.", "На это время нет свободного стола нужной вместимости — выберите другой или измените время."));
 });
 $('#fBack').addEventListener('click',()=>{fErr('');formStep(1)});
 $('#hallPick').addEventListener('click',e=>{
   const b=e.target.closest('[data-tb]');if(!b)return;const n=+b.dataset.tb,d=fData(),c=conflict(d.date,n,d.start,d.end);
-  if(c){toast(`Стол ${n} занят: ${mm(c.start)}–${mm(c.end)}, ${c.name}`);return}
+  if(c){toast(`${kkText("Table ", "Стол ")}${n}${kkText(" occupied: ", " занят: ")}${mm(c.start)}–${mm(c.end)}, ${c.name}`);return}
   F.table=n;fErr('');renderPick();
 });
 $('#fSave').addEventListener('click',()=>{
   const d=fData(),name=fm.elements.name.value.trim(),phone=fm.elements.phone.value.trim();
-  const er=!F.table?'Выберите стол на схеме':conflict(d.date,F.table,d.start,d.end)?'Стол уже занят на это время':name.length<2?'Укажите имя':digits(phone)<10?'Телефон: не меньше 10 цифр':'';
+  const er=!F.table?kkText("Select a table on the floor plan", "Выберите стол на схеме"):conflict(d.date,F.table,d.start,d.end)?kkText("The table is already booked for this time", "Стол уже занят на это время"):name.length<2?kkText("Enter your name", "Укажите имя"):digits(phone)<10?kkText("Phone number needs at least 10 digits", "Телефон: не меньше 10 цифр"):'';
   if(er){fErr(er);return}
   const b={id:uid('b'),src:'phone',date:d.date,table:F.table,start:d.start,end:d.end,name,phone,guests:d.guests,comment:fm.comment.value.trim(),st:'confirmed',ts:Date.now()};
   S.bookings.push(b);save();closeSheets();
   V.date=d.date;V.t=d.start;V.sel=F.table;V.hl=b.id;fillHallTimes();renderBook();badges();
-  toast(`Бронь сохранена: стол ${b.table}, ${mm(b.start)}, ${b.name}`);
+  toast(`${kkText("Reservation saved for table ", "Бронь сохранена: стол ")}${b.table}, ${mm(b.start)}, ${b.name}`);
 });
 fm.addEventListener('submit',e=>{e.preventDefault();(F.step===1?$('#fNext'):$('#fSave')).click()});
 
@@ -663,13 +668,13 @@ let drag=null;
 function ocHtml(o,ci){
   const age=Date.now()-(o.stTs||o.ts);
   return `<article class="oc${o.fresh?' fresh':''}" data-oc="${o.id}">
-    <div class="oc-h"><b>№${o.no}</b><span class="src${o.src==='test'?' test':''}">${o.src==='site'?'сайт':o.src==='test'?'тест':'демо'}</span><time>${hm(o.ts)}</time><span class="grip" title="Перетащить">${ico('grip')}</span></div>
-    <ul>${o.items.map(x=>`<li>${esc(x[0])} × ${x[1]}<span>${rub(x[1]*x[2])}</span></li>`).join('')}</ul>
-    <p>${o.mode==='delivery'?'Доставка: '+esc(o.addr):'Самовывоз, Гастелло 57А'} · ${esc(String(o.time||'').toLowerCase())}</p>
-    <p>${esc(o.name)} · <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}">${esc(o.phone)}</a></p>
-    ${o.comment?`<p class="cmt">${esc(o.comment)}</p>`:''}
+    <div class="oc-h"><b>${kkText('#','№')}${o.no}</b><span class="src${o.src==='test'?' test':''}">${o.src==='site'?kkText("website", "сайт"):o.src==='test'?kkText("test", "тест"):kkText("demo", "демо")}</span><time>${hm(o.ts)}</time><span class="grip" title="${kkText("Drag", "Перетащить")}">${ico('grip')}</span></div>
+    <ul>${o.items.map(x=>`<li>${esc(kkDisplay(x[0]))} × ${x[1]}<span>${rub(x[1]*x[2])}</span></li>`).join('')}</ul>
+    <p>${o.mode==='delivery'?kkText("Delivery: ", "Доставка: ")+esc(kkDemoAddress(o)):kkText("Pickup, 57 Sample Avenue", "Самовывоз, Гастелло 57А")} · ${esc(String(kkDisplay(o.time||'')).toLowerCase())}</p>
+    <p>${esc(o.src==='demo'||o.src==='test'?kkDisplay(o.name):o.name)} · <a href="tel:${esc(String(kkContactPhone(o)).replace(/[^\d+]/g,''))}">${esc(kkContactPhone(o))}</a></p>
+    ${o.comment?`<p class="cmt">${esc(o.src==='demo'||o.src==='test'?kkDisplay(o.comment):o.comment)}</p>`:''}
     <div class="oc-f"><span class="sum">${rub(o.sum)}</span>${o.st!=='done'?`<span class="age">${ago(age)}</span>`:''}
-      <span class="mv">${ci>0?`<button class="btn ghost sm icon" data-mv="-1" aria-label="Вернуть в «${COLS[ci-1][1]}»">${ico('left')}</button>`:''}${ci<3?`<button class="btn ${ci===0?'rasp':'green'} sm" data-mv="1">${NEXT[o.st]} ${ico('right')}</button>`:''}</span></div>
+      <span class="mv">${ci>0?`<${kkText("button class=\"btn ghost sm icon\" data-mv=\"-1\" aria-label=\"Return to “", "button class=\"btn ghost sm icon\" data-mv=\"-1\" aria-label=\"Вернуть в «")}${COLS[ci-1][1]}${kkText('”','»')}">${ico('left')}</button>`:''}${ci<3?`<button class="btn ${ci===0?'rasp':'green'} sm" data-mv="1">${NEXT[o.st]} ${ico('right')}</button>`:''}</span></div>
   </article>`;
 }
 function renderOrders(){
@@ -677,13 +682,13 @@ function renderOrders(){
   $('#kb').innerHTML=COLS.map(([k,t],ci)=>{
     let l=S.orders.filter(o=>o.st===k).sort((a,b)=>k==='done'?b.stTs-a.stTs:b.ts-a.ts);
     const more=k==='done'&&l.length>6?l.length-6:0;if(more)l=l.slice(0,6);
-    return `<div class="col" data-col="${k}"><div class="col-h"><h2>${t}</h2><span>${S.orders.filter(o=>o.st===k).length}</span></div>${l.map(o=>ocHtml(o,ci)).join('')||'<p class="col-more">пусто</p>'}${more?`<p class="col-more">и ещё ${more} отданных сегодня</p>`:''}</div>`;
+    return `<div class="col" data-col="${k}"><div class="col-h"><h2>${t}</h2><span>${S.orders.filter(o=>o.st===k).length}</span></div>${l.map(o=>ocHtml(o,ci)).join('')||kkText("<p class=\"col-more\">No orders</p>", "<p class=\"col-more\">пусто</p>")}${more?`<p class="col-more">${kkText("and ", "и ещё ")}${more}${kkText(" completed today", " отданных сегодня")}</p>`:''}</div>`;
   }).join('');
 }
 function setOrderSt(id,st){
   const o=S.orders.find(x=>x.id===id);if(!o||o.st===st)return;
   o.st=st;o.stTs=Date.now();o.fresh=0;save();renderOrders();badges();
-  toast(`Заказ №${o.no}: ${COLS.find(c=>c[0]===st)[1].toLowerCase()}`);
+  toast(`${kkText("Order #", "Заказ №")}${o.no}: ${COLS.find(c=>c[0]===st)[1].toLowerCase()}`);
 }
 $('#kb').addEventListener('click',e=>{
   const b=e.target.closest('[data-mv]');if(!b)return;const card=b.closest('[data-oc]'),o=S.orders.find(x=>x.id===card.dataset.oc);if(!o)return;
@@ -730,7 +735,7 @@ function ding(){
     g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.45);
     o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.5)});
 }
-function sndUi(){$('#sndBtn').setAttribute('aria-pressed',soundOn);$('#sndTxt').textContent=soundOn?'Звук вкл.':'Звук выкл.'}
+function sndUi(){$('#sndBtn').setAttribute('aria-pressed',soundOn);$('#sndTxt').textContent=soundOn?kkText("Sound on", "Звук вкл."):kkText("Sound off", "Звук выкл.")}
 $('#sndBtn').addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('kk_staff_sound',soundOn?'1':'0')}catch(e){}sndUi();unlock();if(soundOn)setTimeout(ding,60)});
 
 function clearFresh(){let ch=0;S.orders.forEach(o=>{if(o.fresh&&Date.now()-o.ts>7000){o.fresh=0;ch=1}});if(ch){save();renderOrders()}}
@@ -738,16 +743,16 @@ function testOrder(){
   const n=1+Math.floor(Math.random()*3),items=[];
   for(let i=0;i<n;i++){const d=rnd(DISH),ex=items.find(x=>x[0]===d[0]);if(ex)ex[1]++;else items.push([d[0],1,d[1]])}
   const del=Math.random()<.5,sum=items.reduce((a,x)=>a+x[1]*x[2],0),i=S.seq.order+1;
-  S.orders.push({id:uid('o'),no:++S.seq.order,src:'test',ts:Date.now(),stTs:Date.now(),st:'new',name:rnd(NAMES),phone:demoPhone(i),mode:del?'delivery':'pickup',addr:del?rnd(STREETS)+', '+(1+Math.floor(Math.random()*120)):'',time:'Как можно скорее (40–60 мин)',comment:Math.random()<.25?rnd(['Без лука','Позвонить за 10 минут','Нарезать на 8 кусков']):'',items,sum:sum+(del&&sum<1200?150:0),fresh:1});
+  S.orders.push({id:uid('o'),no:++S.seq.order,src:'test',ts:Date.now(),stTs:Date.now(),st:'new',name:rnd(NAMES),phone:demoPhone(i),mode:del?'delivery':'pickup',addr:del?rnd(STREETS)+', '+(1+Math.floor(Math.random()*120)):'',time:kkText("As soon as possible (40–60 min)", "Как можно скорее (40–60 мин)"),comment:Math.random()<.25?rnd([kkText("No onions", "Без лука"),kkText("Call 10 minutes before arrival", "Позвонить за 10 минут"),kkText("Cut into eight slices", "Нарезать на 8 кусков")]):'',items,sum:sum+(del&&sum<1200?150:0),fresh:1});
   save();renderOrders();badges();ding();
-  if(tab!=='orders')toast('Новый заказ №'+S.seq.order+' — вкладка «Заказы»');
+  if(tab!=='orders')toast(kkText("New order #", "Новый заказ №")+S.seq.order+kkText(" — Orders tab", " — вкладка «Заказы»"));
   setTimeout(clearFresh,8000);
 }
 let feedLeft=40;
 const feedOn=$('#feedOn');
 try{feedOn.checked=localStorage.getItem('kk_staff_feed')!=='0'}catch(e){}
 feedOn.addEventListener('change',()=>{feedLeft=40;try{localStorage.setItem('kk_staff_feed',feedOn.checked?'1':'0')}catch(e){}feedUi()});
-function feedUi(){$('#feedLeft').textContent=feedOn.checked?'следующий через '+feedLeft+' с':'выключено'}
+function feedUi(){$('#feedLeft').textContent=feedOn.checked?kkText("next in ", "следующий через ")+feedLeft+kkText(" sec", " с"):kkText("off", "выключено")}
 
 /* ===== БАНКЕТЫ ===== */
 function renderBanq(){
@@ -755,33 +760,33 @@ function renderBanq(){
   const l=S.banquets.slice().sort((a,b)=>rank(a)-rank(b)||(rank(a)===0?a.ts-b.ts:b.ts-a.ts));
   $('#bqList').innerHTML=l.map(q=>{
     const late=q.st==='new'&&now-q.ts>3600e3;
-    const mark=q.st==='new'?(late?`<span class="mark red">Без ответа ${ago(now-q.ts)}</span>`:`<span class="mark wait">Ждёт ответа ${ago(now-q.ts)}</span>`)
-      :q.st==='called'?`<span class="mark ok">Перезвонили${q.ansTs?' в '+hm(q.ansTs):''}</span>`:q.st==='agreed'?'<span class="mark ok">Банкет согласован</span>':'<span class="mark no">Отказ</span>';
-    const btns=q.st==='new'?`<button class="btn amber sm" data-q="called">Перезвонили</button>`
-      :q.st==='called'?`<button class="btn green sm" data-q="agreed">Согласован</button><button class="btn ghost sm" data-q="declined">Отказ</button>`
-      :`<button class="btn ghost sm" data-q="called">Вернуть в работу</button>`;
+    const mark=q.st==='new'?(late?`<span class="mark red">${kkText("Overdue ", "Без ответа ")}${ago(now-q.ts)}</span>`:`<span class="mark wait">${kkText("Awaiting response ", "Ждёт ответа ")}${ago(now-q.ts)}</span>`)
+      :q.st==='called'?`<span class="mark ok">${kkText("Called back", "Перезвонили")}${q.ansTs?kkText(" at ", " в ")+hm(q.ansTs):''}</span>`:q.st==='agreed'?kkText("<span class=\"mark ok\">Event agreed</span>", "<span class=\"mark ok\">Банкет согласован</span>"):kkText("<span class=\"mark no\">Declined</span>", "<span class=\"mark no\">Отказ</span>");
+    const btns=q.st==='new'?`<button class="btn amber sm" data-q="called">${kkText("Called back", "Перезвонили")}</button>`
+      :q.st==='called'?`<button class="btn green sm" data-q="agreed">${kkText("Agreed", "Согласован")}</button><button class="btn ghost sm" data-q="declined">${kkText("Declined", "Отказ")}</button>`
+      :`<button class="btn ghost sm" data-q="called">${kkText("Reopen", "Вернуть в работу")}</button>`;
     return `<article class="bq${late?' late':''}" data-bq="${q.id}">
-      <div class="bq-d"><b>${q.date?new Date(q.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'—'}</b><span>${q.date?fmtDay(q.date).split(',')[0]:''} · ${esc(q.guests)} ${plural(+q.guests||0,'гость','гостя','гостей')}</span></div>
-      <div class="bq-m"><h3>${esc(q.reason)} · ${esc(q.name)}</h3>
-        <p><a href="tel:${esc(String(q.phone).replace(/[^\d+]/g,''))}">${esc(q.phone)}</a> · ${esc(q.hall)}</p>
-        ${q.comment?`<p class="mut">${esc(q.comment)}</p>`:''}
-        <p class="mut" style="font-size:12px">Заявка №${q.no} · ${q.src==='site'?'с сайта':'демо'} · ${new Date(q.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} в ${hm(q.ts)}</p></div>
+      <div class="bq-d"><b>${q.date?new Date(q.date+'T12:00').toLocaleDateString(kkLocale,{day:'numeric',month:'short'}):'—'}</b><span>${q.date?fmtDay(q.date).split(',')[0]:''} · ${esc(q.guests)} ${plural(+q.guests||0,kkText("guest", "гость"),kkText("guests", "гостя"),kkText("guests", "гостей"))}</span></div>
+      <div class="bq-m"><h3>${esc(kkDisplay(q.reason))} · ${esc(q.src==='demo'||q.src==='test'?kkDisplay(q.name):q.name)}</h3>
+        <p><a href="tel:${esc(String(kkContactPhone(q)).replace(/[^\d+]/g,''))}">${esc(kkContactPhone(q))}</a> · ${esc(kkDisplay(q.hall))}</p>
+        ${q.comment?`<p class="mut">${esc(q.src==='demo'||q.src==='test'?kkDisplay(q.comment):q.comment)}</p>`:''}
+        <p class="mut" style="font-size:12px">${kkText("Inquiry #", "Заявка №")}${q.no} · ${q.src==='site'?kkText("website", "с сайта"):kkText("demo", "демо")} · ${new Date(q.ts).toLocaleDateString(kkLocale,{day:'numeric',month:'short'})}${kkText(" at ", " в ")}${hm(q.ts)}</p></div>
       <div class="bq-s">${mark}<div class="btns">${btns}</div></div>
     </article>`;
-  }).join('')||'<p class="mut">Заявок пока нет.</p>';
+  }).join('')||kkText("<p class=\"mut\">No inquiries yet.</p>", "<p class=\"mut\">Заявок пока нет.</p>");
 }
 $('#bqList').addEventListener('click',e=>{
   const b=e.target.closest('[data-q]');if(!b)return;const q=S.banquets.find(x=>x.id===b.closest('[data-bq]').dataset.bq);if(!q)return;
   q.st=b.dataset.q;if(q.st==='called'&&!q.ansTs)q.ansTs=Date.now();save();renderBanq();badges();
-  toast('Заявка №'+q.no+': '+({called:'перезвонили',agreed:'банкет согласован',declined:'отказ'}[q.st]));
+  toast(kkText("Inquiry #", "Заявка №")+q.no+': '+({called:kkText("called back", "перезвонили"),agreed:kkText("event agreed", "банкет согласован"),declined:kkText("declined", "отказ")}[q.st]));
 });
 
 /* ===== старт ===== */
 function renderAll(){renderBook();renderOrders();renderBanq();badges()}
 $('#resetBtn').addEventListener('click',()=>{
-  if(!confirm('Удалить все данные панели в этом браузере и создать демо-данные заново?'))return;
+  if(!confirm(kkText("Reset this browser’s staff data to the original demo records?", "Удалить все данные панели в этом браузере и создать демо-данные заново?")))return;
   try{localStorage.removeItem(INBOX)}catch(e){}
-  S=null;seed();closeSheets();setDate(isoToday());renderAll();toast('Демо-данные созданы заново');
+  S=null;seed();closeSheets();setDate(isoToday());renderAll();toast(kkText("Demo data reset", "Демо-данные созданы заново"));
 });
 
 S=load();

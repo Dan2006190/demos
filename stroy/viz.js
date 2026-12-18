@@ -13,12 +13,10 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const F = PRICES.finish;
-  const nf0 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
-  const nf1 = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const nf2 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
-  const CUR = ' ' + PRICES.currency;
-  const money = n => nf0.format(n) + CUR;
-  const range = (lo, hi) => nf0.format(lo) + ' – ' + nf0.format(hi) + CUR;
+  const nf0 = new Intl.NumberFormat(window.portfolioLocale.locale, { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat(window.portfolioLocale.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf2 = new Intl.NumberFormat(window.portfolioLocale.locale, { maximumFractionDigits: 2 });
+  const { money, range } = stroyFormat;
   const r100 = n => Math.round(n / 100) * 100;
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,37 +25,37 @@
 
   /* ---------- visual presets (цены — в prices.js) ---------- */
   const WALL_COLORS = [
-    { name: 'Белый',        hex: '#efede7' },
-    { name: 'Тёплый серый', hex: '#cdc6bb' },
-    { name: 'Песочный',     hex: '#e1cba6' },
-    { name: 'Шалфей',       hex: '#a7b398' },
-    { name: 'Голубой туман', hex: '#b5c5ce' },
-    { name: 'Терракота',    hex: '#c27c5c' },
-    { name: 'Графит',       hex: '#50555c' },
-    { name: 'Тёмно-синий',  hex: '#34465d' }
+    { name: stroyText("White", "Белый"),        hex: '#efede7' },
+    { name: stroyText("Warm gray", "Тёплый серый"), hex: '#cdc6bb' },
+    { name: stroyText("Sand", "Песочный"),     hex: '#e1cba6' },
+    { name: stroyText("Sage", "Шалфей"),       hex: '#a7b398' },
+    { name: stroyText("Mist blue", "Голубой туман"), hex: '#b5c5ce' },
+    { name: stroyText("Terracotta", "Терракота"),    hex: '#c27c5c' },
+    { name: stroyText("Graphite", "Графит"),       hex: '#50555c' },
+    { name: stroyText("Navy", "Тёмно-синий"),  hex: '#34465d' }
   ];
-  const WALLPAPERS = [{ name: 'Полоска' }, { name: 'Ромб' }, { name: 'Листья' }];
-  const WALL_NAMES = { back: 'Дальняя', left: 'Левая', right: 'Правая', front: 'Ближняя' };
+  const WALLPAPERS = [{ name: stroyText("Stripes", "Полоска") }, { name: stroyText("Diamond", "Ромб") }, { name: stroyText("Botanical", "Листья") }];
+  const WALL_NAMES = { back: stroyText("Far wall", "Дальняя"), left: stroyText("Left wall", "Левая"), right: stroyText("Right wall", "Правая"), front: stroyText("Near wall", "Ближняя") };
   const DIMS = {
-    L: { name: 'Длина',  min: 1.5, max: 8,   step: 0.05 },
-    W: { name: 'Ширина', min: 1.5, max: 6,   step: 0.05 },
-    H: { name: 'Высота', min: 2.4, max: 3.5, step: 0.05 }
+    L: { name: stroyText("Length", "Длина"),  min: 1.5, max: 8,   step: 0.05 },
+    W: { name: stroyText("Width", "Ширина"), min: 1.5, max: 6,   step: 0.05 },
+    H: { name: stroyText("Height", "Высота"), min: 2.4, max: 3.5, step: 0.05 }
   };
   const TEMPLATES = {
     room: {
-      name: 'Комната', L: 4, W: 3, H: 2.7,
+      name: stroyText("Room", "Комната"), L: 4, W: 3, H: 2.7,
       win: { wall: 'back', pos: 50, w: 1.4, h: 1.5, sill: 0.85 },
       door: { wall: 'front', pos: 15, w: 0.8, h: 2.05 },
       floor: 'lam_light', walls: 'wallpaper', wallColor: 0, wallpaper: 1, ceiling: 'paint'
     },
     kitchen: {
-      name: 'Кухня', L: 3.4, W: 2.8, H: 2.7,
+      name: stroyText("Kitchen", "Кухня"), L: 3.4, W: 2.8, H: 2.7,
       win: { wall: 'back', pos: 65, w: 1.2, h: 1.4, sill: 0.9 },
       door: { wall: 'left', pos: 20, w: 0.8, h: 2.05 },
       floor: 'tile', walls: 'paint', wallColor: 3, wallpaper: 0, ceiling: 'paint'
     },
     bath: {
-      name: 'Ванная', L: 2.2, W: 1.8, H: 2.6,
+      name: stroyText("Bathroom", "Ванная"), L: 2.2, W: 1.8, H: 2.6,
       win: { wall: 'back', pos: 50, w: 0.6, h: 0.6, sill: 1.5 },
       door: { wall: 'front', pos: 80, w: 0.7, h: 2.0 },
       floor: 'tile', walls: 'tile', wallColor: 0, wallpaper: 0, ceiling: 'stretch'
@@ -100,8 +98,8 @@
   }
 
   function wallLabel() {
-    if (S.walls === 'paint') return 'покраска, «' + WALL_COLORS[S.wallColor].name + '»';
-    if (S.walls === 'wallpaper') return 'обои «' + WALLPAPERS[S.wallpaper].name + '»';
+    if (S.walls === 'paint') return stroyText("Paint, “", "покраска, «") + WALL_COLORS[S.wallColor].name + '»';
+    if (S.walls === 'wallpaper') return stroyText("Wallpaper, “", "обои «") + WALLPAPERS[S.wallpaper].name + '»';
     return F.walls.tile.name.toLowerCase();
   }
   function estimate() {
@@ -110,10 +108,10 @@
       rows.push({ title: title, what: what, qty: qty, unit: unit, price: unitPrice(item),
         work: item.work * qty, mat: item.mat * qty, sum: unitPrice(item) * qty });
     }
-    add('Пол', F.floor[S.floor].name.toLowerCase(), F.floor[S.floor], a.floor, 'м²');
-    add('Стены', wallLabel(), F.walls[S.walls], a.walls, 'м²');
-    add('Потолок', F.ceiling[S.ceiling].name.toLowerCase(), F.ceiling[S.ceiling], a.ceil, 'м²');
-    if (S.walls !== 'tile') add(F.skirting.name, 'по периметру без двери', F.skirting, a.skirt, F.skirting.unit);
+    add(stroyText("Flooring", "Пол"), F.floor[S.floor].name.toLowerCase(), F.floor[S.floor], a.floor, stroyText("m²", "м²"));
+    add(stroyText("Walls", "Стены"), wallLabel(), F.walls[S.walls], a.walls, stroyText("m²", "м²"));
+    add(stroyText("Ceiling", "Потолок"), F.ceiling[S.ceiling].name.toLowerCase(), F.ceiling[S.ceiling], a.ceil, stroyText("m²", "м²"));
+    if (S.walls !== 'tile') add(F.skirting.name, stroyText("Perimeter excluding door", "по периметру без двери"), F.skirting, a.skirt, F.skirting.unit);
     let base = 0, work = 0, mat = 0;
     rows.forEach(r => { base += r.sum; work += r.work; mat += r.mat; });
     return { rows: rows, a: a, base: base, work: work, mat: mat, lo: r100(base * (1 - sp)), hi: r100(base * (1 + sp)) };
@@ -121,12 +119,12 @@
   function summaryLines() {
     const a = areas();
     return [
-      TEMPLATES[S.tpl].name + ': ' + nf2.format(S.L) + ' × ' + nf2.format(S.W) + ' м, потолок ' + nf2.format(S.H) + ' м',
-      'Пол: ' + F.floor[S.floor].name.toLowerCase(),
-      'Стены: ' + wallLabel(),
-      'Потолок: ' + F.ceiling[S.ceiling].name.toLowerCase(),
-      'Окно: ' + (a.win ? WALL_NAMES[a.win.wall].toLowerCase() + ' стена' : 'нет') +
-        ' · дверь: ' + WALL_NAMES[a.door.wall].toLowerCase() + ' стена'
+      TEMPLATES[S.tpl].name + ': ' + nf2.format(S.L) + ' × ' + nf2.format(S.W) + stroyText(" m, ceiling height ", " м, потолок ") + nf2.format(S.H) + stroyText(" m", " м"),
+      stroyText("Floor: ", "Пол: ") + F.floor[S.floor].name.toLowerCase(),
+      stroyText("Walls: ", "Стены: ") + wallLabel(),
+      stroyText("Ceiling: ", "Потолок: ") + F.ceiling[S.ceiling].name.toLowerCase(),
+      stroyText("Window: ", "Окно: ") + (a.win ? WALL_NAMES[a.win.wall].toLowerCase() + stroyText(" wall", " стена") : stroyText("none", "нет")) +
+        stroyText(" · Door: ", " · дверь: ") + WALL_NAMES[a.door.wall].toLowerCase() + stroyText(" wall", " стена")
     ];
   }
 
@@ -303,7 +301,7 @@
   tplGrid.innerHTML = Object.keys(TEMPLATES).map(k => {
     const t = TEMPLATES[k];
     return '<label class="choice"><input type="radio" name="tpl" value="' + k + '">' +
-      '<span class="choice-body"><b>' + esc(t.name) + '</b><small>' + nf2.format(t.L) + ' × ' + nf2.format(t.W) + ' м</small></span></label>';
+      '<span class="choice-body"><b>' + esc(t.name) + '</b><small>' + nf2.format(t.L) + ' × ' + nf2.format(t.W) + stroyText(" m</small></span></label>", " м</small></span></label>");
   }).join('');
   tplGrid.addEventListener('change', e => {
     if (e.target.name !== 'tpl') return;
@@ -315,8 +313,8 @@
   // Размеры
   const dimHint = $('#dimHint');
   function baseDimHint() {
-    dimHint.textContent = 'Длина ' + nf2.format(DIMS.L.min) + '–' + nf2.format(DIMS.L.max) + ' м, ширина ' +
-      nf2.format(DIMS.W.min) + '–' + nf2.format(DIMS.W.max) + ' м, высота ' + nf2.format(DIMS.H.min) + '–' + nf2.format(DIMS.H.max) + ' м.';
+    dimHint.textContent = stroyText("Length ", "Длина ") + nf2.format(DIMS.L.min) + '–' + nf2.format(DIMS.L.max) + stroyText(" m, width ", " м, ширина ") +
+      nf2.format(DIMS.W.min) + '–' + nf2.format(DIMS.W.max) + stroyText(" m, height ", " м, высота ") + nf2.format(DIMS.H.min) + '–' + nf2.format(DIMS.H.max) + stroyText(" m.", " м.");
     dimHint.classList.remove('warn');
   }
   Object.keys(DIMS).forEach(k => {
@@ -330,11 +328,11 @@
     });
     inp.addEventListener('input', () => {
       const v = parseFloat(inp.value.replace(',', '.').replace(/\s/g, ''));
-      if (!isFinite(v) || v <= 0) { dimHint.textContent = 'Введите число больше нуля'; dimHint.classList.add('warn'); return; }
+      if (!isFinite(v) || v <= 0) { dimHint.textContent = stroyText("Enter a number greater than zero", "Введите число больше нуля"); dimHint.classList.add('warn'); return; }
       const c = clamp(v, d.min, d.max);
       S[k] = c; rg.value = c;
       if (c !== v) {
-        dimHint.textContent = d.name + ': допустимо от ' + nf2.format(d.min) + ' до ' + nf2.format(d.max) + ' м — считаем по ' + nf2.format(c) + ' м';
+        dimHint.textContent = d.name + stroyText(": allowed range ", ": допустимо от ") + nf2.format(d.min) + stroyText(" to ", " до ") + nf2.format(d.max) + stroyText(" m. Estimating at ", " м — считаем по ") + nf2.format(c) + stroyText(" m", " м");
         dimHint.classList.add('warn');
       } else baseDimHint();
       changed();
@@ -348,7 +346,7 @@
     return keys.map(k => '<button type="button" data-v="' + k + '" aria-pressed="false">' + esc(labels[k]) + '</button>').join('');
   }
   const winWall = $('#winWall'), doorWall = $('#doorWall'), winPos = $('#winPos'), doorPos = $('#doorPos');
-  winWall.innerHTML = segHTML(['back', 'left', 'right', 'front', 'none'], Object.assign({ none: 'Без окна' }, WALL_NAMES));
+  winWall.innerHTML = segHTML(['back', 'left', 'right', 'front', 'none'], Object.assign({ none: stroyText("No window", "Без окна") }, WALL_NAMES));
   doorWall.innerHTML = segHTML(['back', 'left', 'right', 'front'], WALL_NAMES);
   winWall.addEventListener('click', e => {
     const b = e.target.closest('button[data-v]'); if (!b) return;
@@ -367,7 +365,7 @@
       '<span class="sw-img"' + (img ? ' data-img="' + img + '"' : '') + '></span>' +
       '<span class="sw-name">' + esc(name) + '</span>' + (price ? '<span class="sw-price">' + price + '</span>' : '') + '</button>';
   }
-  const perM2 = it => nf0.format(unitPrice(it)) + ' ₽/м²';
+  const perM2 = it => money(unitPrice(it)) + stroyText("/m²", "/м²");
   const floorSw = $('#floorSw'), wallType = $('#wallType'), wallSw = $('#wallSw'), ceilSw = $('#ceilSw');
   floorSw.innerHTML = Object.keys(F.floor).map(k => swBtn('floor', k, k, F.floor[k].name, perM2(F.floor[k]))).join('');
   ceilSw.innerHTML = Object.keys(F.ceiling).map(k => swBtn('ceiling', k, 'ceil_' + k, F.ceiling[k].name, perM2(F.ceiling[k]))).join('');
@@ -390,7 +388,7 @@
     wallSw.classList.toggle('colors', S.walls === 'paint');
     if (S.walls === 'paint') wallSw.innerHTML = WALL_COLORS.map((c, i) => swBtn('wallColor', i, 'c' + i, c.name)).join('');
     else if (S.walls === 'wallpaper') wallSw.innerHTML = WALLPAPERS.map((w, i) => swBtn('wallpaper', i, 'wp' + i, w.name)).join('');
-    else wallSw.innerHTML = swBtn('wallTile', 0, 'wallTile', 'Белая 30×60', 'для ванной');
+    else wallSw.innerHTML = swBtn('wallTile', 0, 'wallTile', stroyText("White 30 × 60 cm", "Белая 30×60"), stroyText("for bathrooms", "для ванной"));
     fillImages(wallSw);
     wallSw.dataset.type = S.walls;
   }
@@ -433,22 +431,22 @@
   function renderEstimate() {
     const e = estimate(), a = e.a;
     $('#estPrice').textContent = range(e.lo, e.hi);
-    $('#estAreas').innerHTML = 'Пол <b>' + nf1.format(a.floor) + ' м²</b> · стены <b>' + nf1.format(a.walls) +
-      ' м²</b> · потолок <b>' + nf1.format(a.ceil) + ' м²</b>';
+    $('#estAreas').innerHTML = stroyText("Flooring <b>", "Пол <b>") + nf1.format(a.floor) + stroyText(" m²</b> · Walls: <b>", " м²</b> · стены <b>") + nf1.format(a.walls) +
+      stroyText(" m²</b> · Ceiling: <b>", " м²</b> · потолок <b>") + nf1.format(a.ceil) + stroyText(" m²</b>", " м²</b>");
     $('#estBody').innerHTML = e.rows.map(r =>
       '<tr><td>' + esc(r.title) + ': ' + esc(r.what) + '<small>' + nf1.format(r.qty) + ' ' + r.unit + ' × ' + money(r.price) + '</small></td>' +
       '<td>' + money(r100(r.sum)) + '</td></tr>').join('') +
-      '<tr><td>Работы / материалы</td><td>' + money(r100(e.work)) + '<br>' + money(r100(e.mat)) + '</td></tr>' +
-      '<tr class="total"><td>Итого (вилка ±' + Math.round(PRICES.spread * 100) + '%)</td><td>' + range(e.lo, e.hi) + '</td></tr>';
-    $('#stageTotal').innerHTML = 'Смета ≈ <b>' + money(r100(e.base)) + '</b>';
-    $('#stageDims').textContent = nf2.format(S.L) + ' × ' + nf2.format(S.W) + ' × ' + nf2.format(S.H) + ' м';
+      stroyText("<tr><td>Labor and materials</td><td>", "<tr><td>Работы / материалы</td><td>") + money(r100(e.work)) + '<br>' + money(r100(e.mat)) + '</td></tr>' +
+      stroyText("<tr class=\"total\"><td>Total (range ±", "<tr class=\"total\"><td>Итого (вилка ±") + Math.round(PRICES.spread * 100) + '%)</td><td>' + range(e.lo, e.hi) + '</td></tr>';
+    $('#stageTotal').innerHTML = stroyText("Estimated cost ≈ <b>", "Смета ≈ <b>") + money(r100(e.base)) + '</b>';
+    $('#stageDims').textContent = nf2.format(S.L) + ' × ' + nf2.format(S.W) + ' × ' + nf2.format(S.H) + stroyText(" m", " м");
     const oh = $('#openHint');
     if (overlap(a.win, a.door)) {
-      oh.textContent = 'Окно и дверь пересекаются — сдвиньте ползунок или выберите другую стену.';
+      oh.textContent = stroyText("The door and window overlap. Move one of them or select another wall.", "Окно и дверь пересекаются — сдвиньте ползунок или выберите другую стену.");
       oh.classList.add('warn');
     } else {
-      oh.textContent = 'Ползунок: от левого (ближнего) угла стены к правому (дальнему). Окно ' +
-        (a.win ? nf2.format(a.win.w) + ' × ' + nf2.format(a.win.h) + ' м' : 'не выбрано') + ', дверь ' + nf2.format(a.door.w) + ' × ' + nf2.format(a.door.h) + ' м.';
+      oh.textContent = stroyText("Move the slider from the left (near) corner to the right (far) corner. Window ", "Ползунок: от левого (ближнего) угла стены к правому (дальнему). Окно ") +
+        (a.win ? nf2.format(a.win.w) + ' × ' + nf2.format(a.win.h) + stroyText(" m", " м") : stroyText("not selected", "не выбрано")) + stroyText(", door ", ", дверь ") + nf2.format(a.door.w) + ' × ' + nf2.format(a.door.h) + stroyText(" m.", " м.");
       oh.classList.remove('warn');
     }
   }
@@ -486,15 +484,15 @@
     const snap = $('#snapImg'), house = appMode === 'house';
     snap.hidden = !img;
     if (img) snap.src = img;
-    snap.alt = house ? 'Снимок дома из 3D' : 'Снимок комнаты из 3D';
-    $('#modalTitle').textContent = house ? 'Хочу такой дом' : 'Хочу такой ремонт';
+    snap.alt = house ? stroyText("3D exterior preview", "Снимок дома из 3D") : stroyText("3D room preview", "Снимок комнаты из 3D");
+    $('#modalTitle').textContent = house ? stroyText("Request this exterior", "Хочу такой дом") : stroyText("Request this renovation", "Хочу такой ремонт");
     const e = house ? hEstimate() : estimate();
     $('#wantSum').innerHTML = '<ul>' + (house ? hSummary() : summaryLines()).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' +
-      (house ? 'Смета на дом (пример): <b>' : 'Смета на отделку: <b>') + range(e.lo, e.hi) + '</b>';
+      (house ? stroyText("Sample exterior estimate: <b>", "Смета на дом (пример): <b>") : stroyText("Finishes estimate: <b>", "Смета на отделку: <b>")) + range(e.lo, e.hi) + '</b>';
     $('#formView').hidden = false;
     $('#okView').hidden = true;
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Отправить заявку';
+    submitBtn.textContent = stroyText("Preview request", "Отправить заявку");
     [fName, fPhone].forEach(i => setErr(i, ''));
     modal.hidden = false;
     document.body.classList.add('no-scroll');
@@ -518,25 +516,12 @@
   });
 
   function phoneDigits(v) { return v.replace(/\D/g, ''); }
-  function fmtPhone(v) {
-    let d = phoneDigits(v);
-    if (!d) return '';
-    if (d[0] === '8') d = '7' + d.slice(1);
-    if (d[0] !== '7') d = '7' + d;
-    d = d.slice(0, 11);
-    let s = '+7';
-    if (d.length > 1) s += ' (' + d.slice(1, 4);
-    if (d.length >= 4) s += ')';
-    if (d.length > 4) s += ' ' + d.slice(4, 7);
-    if (d.length > 7) s += '-' + d.slice(7, 9);
-    if (d.length > 9) s += '-' + d.slice(9, 11);
-    return s;
-  }
+  function fmtPhone(v) { return stroyFormat.phone(v); }
   fPhone.addEventListener('input', e => {
     if (e.inputType && e.inputType.indexOf('delete') === 0) return;
     fPhone.value = fmtPhone(fPhone.value);
   });
-  fPhone.addEventListener('focus', () => { if (!fPhone.value) fPhone.value = '+7 '; });
+  fPhone.addEventListener('focus', () => { if (!fPhone.value) fPhone.value = stroyText('+1 ', '+7 '); });
   fPhone.addEventListener('blur', () => { fPhone.value = phoneDigits(fPhone.value).length > 1 ? fmtPhone(fPhone.value) : ''; });
   [fName, fPhone].forEach(i => i.addEventListener('input', () => setErr(i, '')));
 
@@ -544,19 +529,19 @@
     e.preventDefault();
     const name = fName.value.trim(), phone = fmtPhone(fPhone.value), digits = phoneDigits(phone);
     const bad = [];
-    if (name.length < 2) { setErr(fName, 'Укажите имя'); bad.push(fName); }
-    if (digits.length !== 11) { setErr(fPhone, 'Введите номер полностью: +7 (XXX) XXX-XX-XX'); bad.push(fPhone); }
+    if (name.length < 2) { setErr(fName, stroyText("Enter a name", "Укажите имя")); bad.push(fName); }
+    if (digits.length !== 11) { setErr(fPhone, stroyText("Enter a full phone number: +1 (XXX) XXX-XXXX", "Введите номер полностью: +7 (XXX) XXX-XX-XX")); bad.push(fPhone); }
     else fPhone.value = phone;
     if (bad.length) { bad[0].focus(); return; }
     const house = appMode === 'house';
     const est = house ? hEstimate() : estimate();
     const lines = (house ? hSummary() : summaryLines()).slice(1, 4);
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправляем…';
+    submitBtn.textContent = stroyText("Preparing preview…", "Отправляем…");
     // Demo: a real site would POST snapshot (dataURL) + materials + estimate to its backend -> Telegram bot.
     sendTimer = setTimeout(() => {
-      $('#okText').textContent = name + ', спасибо! Снимок ' + (house ? 'дома' : 'комнаты') + ', материалы (' + lines.join('; ').toLowerCase() +
-        ') и смета ' + range(est.lo, est.hi) + ' отправлены менеджеру. Мы перезвоним на ' + phone + '.';
+      $('#okText').textContent = name + stroyText(", thank you. Your ", ", спасибо! Снимок ") + (house ? stroyText("exterior", "дома") : stroyText("room", "комнаты")) + stroyText("preview, materials (", ", материалы (") + lines.join('; ').toLowerCase() +
+        stroyText("), and estimate ", ") и смета ") + range(est.lo, est.hi) + stroyText(" appear in this request preview. Sample callback number: ", " отправлены менеджеру. Мы перезвоним на ") + phone + '.';
       $('#formView').hidden = true;
       $('#okView').hidden = false;
       form.reset();
@@ -576,13 +561,13 @@
   const SLOPE_T = 0.14, FLAT_T = 0.3, ROOF_LIFT = 0.03;
   const WIN_W = 1.2, WIN_H = 1.3, SILL = 0.85, MAN_H = 1.2, MAN_SILL = 0.7, DOOR_W = 1.0, DOOR_H = 2.1, CELL = 1.7;
   const FACADES = ['front', 'back', 'left', 'right'];
-  const FAC_NAMES = { front: 'Перед', back: 'Зад', left: 'Слева', right: 'Справа' };
-  const STOREYS = { '1': '1 этаж', '1.5': '1,5 — мансарда', '2': '2 этажа' };
+  const FAC_NAMES = { front: stroyText("Front", "Перед"), back: stroyText("Back", "Зад"), left: stroyText("Left", "Слева"), right: stroyText("Right", "Справа") };
+  const STOREYS = { '1': stroyText("1 story", "1 этаж"), '1.5': stroyText("1½ stories with loft", "1,5 — мансарда"), '2': stroyText("2 stories", "2 этажа") };
   const ROOF_TYPES = {
-    gable: { name: 'Двускатная', hint: 'Два ската и конёк вдоль длины дома, по торцам — фронтоны.' },
-    hip:   { name: 'Вальмовая', hint: 'Два ската-трапеции и два треугольных ската-вальмы с одним уклоном.' },
-    tent:  { name: 'Четырёхскатная', hint: 'Шатёр: четыре треугольных ската сходятся в одну точку. Угол задан для скатов над фасадами «Перед» и «Зад», торцевые скаты на вытянутом доме положе.' },
-    flat:  { name: 'Плоская', hint: 'На плоской крыше считаем мягкую кровлю, мансарды нет. Угол не задаётся.' }
+    gable: { name: stroyText("Gable", "Двускатная"), hint: stroyText("Two slopes meet at a ridge along the length of the home, with gable ends.", "Два ската и конёк вдоль длины дома, по торцам — фронтоны.") },
+    hip:   { name: stroyText("Hip", "Вальмовая"), hint: stroyText("Two trapezoid slopes and two triangular hips share the same pitch.", "Два ската-трапеции и два треугольных ската-вальмы с одним уклоном.") },
+    tent:  { name: stroyText("Pyramid hip", "Четырёхскатная"), hint: stroyText("Four triangular slopes meet at one point. The selected pitch applies to the front and back. End slopes are shallower on a long house.", "Шатёр: четыре треугольных ската сходятся в одну точку. Угол задан для скатов над фасадами «Перед» и «Зад», торцевые скаты на вытянутом доме положе.") },
+    flat:  { name: stroyText("Flat", "Плоская"), hint: stroyText("A flat roof uses membrane roofing in the estimate. Loft and pitch settings do not apply.", "На плоской крыше считаем мягкую кровлю, мансарды нет. Угол не задаётся.") }
   };
   const ROOF_VIS = {
     tile_red:      { tx: 'tile', color: '#c2503f', metal: 0.3, rough: 0.42 },
@@ -594,9 +579,9 @@
   };
   const PLINTH_TX = { plaster: 'plaster_grey', stone: 'p_stone', clinker: 'p_clinker' };
   const GUT_COLORS = {
-    white:    { name: 'Белые', hex: '#eeeeea' },
-    brown:    { name: 'Коричневые', hex: '#5b4032' },
-    graphite: { name: 'Графитовые', hex: '#3f4449' }
+    white:    { name: stroyText("White", "Белые"), hex: '#eeeeea' },
+    brown:    { name: stroyText("Brown", "Коричневые"), hex: '#5b4032' },
+    graphite: { name: stroyText("Graphite", "Графитовые"), hex: '#3f4449' }
   };
   const HS = {
     L: 10, W: 8, floorH: 2.8, storeys: '1.5',
@@ -732,12 +717,12 @@
       rows.push({ title: title, what: what, qty: qty, unit: unit, price: unitPrice(item),
         work: item.work * qty, mat: item.mat * qty, sum: unitPrice(item) * qty });
     }
-    add('Кровля', X.roof[rk].name.toLowerCase(), X.roof[rk], a.roof, 'м²');
-    if (HS.demo) add('Демонтаж', 'старая кровля', X.demoRoof, a.roof, X.demoRoof.unit);
-    add('Фасад', X.facade[HS.facade].name.toLowerCase(), X.facade[HS.facade], a.facade, 'м²');
-    add('Цоколь', X.plinth[HS.plinth].name.toLowerCase(), X.plinth[HS.plinth], a.plinth, 'м²');
-    if (HS.gutterOn) add('Водостоки', 'желоба и трубы, ' + GUT_COLORS[HS.gutterColor].name.toLowerCase(), X.gutter, a.gutter, X.gutter.unit);
-    if (HS.porch !== 'none' && a.doors > 0) add('Крыльцо', X.porch[HS.porch].name.toLowerCase(), X.porch[HS.porch], a.doors, X.porch[HS.porch].unit);
+    add(stroyText("Roofing", "Кровля"), X.roof[rk].name.toLowerCase(), X.roof[rk], a.roof, stroyText("m²", "м²"));
+    if (HS.demo) add(stroyText("Demolition", "Демонтаж"), stroyText("Existing roof", "старая кровля"), X.demoRoof, a.roof, X.demoRoof.unit);
+    add(stroyText("Siding and cladding", "Фасад"), X.facade[HS.facade].name.toLowerCase(), X.facade[HS.facade], a.facade, stroyText("m²", "м²"));
+    add(stroyText("Foundation skirt", "Цоколь"), X.plinth[HS.plinth].name.toLowerCase(), X.plinth[HS.plinth], a.plinth, stroyText("m²", "м²"));
+    if (HS.gutterOn) add(stroyText("Gutters", "Водостоки"), stroyText("gutters and downspouts, ", "желоба и трубы, ") + GUT_COLORS[HS.gutterColor].name.toLowerCase(), X.gutter, a.gutter, X.gutter.unit);
+    if (HS.porch !== 'none' && a.doors > 0) add(stroyText("Porch", "Крыльцо"), X.porch[HS.porch].name.toLowerCase(), X.porch[HS.porch], a.doors, X.porch[HS.porch].unit);
     let base = 0, work = 0, mat = 0;
     rows.forEach(r => { base += r.sum; work += r.work; mat += r.mat; });
     return { rows: rows, a: a, base: base, work: work, mat: mat, lo: r100(base * (1 - sp)), hi: r100(base * (1 + sp)) };
@@ -746,29 +731,29 @@
   function hSummary() {
     const a = hAreas(), flat = HS.roof === 'flat';
     return [
-      'Дом ' + nf2.format(HS.L) + ' × ' + nf2.format(HS.W) + ' м, ' + STOREYS[HS.storeys].toLowerCase() + ', высота этажа ' + nf2.format(HS.floorH) + ' м',
-      'Крыша: ' + ROOF_TYPES[HS.roof].name.toLowerCase() + (flat ? '' : ', ' + HS.angle + '°') + ', свес ' + nf2.format(HS.ovE) + ' м',
-      'Кровля: ' + X.roof[roofKey()].name.toLowerCase() + ', ' + nf1.format(a.roof) + ' м²',
-      'Фасад: ' + X.facade[HS.facade].name.toLowerCase() + ', ' + nf1.format(a.facade) + ' м²',
-      'Окна: ' + a.windows + ', двери: ' + a.doors + ', крыльцо: ' + (HS.porch === 'none' ? 'нет' : X.porch[HS.porch].name.toLowerCase()),
-      'Цоколь: ' + X.plinth[HS.plinth].name.toLowerCase() + ', ' + nf2.format(HS.plinthH) + ' м',
-      'Водостоки: ' + (HS.gutterOn ? GUT_COLORS[HS.gutterColor].name.toLowerCase() : 'нет'),
-      'Демонтаж старой кровли: ' + (HS.demo ? 'да' : 'нет')
+      stroyText("Home ", "Дом ") + nf2.format(HS.L) + ' × ' + nf2.format(HS.W) + stroyText(" m, ", " м, ") + STOREYS[HS.storeys].toLowerCase() + stroyText(", story height ", ", высота этажа ") + nf2.format(HS.floorH) + stroyText(" m", " м"),
+      stroyText("Roof: ", "Крыша: ") + ROOF_TYPES[HS.roof].name.toLowerCase() + (flat ? '' : ', ' + HS.angle + '°') + stroyText(", overhang ", ", свес ") + nf2.format(HS.ovE) + stroyText(" m", " м"),
+      stroyText("Roofing: ", "Кровля: ") + X.roof[roofKey()].name.toLowerCase() + ', ' + nf1.format(a.roof) + stroyText(" m²", " м²"),
+      stroyText("Cladding: ", "Фасад: ") + X.facade[HS.facade].name.toLowerCase() + ', ' + nf1.format(a.facade) + stroyText(" m²", " м²"),
+      stroyText("Windows: ", "Окна: ") + a.windows + stroyText(", doors: ", ", двери: ") + a.doors + stroyText(", porch: ", ", крыльцо: ") + (HS.porch === 'none' ? stroyText("none", "нет") : X.porch[HS.porch].name.toLowerCase()),
+      stroyText("Foundation skirt: ", "Цоколь: ") + X.plinth[HS.plinth].name.toLowerCase() + ', ' + nf2.format(HS.plinthH) + stroyText(" m", " м"),
+      stroyText("Gutters: ", "Водостоки: ") + (HS.gutterOn ? GUT_COLORS[HS.gutterColor].name.toLowerCase() : stroyText("none", "нет")),
+      stroyText("Remove existing roofing: ", "Демонтаж старой кровли: ") + (HS.demo ? stroyText("yes", "да") : stroyText("none", "нет"))
     ];
   }
 
   function renderHouseEstimate() {
     const e = hEstimate(), a = e.a;
     $('#estPrice').textContent = range(e.lo, e.hi);
-    $('#estAreas').innerHTML = 'Кровля <b>' + nf1.format(a.roof) + ' м²</b> · фасад <b>' + nf1.format(a.facade) +
-      ' м²</b> · цоколь <b>' + nf1.format(a.plinth) + ' м²</b>';
+    $('#estAreas').innerHTML = stroyText("Roofing <b>", "Кровля <b>") + nf1.format(a.roof) + stroyText(" m²</b> · Cladding: <b>", " м²</b> · фасад <b>") + nf1.format(a.facade) +
+      stroyText(" m²</b> · Foundation skirt: <b>", " м²</b> · цоколь <b>") + nf1.format(a.plinth) + stroyText(" m²</b>", " м²</b>");
     $('#estBody').innerHTML = e.rows.map(r =>
-      '<tr><td>' + esc(r.title) + ': ' + esc(r.what) + '<small>' + (r.unit === 'шт.' ? nf0 : nf1).format(r.qty) + ' ' + r.unit + ' × ' + money(r.price) + '</small></td>' +
+      '<tr><td>' + esc(r.title) + ': ' + esc(r.what) + '<small>' + (r.unit === stroyText('each', 'шт.') ? nf0 : nf1).format(r.qty) + ' ' + r.unit + ' × ' + money(r.price) + '</small></td>' +
       '<td>' + money(r100(r.sum)) + '</td></tr>').join('') +
-      '<tr><td>Работы / материалы</td><td>' + money(r100(e.work)) + '<br>' + money(r100(e.mat)) + '</td></tr>' +
-      '<tr class="total"><td>Итого (вилка ±' + Math.round(PRICES.spread * 100) + '%)</td><td>' + range(e.lo, e.hi) + '</td></tr>';
-    $('#stageTotal').innerHTML = 'Смета ≈ <b>' + money(r100(e.base)) + '</b>';
-    $('#stageDims').textContent = nf2.format(HS.L) + ' × ' + nf2.format(HS.W) + ' м · высота ' + nf1.format(a.g.topY) + ' м';
+      stroyText("<tr><td>Labor and materials</td><td>", "<tr><td>Работы / материалы</td><td>") + money(r100(e.work)) + '<br>' + money(r100(e.mat)) + '</td></tr>' +
+      stroyText("<tr class=\"total\"><td>Total (range ±", "<tr class=\"total\"><td>Итого (вилка ±") + Math.round(PRICES.spread * 100) + '%)</td><td>' + range(e.lo, e.hi) + '</td></tr>';
+    $('#stageTotal').innerHTML = stroyText("Estimated cost ≈ <b>", "Смета ≈ <b>") + money(r100(e.base)) + '</b>';
+    $('#stageDims').textContent = nf2.format(HS.L) + ' × ' + nf2.format(HS.W) + stroyText(" m · height ", " м · высота ") + nf1.format(a.g.topY) + stroyText(" m", " м");
   }
 
   /* процедурные текстуры дома: создаются при первом открытии режима */
@@ -985,29 +970,29 @@
   function initHousePanel() {
     if (housePanelReady) return;
     housePanelReady = true;
-    const m = v => nf2.format(v) + ' м';
+    const m = v => nf2.format(v) + stroyText(" m", " м");
     const dims = $('#hDims'), rs = $('#hRoofSl'), open = $('#hOpen');
-    hSlider(dims, { id: 'L', label: 'Длина', min: 5, max: 15, step: 0.5, fmt: m, get: () => HS.L,
+    hSlider(dims, { id: 'L', label: stroyText("Length", "Длина"), min: 5, max: 15, step: 0.5, fmt: m, get: () => HS.L,
       set: v => { HS.L = v; if (HS.W > v) HS.W = v; } });
-    hSlider(dims, { id: 'W', label: 'Ширина (не больше длины)', min: 4, max: 12, step: 0.5, fmt: m, get: () => HS.W,
+    hSlider(dims, { id: 'W', label: stroyText("Width (no greater than length)", "Ширина (не больше длины)"), min: 4, max: 12, step: 0.5, fmt: m, get: () => HS.W,
       maxFn: () => Math.min(12, HS.L), set: v => { HS.W = v; } });
-    hSlider(dims, { id: 'floorH', label: 'Высота этажа', min: 2.5, max: 3.5, step: 0.1, fmt: m, get: () => HS.floorH,
+    hSlider(dims, { id: 'floorH', label: stroyText("Story height", "Высота этажа"), min: 2.5, max: 3.5, step: 0.1, fmt: m, get: () => HS.floorH,
       set: v => { HS.floorH = v; } });
-    hSlider(rs, { id: 'angle', label: 'Угол наклона', min: 15, max: 60, step: 1, fmt: v => v + '°', get: () => HS.angle,
+    hSlider(rs, { id: 'angle', label: stroyText("Roof pitch", "Угол наклона"), min: 15, max: 60, step: 1, fmt: v => v + '°', get: () => HS.angle,
       off: () => HS.roof === 'flat', set: v => { HS.angle = v; } });
-    hSlider(rs, { id: 'ovE', label: 'Свес карниза', min: 0.2, max: 0.8, step: 0.05, fmt: m, get: () => HS.ovE,
+    hSlider(rs, { id: 'ovE', label: stroyText("Eave overhang", "Свес карниза"), min: 0.2, max: 0.8, step: 0.05, fmt: m, get: () => HS.ovE,
       set: v => { HS.ovE = v; } });
-    hSlider(rs, { id: 'ovG', label: 'Свес фронтона', min: 0.1, max: 0.6, step: 0.05, fmt: m, get: () => HS.ovG,
+    hSlider(rs, { id: 'ovG', label: stroyText("Gable overhang", "Свес фронтона"), min: 0.1, max: 0.6, step: 0.05, fmt: m, get: () => HS.ovG,
       off: () => HS.roof !== 'gable', set: v => { HS.ovG = v; } });
     FACADES.forEach(k => {
       open.insertAdjacentHTML('beforeend', '<div class="sub">' + esc(FAC_NAMES[k]) + '</div><div class="fac-row" id="fac_' + k + '"></div>');
       const row = $('#fac_' + k);
-      hSlider(row, { id: 'win_' + k, label: 'Окна', min: 0, max: 8, step: 1, fmt: String,
+      hSlider(row, { id: 'win_' + k, label: stroyText("Windows", "Окна"), min: 0, max: 8, step: 1, fmt: String,
         get: () => layout(k, hGeo()).n, maxFn: () => layout(k, hGeo()).cap, set: v => { HS.win[k] = v; } });
-      hSlider(row, { id: 'door_' + k, label: 'Двери', min: 0, max: 2, step: 1, fmt: String,
+      hSlider(row, { id: 'door_' + k, label: stroyText("Doors", "Двери"), min: 0, max: 2, step: 1, fmt: String,
         get: () => layout(k, hGeo()).doors, maxFn: () => Math.min(2, rowCap(facLen(k))), set: v => { HS.door[k] = v; } });
     });
-    hSlider($('#hPlH'), { id: 'plinthH', label: 'Высота цоколя', min: 0.3, max: 1, step: 0.05, fmt: m, get: () => HS.plinthH,
+    hSlider($('#hPlH'), { id: 'plinthH', label: stroyText("Foundation skirt height", "Высота цоколя"), min: 0.3, max: 1, step: 0.05, fmt: m, get: () => HS.plinthH,
       set: v => { HS.plinthH = v; } });
 
     $('#hStoreys').innerHTML = hSeg('storeys', Object.keys(STOREYS), STOREYS);
@@ -1015,12 +1000,12 @@
     Object.keys(ROOF_TYPES).forEach(k => { roofNames[k] = ROOF_TYPES[k].name; });
     $('#hRoof').innerHTML = hSeg('roof', Object.keys(ROOF_TYPES), roofNames);
     $('#hPorch').innerHTML = hSeg('porch', ['none', 'plain', 'canopy'], {
-      none: 'Нет',
+      none: stroyText("None", "Нет"),
       plain: X.porch.plain.name + ' · ' + money(unitPrice(X.porch.plain)),
       canopy: X.porch.canopy.name + ' · ' + money(unitPrice(X.porch.canopy))
     });
-    $('#hGut').innerHTML = hSeg('gutterOn', ['1', '0'], { '1': 'Есть · ' + nf0.format(unitPrice(X.gutter)) + ' ₽/пог. м', '0': 'Нет' });
-    $('#hDemo').innerHTML = hSeg('demo', ['0', '1'], { '0': 'Не снимаем', '1': 'Снять · ' + perM2(X.demoRoof) });
+    $('#hGut').innerHTML = hSeg('gutterOn', ['1', '0'], { '1': stroyText("Include · ", "Есть · ") + money(unitPrice(X.gutter)) + stroyText("/linear m", "/пог. м"), '0': stroyText("None", "Нет") });
+    $('#hDemo').innerHTML = hSeg('demo', ['0', '1'], { '0': stroyText("Leave in place", "Не снимаем"), '1': stroyText("Remove · ", "Снять · ") + perM2(X.demoRoof) });
 
     const fill = (root, group, items, draw) => {
       root.innerHTML = Object.keys(items).map(k => swBtn(group, k, '', items[k].name, items[k].work === undefined ? '' : perM2(items[k]))).join('');
@@ -1075,13 +1060,13 @@
     $('#hRoofHint').textContent = ROOF_TYPES[HS.roof].hint;
     const a = hAreas(), oh = $('#hOpenHint');
     if (a.doors === 0) {
-      oh.textContent = 'Ни одной двери: добавьте дверь хотя бы на один фасад.';
+      oh.textContent = stroyText("Add a door to at least one side of the house.", "Ни одной двери: добавьте дверь хотя бы на один фасад.");
       oh.classList.add('warn');
     } else {
-      oh.textContent = 'Окно ' + nf2.format(WIN_W) + ' × ' + nf2.format(WIN_H) + ' м, дверь ' + nf2.format(DOOR_W) + ' × ' + nf2.format(DOOR_H) +
-        ' м. Предел ползунка зависит от длины фасада и этажности.' +
-        (HS.storeys === '1.5' ? ' У мансарды верхний ряд окон есть только во фронтонах двускатной крыши.' : '') +
-        (HS.porch === 'none' ? ' Без крыльца дверь окажется на высоте цоколя.' : '');
+      oh.textContent = stroyText("Window ", "Окно ") + nf2.format(WIN_W) + ' × ' + nf2.format(WIN_H) + stroyText(" m, door ", " м, дверь ") + nf2.format(DOOR_W) + ' × ' + nf2.format(DOOR_H) +
+        stroyText(" m. The slider limit depends on the wall length and number of stories.", " м. Предел ползунка зависит от длины фасада и этажности.") +
+        (HS.storeys === '1.5' ? stroyText(" Loft windows appear only in the ends of a gable roof.", " У мансарды верхний ряд окон есть только во фронтонах двускатной крыши.") : '') +
+        (HS.porch === 'none' ? stroyText(" Without a porch, the door sits at the height of the foundation skirt.", " Без крыльца дверь окажется на высоте цоколя.") : '');
       oh.classList.remove('warn');
     }
   }
@@ -1097,10 +1082,10 @@
     lbl: $('#estLbl').textContent, note: $('#estNote').textContent
   };
   const HOUSE_TEXT = {
-    title: 'Дом снаружи в 3D',
-    lead: 'Задайте размеры, этажность и крышу, расставьте окна и двери, выберите кровлю и фасад. Цены — из того же файла, что у калькулятора, и все они пример.',
-    lbl: 'Смета на дом (пример)',
-    note: 'Цены примерные (демо) — компания заменит их на свои. Площадь кровли считается по скатам модели с учётом угла и свесов, фасада — за вычетом окон и дверей. Сами окна, двери и утепление в смету не входят. Точная смета — после бесплатного замера.'
+    title: stroyText("Plan your home exterior in 3D", "Дом снаружи в 3D"),
+    lead: stroyText("Set dimensions, stories, and roof shape. Place windows and doors, then choose roofing and siding. The planner uses the same sample rates as the main estimator.", "Задайте размеры, этажность и крышу, расставьте окна и двери, выберите кровлю и фасад. Цены — из того же файла, что у калькулятора, и все они пример."),
+    lbl: stroyText("Sample exterior estimate", "Смета на дом (пример)"),
+    note: stroyText("Sample quantities account for roof pitch and overhang and exclude window and door openings from wall area. The estimate covers roofing and cladding. A site visit would determine the final quote.", "Цены примерные (демо) — компания заменит их на свои. Площадь кровли считается по скатам модели с учётом угла и свесов, фасада — за вычетом окон и дверей. Сами окна, двери и утепление в смету не входят. Точная смета — после бесплатного замера.")
   };
   function setAppMode(m, keepHash) {
     appMode = m;
@@ -1146,11 +1131,11 @@
       if (appMode === 'house') view.setApp('house');
     } catch (err) {
       console.error(err);
-      stageMsg.textContent = 'Не удалось запустить 3D в этом браузере (нужен WebGL). Смета справа работает.';
+      stageMsg.textContent = stroyText("The browser could not start WebGL. You can still use the estimator.", "Не удалось запустить 3D в этом браузере (нужен WebGL). Смета справа работает.");
     }
   }).catch(err => {
     console.error(err);
-    stageMsg.textContent = 'Не удалось загрузить three.js — проверьте интернет и обновите страницу. Смета работает и без 3D.';
+    stageMsg.textContent = stroyText("The 3D library could not load. Check your connection and refresh. The estimator is still available.", "Не удалось загрузить three.js — проверьте интернет и обновите страницу. Смета работает и без 3D.");
   });
 
   function init3D(THREE, OrbitControls, RoomEnvironment) {
@@ -1473,10 +1458,10 @@
     }
     function setHint() {
       if (mode === 'fp') {
-        hint.textContent = isTouch ? 'Джойстик — идти, проведите пальцем по экрану — осмотреться'
-          : 'Кликните по сцене и осматривайтесь мышью · W A S D — идти · Shift — быстрее · Esc — отпустить мышь';
+        hint.textContent = isTouch ? stroyText("Use the joystick to move. Swipe to look around.", "Джойстик — идти, проведите пальцем по экрану — осмотреться")
+          : stroyText("Click the scene to look around. Use W A S D to move, Shift to speed up, and Esc to release the pointer.", "Кликните по сцене и осматривайтесь мышью · W A S D — идти · Shift — быстрее · Esc — отпустить мышь");
       } else {
-        hint.textContent = isTouch ? 'Вращайте пальцем, масштаб — двумя пальцами' : 'Вращайте мышью, колесо — масштаб';
+        hint.textContent = isTouch ? stroyText("Drag to rotate. Pinch to zoom.", "Вращайте пальцем, масштаб — двумя пальцами") : stroyText("Drag to rotate. Scroll to zoom.", "Вращайте мышью, колесо — масштаб");
       }
     }
     function enterFP() {
@@ -1495,7 +1480,7 @@
       fp.pitch = -0.06;
       clampFP();
       lookDirty = true;
-      btnFP.textContent = '← Вид сверху';
+      btnFP.textContent = stroyText("← Overhead view", "← Вид сверху");
       joy.hidden = !isTouch;
       applyMode();
       setHint();
@@ -1514,7 +1499,7 @@
       controls.update();
       Object.keys(keys).forEach(k => { delete keys[k]; });
       jv.x = jv.y = 0; knob.style.transform = '';
-      btnFP.textContent = 'Войти внутрь';
+      btnFP.textContent = stroyText("Step inside", "Войти внутрь");
       joy.hidden = true;
       applyMode();
       setHint();
@@ -1702,7 +1687,7 @@
       if (/[?&]fps\b/.test(location.search)) { // viz.html?fps#house — счётчик кадров для проверки на телефоне
         fpsChip = document.createElement('span');
         fpsChip.className = 'chip';
-        fpsChip.textContent = 'FPS: покрутите дом';
+        fpsChip.textContent = stroyText("FPS: rotate the house", "FPS: покрутите дом");
         $('.stage-top').appendChild(fpsChip);
       }
 
@@ -1921,7 +1906,7 @@
               pfSum = pfN = 0;
               if (fpsChip) {
                 const info = renderer.info.render;
-                fpsChip.textContent = Math.round(1000 / avg) + ' FPS · ' + info.calls + ' вызовов · ' + info.triangles + ' треуг.';
+                fpsChip.textContent = Math.round(1000 / avg) + ' FPS · ' + info.calls + stroyText(" draw calls · ", " вызовов · ") + info.triangles + stroyText(" triangles", " треуг.");
               }
               // Слабое устройство: снижаем разрешение вместо рывков при вращении.
               if (avg > 26 && renderer.getPixelRatio() > 1) {

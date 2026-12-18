@@ -14,7 +14,7 @@
     dock.setAttribute('aria-hidden', dock.classList.contains('on') ? 'false' : 'true');
     if (kd && sw) {
       var inKd = kd.getBoundingClientRect().top < innerHeight * .5;
-      sw.textContent = inKd ? '← Колибри' : 'Клондайк →';
+      sw.textContent = inKd ? kkText("← Colibri", "← Колибри") : kkText("Klondike →", "Клондайк →");
       sw.setAttribute('data-scroll', inKd ? 'kolibri' : 'klondike');
       sw.setAttribute('href', inKd ? '#kolibri' : '#klondike');
     }

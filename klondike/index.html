@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Колибри & Клондайк — пиццерия и крафт-паб, Тамбов</title>
-<meta name="description" content="Пиццерия-кафе «Колибри» на Гастелло, 57А: меню, заказ на самовывоз и доставку. Крафт-паб «Клондайк»: бронь стола, афиша, банкеты.">
+<title data-ru="Колибри &amp; Клондайк — пиццерия и крафт-паб, Тамбов">Colibri & Klondike – Restaurant and Craft Pub Demo</title>
+<meta name="description" content="Restaurant portfolio demo with pizza ordering, craft pub reservations, live music, private events, and a staff dashboard." data-ru-content="Пиццерия-кафе «Колибри» на Гастелло, 57А: меню, заказ на самовывоз и доставку. Крафт-паб «Клондайк»: бронь стола, афиша, банкеты.">
 <meta name="theme-color" content="#100e0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,9 +22,12 @@ document.addEventListener('error',function(e){
   var pic=t.parentNode&&t.parentNode.tagName==='PICTURE'?t.parentNode:null;
   if(pic){[].slice.call(pic.querySelectorAll('source')).forEach(function(s){s.remove()});t.removeAttribute('srcset')}
   if(!t.getAttribute('data-fb')&&ORIG[k]){t.setAttribute('data-fb','1');t.src='../'+encodeURI(ORIG[k]);return}
-  var d=document.createElement('div');d.className='ph '+(t.className||'');d.setAttribute('data-ph',k);d.textContent=t.alt||'Фото';(pic||t).replaceWith(d);
+  var d=document.createElement('div');d.className='ph '+(t.className||'');d.setAttribute('data-ph',k);d.textContent=t.alt||kkText('Photo','Фото');(pic||t).replaceWith(d);
 },true);
 </script>
+<script src="../portfolio-locale.js"></script>
+<script src="locale.js"></script>
+<style>.klondike-language{display:inline-flex;align-items:center;gap:3px;flex:none;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.klondike-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.klondike-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.klondike-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:500px){.top-in{gap:5px}.hdr-in .book{display:none}}</style>
 </head>
 <body>
 
@@ -46,9 +49,9 @@ document.addEventListener('error',function(e){
 <!-- прелоадер: виден только при включённом JS, CSS сам убирает его через 1,2 с -->
 <div class="pre" id="pre" aria-hidden="true">
   <div class="pre-in">
-    <img class="pre-logo l" src="img/logoColibri.jpg" data-photo="logoColibri" alt="Колибри">
+    <img class="pre-logo l" src="img/logoColibri.jpg" data-photo="logoColibri" alt="Colibri" data-ru-alt="Колибри">
     <span class="pre-amp">&</span>
-    <span class="pre-kd"><img class="pre-logo k" src="img/logoKlondike.jpg" data-photo="logoKlondike" alt="Клондайк"></span>
+    <span class="pre-kd"><img class="pre-logo k" src="img/logoKlondike.jpg" data-photo="logoKlondike" alt="Klondike" data-ru-alt="Клондайк"></span>
   </div>
 </div>
 
@@ -57,35 +60,36 @@ document.addEventListener('error',function(e){
 <header class="hdr" id="hdr">
   <div class="hdr-bg l"></div><div class="hdr-bg d"></div>
   <div class="hdr-in wrap">
-    <a class="brand" href="#top" data-scroll="top" aria-label="Наверх">
-      <span class="bl c"><img src="img/logoColibri.jpg" data-photo="logoColibri" alt="Колибри"></span>
-      <span class="bl k"><img src="img/logoKlondike.jpg" data-photo="logoKlondike" alt="Клондайк"></span>
-      <span class="bn">Колибри <i>&</i> Клондайк</span>
+    <a class="brand" href="#top" data-scroll="top" aria-label="Back to top" data-ru-label="Наверх">
+      <span class="bl c"><img src="img/logoColibri.jpg" data-photo="logoColibri" alt="Colibri" data-ru-alt="Колибри"></span>
+      <span class="bl k"><img src="img/logoKlondike.jpg" data-photo="logoKlondike" alt="Klondike" data-ru-alt="Клондайк"></span>
+      <span class="bn"><span data-ru="Колибри ">Colibri </span><i>&</i><span data-ru=" Клондайк"> Klondike</span></span>
     </a>
-    <nav class="nav" aria-label="Разделы">
-      <a href="#menu" data-scroll="menu">Меню</a>
-      <a href="#k-info" data-scroll="k-info">Доставка</a>
-      <a href="#klondike" data-scroll="klondike">Клондайк</a>
-      <a href="#kd-afisha" data-scroll="kd-afisha">Афиша</a>
-      <a href="#kd-banq" data-scroll="kd-banq">Банкеты</a>
-      <a href="#bot" data-scroll="bot">Telegram-бот<span class="bdg" id="navBdg" hidden>0</span></a>
+    <nav class="nav" aria-label="Main navigation" data-ru-label="Разделы">
+      <a href="#menu" data-scroll="menu"><span data-ru="Меню">Menu</span></a>
+      <a href="#k-info" data-scroll="k-info"><span data-ru="Доставка">Delivery</span></a>
+      <a href="#klondike" data-scroll="klondike"><span data-ru="Клондайк">Klondike</span></a>
+      <a href="#kd-afisha" data-scroll="kd-afisha"><span data-ru="Афиша">Live music</span></a>
+      <a href="#kd-banq" data-scroll="kd-banq"><span data-ru="Банкеты">Private events</span></a>
+      <a href="#bot" data-scroll="bot"><span data-ru="Telegram-бот">Telegram bot</span><span class="bdg" id="navBdg" hidden>0</span></a>
     </nav>
-    <a class="hbtn book" href="#kd-book" data-scroll="kd-book">Бронь</a>
-    <button class="hbtn cartb" data-open-cart aria-label="Корзина"><svg class="i"><use href="#i-bag"/></svg><span class="cnt" id="hdrCnt">0</span></button>
-    <button class="hbtn burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="hbtn book" href="#kd-book" data-scroll="kd-book"><span data-ru="Бронь">Reservation</span></a>
+    <button class="hbtn cartb" data-open-cart aria-label="Cart" data-ru-label="Корзина"><svg class="i"><use href="#i-bag"/></svg><span class="cnt" id="hdrCnt">0</span></button>
+    <div class="klondike-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+    <button class="hbtn burger" id="burger" aria-label="Open menu" data-ru-label="Открыть меню" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
 <div class="mnav" id="mnav" aria-hidden="true">
-  <button class="x mnav-x" data-mclose aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button>
-  <a href="#menu" data-scroll="menu">Меню «Колибри»</a>
-  <a href="#k-info" data-scroll="k-info">Доставка и адрес</a>
-  <a href="#klondike" data-scroll="klondike">Клондайк</a>
-  <a href="#kd-afisha" data-scroll="kd-afisha">Афиша</a>
-  <a href="#kd-book" data-scroll="kd-book">Бронь стола</a>
-  <a href="#kd-banq" data-scroll="kd-banq">Банкеты</a>
-  <a href="#bot" data-scroll="bot">Telegram-бот</a>
-  <p><a class="tel" href="tel:+79204920101">+7 (920) 492-01-01</a></p>
+  <button class="x mnav-x" data-mclose aria-label="Close" data-ru-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button>
+  <a href="#menu" data-scroll="menu"><span data-ru="Меню «Колибри»">Colibri menu</span></a>
+  <a href="#k-info" data-scroll="k-info"><span data-ru="Доставка и адрес">Delivery and location</span></a>
+  <a href="#klondike" data-scroll="klondike"><span data-ru="Клондайк">Klondike</span></a>
+  <a href="#kd-afisha" data-scroll="kd-afisha"><span data-ru="Афиша">Live music</span></a>
+  <a href="#kd-book" data-scroll="kd-book"><span data-ru="Бронь стола">Book a table</span></a>
+  <a href="#kd-banq" data-scroll="kd-banq"><span data-ru="Банкеты">Private events</span></a>
+  <a href="#bot" data-scroll="bot"><span data-ru="Telegram-бот">Telegram bot</span></a>
+  <p><a class="tel" href="tel:+15035550127" data-ru-href="tel:+79204920101"><span data-ru="+7 (920) 492-01-01">+1 (503) 555-0127</span></a></p>
 </div>
 
 <main>
@@ -93,120 +97,120 @@ document.addEventListener('error',function(e){
 <section class="hero" id="top">
   <div class="hero-ph"><picture>
     <source media="(max-width: 700px)" srcset="img/hero-900.jpg">
-    <img id="heroImg" src="img/hero-1600.jpg" width="1600" height="1065" data-photo="hero" fetchpriority="high" decoding="async" alt="Зал «Клондайка»: зелёные лампы, кожаные диваны, вывеска GOLD и стена с часами">
+    <img id="heroImg" src="img/hero-1600.jpg" width="1600" height="1065" data-photo="hero" fetchpriority="high" decoding="async" alt="Klondike’s green lamps, leather sofas, GOLD sign, and wall of clocks" data-ru-alt="Зал «Клондайка»: зелёные лампы, кожаные диваны, вывеска GOLD и стена с часами">
   </picture></div>
   <div class="hero-shade"></div>
-  <div class="hero-chips" data-mk-chips aria-hidden="true"><span class="mk-chip">Пицца из печи · Гастелло, 57А</span><span class="mk-chip">4,6 на Яндекс Картах</span><span class="mk-chip">Живая музыка по вечерам</span></div>
+  <div class="hero-chips" data-mk-chips aria-hidden="true"><span class="mk-chip"><span data-ru="Пицца из печи · Гастелло, 57А">Oven-baked pizza · 57 Sample Avenue</span></span><span class="mk-chip"><span data-ru="4,6 на Яндекс Картах">Sample guest rating: 4.6</span></span><span class="mk-chip"><span data-ru="Живая музыка по вечерам">Live music in the evenings</span></span></div>
   <div class="hero-in wrap" id="heroIn">
-    <p class="eyebrow" data-hero>Тамбов · пиццерия «Колибри» и крафт-паб «Клондайк»</p>
-    <h1 class="hero-h" id="heroH">Днём — пицца из печи. Вечером — крафт и живая музыка.</h1>
-    <p class="hero-p" data-hero>Закажите пиццу с Гастелло, 57А на самовывоз или с доставкой, а вечер проведите в «Клондайке» — стол бронируется здесь же.</p>
+    <p class="eyebrow" data-hero><span data-ru="Тамбов · пиццерия «Колибри» и крафт-паб «Клондайк»">Alder Bay, Oregon · Colibri pizzeria and Klondike craft pub</span></p>
+    <h1 class="hero-h" id="heroH"><span data-ru="Днём — пицца из печи. Вечером — крафт и живая музыка.">Pizza by day. Craft beer and live music by night.</span></h1>
+    <p class="hero-p" data-hero><span data-ru="Закажите пиццу с Гастелло, 57А на самовывоз или с доставкой, а вечер проведите в «Клондайке» — стол бронируется здесь же.">Explore pickup and delivery at Colibri, or book a table for an evening at Klondike.</span></p>
     <div class="hero-btns" data-hero>
-      <a class="btn rasp lg" href="#menu" data-scroll="menu">Заказать пиццу <svg class="i"><use href="#i-right"/></svg></a>
-      <a class="btn amber-o lg" href="#kd-book" data-scroll="kd-book">Забронировать стол</a>
+      <a class="btn rasp lg" href="#menu" data-scroll="menu"><span data-ru="Заказать пиццу ">Order pizza </span><svg class="i"><use href="#i-right"/></svg></a>
+      <a class="btn amber-o lg" href="#kd-book" data-scroll="kd-book"><span data-ru="Забронировать стол">Book a table</span></a>
     </div>
   </div>
-  <a class="hero-down" href="#kolibri" data-scroll="kolibri" aria-label="Листать вниз"><span></span></a>
+  <a class="hero-down" href="#kolibri" data-scroll="kolibri" aria-label="Scroll down" data-ru-label="Листать вниз"><span></span></a>
 </section>
 
 <!-- ===================== КОЛИБРИ ===================== -->
 <div class="w-kol" id="kolibri">
   <section class="wrap k-intro">
     <div class="k-intro-txt" data-reveal>
-      <img class="k-logo" src="img/logoColibri.jpg" data-photo="logoColibri" alt="Логотип «Колибри» — cafe & pizza">
-      <p class="kicker">cafe & pizza · ул. Гастелло, 57А</p>
-      <h2 class="dsp">Колибри</h2>
-      <p class="lead">22 пиццы, колбаски собственного производства, рёбра и салаты. В зале на первом этаже, навынос или с доставкой по Тамбову.</p>
+      <img class="k-logo" src="img/logoColibri.jpg" data-photo="logoColibri" alt="Colibri Café &amp; Pizza logo" data-ru-alt="Логотип «Колибри» — cafe &amp; pizza">
+      <p class="kicker"><span data-ru="cafe &amp; pizza · ул. Гастелло, 57А">Café & pizza · 57 Sample Avenue</span></p>
+      <h2 class="dsp"><span data-ru="Колибри">Colibri</span></h2>
+      <p class="lead"><span data-ru="22 пиццы, колбаски собственного производства, рёбра и салаты. В зале на первом этаже, навынос или с доставкой по Тамбову.">22 pizzas, house-made sausages, ribs, and salads. Dine in, order pickup, or try local delivery.</span></p>
       <dl class="facts">
-        <div><dt>Часы</dt><dd>ежедневно 10:00–21:00 <span class="mut">(2ГИС; Яндекс показывал «до 23:00» — уточнить)</span></dd></div>
-        <div><dt>Адрес</dt><dd>Тамбов, ул. Гастелло, 57А, 1 этаж</dd></div>
-        <div><dt>Телефон</dt><dd><a href="tel:+79204920101">+7 (920) 492-01-01</a></dd></div>
+        <div><dt><span data-ru="Часы">Hours</span></dt><dd><span data-ru="ежедневно 10:00–21:00 ">Daily, 10 AM–9 PM </span><span class="mut"><span data-ru="(2ГИС; Яндекс показывал «до 23:00» — уточнить)">Sample hours</span></span></dd></div>
+        <div><dt><span data-ru="Адрес">Address</span></dt><dd><span data-ru="Тамбов, ул. Гастелло, 57А, 1 этаж">57 Sample Avenue, ground floor, Alder Bay, OR</span></dd></div>
+        <div><dt><span data-ru="Телефон">Phone</span></dt><dd><a href="tel:+15035550127" data-ru-href="tel:+79204920101"><span data-ru="+7 (920) 492-01-01">+1 (503) 555-0127</span></a></dd></div>
       </dl>
       <div class="btns">
-        <a class="btn rasp" href="#menu" data-scroll="menu">Открыть меню</a>
-        <a class="btn ghost" href="tel:+79204920101"><svg class="i"><use href="#i-phone"/></svg> Позвонить</a>
+        <a class="btn rasp" href="#menu" data-scroll="menu"><span data-ru="Открыть меню">Open menu</span></a>
+        <a class="btn ghost" href="tel:+15035550127" data-ru-href="tel:+79204920101"><svg class="i"><use href="#i-phone"/></svg><span data-ru=" Позвонить"> Call</span></a>
       </div>
     </div>
     <div class="k-intro-menu" data-reveal>
-      <p class="kicker">Из меню · цены с бумажного меню</p>
+      <p class="kicker"><span data-ru="Из меню · цены с бумажного меню">Menu highlights · Sample prices</span></p>
       <ul class="mlist">
-        <li><span>Маргарита <small>450 г</small></span><i></i><b>440 ₽</b></li>
-        <li><span>Пепперони <small>500 г</small></span><i></i><b>585 ₽</b></li>
-        <li><span>Пицца «Колибри» <small>550 г</small></span><i></i><b>580 ₽</b></li>
-        <li><span>Баварские колбаски <small>450 г</small></span><i></i><b>520 ₽</b></li>
-        <li><span>Рёбра по-чешски, в мёде <small>500 г</small></span><i></i><b>695 ₽</b></li>
-        <li><span>Салат «Вальдбах» <small>350 г</small></span><i></i><b>595 ₽</b></li>
-        <li class="big"><span>«Расколбас» на компанию <small>2500 г</small></span><i></i><b>3 450 ₽</b></li>
+        <li><span><span data-ru="Маргарита ">Margherita </span><small><span data-ru="450 г">15.9 oz</span></small></span><i></i><b data-ru="440 ₽">$8.80</b></li>
+        <li><span><span data-ru="Пепперони ">Pepperoni </span><small><span data-ru="500 г">17.6 oz</span></small></span><i></i><b data-ru="585 ₽">$11.70</b></li>
+        <li><span><span data-ru="Пицца «Колибри» ">Colibri pizza </span><small><span data-ru="550 г">19.4 oz</span></small></span><i></i><b data-ru="580 ₽">$11.60</b></li>
+        <li><span><span data-ru="Баварские колбаски ">Bavarian sausages </span><small><span data-ru="450 г">15.9 oz</span></small></span><i></i><b data-ru="520 ₽">$10.40</b></li>
+        <li><span><span data-ru="Рёбра по-чешски, в мёде ">Czech-style honey ribs </span><small><span data-ru="500 г">17.6 oz</span></small></span><i></i><b data-ru="695 ₽">$13.90</b></li>
+        <li><span><span data-ru="Салат «Вальдбах» ">Waldbach salad </span><small><span data-ru="350 г">12.3 oz</span></small></span><i></i><b data-ru="595 ₽">$11.90</b></li>
+        <li class="big"><span><span data-ru="«Расколбас» на компанию ">Sausage sharing platter </span><small><span data-ru="2500 г">5.5 lb</span></small></span><i></i><b data-ru="3 450 ₽">$69.00</b></li>
       </ul>
-      <a class="mlink" href="#menu" data-scroll="menu">Всё меню — 52 позиции <svg class="i"><use href="#i-right"/></svg></a>
+      <a class="mlink" href="#menu" data-scroll="menu"><span data-ru="Всё меню — 52 позиции ">Full menu · 52 items </span><svg class="i"><use href="#i-right"/></svg></a>
     </div>
   </section>
 
   <section class="wrap k-nums" data-stagger>
-    <div class="num"><b data-mk-count>22</b><span>пиццы в меню — от «Маргариты» за 440 ₽ до «Дары моря» за 745 ₽</span></div>
-    <div class="num"><b data-mk-count>4,6</b><span>оценка на Яндекс Картах, 490 оценок</span></div>
-    <div class="num"><b data-mk-count>3 кг</b><span>«Ассорти из рёбер» — самое большое блюдо, на компанию</span></div>
+    <div class="num"><b data-mk-count>22</b><span><span data-ru="пиццы в меню — от «Маргариты» за 440 ₽ до «Дары моря» за 745 ₽">pizza options, from Margherita at $8.80 to Seafood at $14.90</span></span></div>
+    <div class="num"><b data-mk-count data-ru="4,6">4.6</b><span><span data-ru="оценка на Яндекс Картах, 490 оценок">sample rating from 490 illustrative reviews</span></span></div>
+    <div class="num"><b data-mk-count><span data-ru="3 кг">6.6 lb</span></b><span><span data-ru="«Ассорти из рёбер» — самое большое блюдо, на компанию">Our mixed ribs platter is the largest dish and is made for sharing</span></span></div>
   </section>
 
   <!-- карусель пицц: вырезанные PNG без фона (img/pizza-N.png готовит build_site.bat, без них — materials/cut/) -->
-  <section class="pz" id="pizzas" aria-roledescription="карусель" aria-label="Пиццы «Колибри»">
+  <section class="pz" id="pizzas" aria-roledescription="карусель" aria-label="Colibri pizzas" data-ru-label="Пиццы «Колибри»">
     <div class="wrap pz-head">
-      <p class="kicker">Из печи «Колибри»</p>
-      <h2 class="h2">Пицца, ради которой заходят</h2>
+      <p class="kicker"><span data-ru="Из печи «Колибри»">From the Colibri oven</span></p>
+      <h2 class="h2"><span data-ru="Пицца, ради которой заходят">Pizza worth stopping in for</span></h2>
     </div>
-    <div class="pz-stage" id="pzStage" tabindex="0" aria-label="Листайте стрелками, свайпом или кнопками ниже">
+    <div class="pz-stage" id="pzStage" tabindex="0" aria-label="Swipe, use the arrow keys, or select a pizza below" data-ru-label="Листайте стрелками, свайпом или кнопками ниже">
       <div class="pz-glow" aria-hidden="true"></div>
       <div class="pz-shadow" id="pzShadow" aria-hidden="true"></div>
     </div>
     <div class="wrap pz-foot">
       <div class="pz-info" id="pzInfo" aria-live="off"></div>
       <div class="pz-nav">
-        <button class="arr" data-pz="-1" aria-label="Предыдущая пицца"><svg class="i"><use href="#i-left"/></svg></button>
-        <div class="pz-dots" id="pzDots" role="tablist" aria-label="Выбор пиццы"></div>
-        <button class="arr" data-pz="1" aria-label="Следующая пицца"><svg class="i"><use href="#i-right"/></svg></button>
+        <button class="arr" data-pz="-1" aria-label="Previous pizza" data-ru-label="Предыдущая пицца"><svg class="i"><use href="#i-left"/></svg></button>
+        <div class="pz-dots" id="pzDots" role="tablist" aria-label="Choose a pizza" data-ru-label="Выбор пиццы"></div>
+        <button class="arr" data-pz="1" aria-label="Next pizza" data-ru-label="Следующая пицца"><svg class="i"><use href="#i-right"/></svg></button>
       </div>
     </div>
   </section>
 
   <!-- меню -->
   <div class="cats-bar" id="catsBar"><div class="wrap cats-in"><div class="cats" id="chips"></div><span class="cats-line" id="catsLine"></span></div></div>
-  <section class="wrap menu" id="menu" aria-label="Меню «Колибри»"></section>
+  <section class="wrap menu" id="menu" aria-label="Colibri menu" data-ru-label="Меню «Колибри»"></section>
 
   <section class="wrap k-pages">
     <div class="sec-h" data-reveal>
-      <h2 class="h2">Меню на бумаге</h2>
-      <p class="mut">Оригинальные страницы. Блюда и цены на сайте перенесены с них — нажмите, чтобы увеличить.</p>
+      <h2 class="h2"><span data-ru="Меню на бумаге">Printed menu</span></h2>
+      <p class="mut"><span data-ru="Оригинальные страницы. Блюда и цены на сайте перенесены с них — нажмите, чтобы увеличить.">Reference images from the original demo. Select a page to zoom in.</span></p>
     </div>
     <div class="pages" data-stagger>
-      <button class="page" data-lb="menu1"><img src="img/menu1.jpg" data-photo="menu1" alt="Меню: пицца, стр. 1" loading="lazy"></button>
-      <button class="page" data-lb="menu2"><img src="img/menu2.jpg" data-photo="menu2" alt="Меню: пицца, стр. 2" loading="lazy"></button>
-      <button class="page" data-lb="menu3"><img src="img/menu3.jpg" data-photo="menu3" alt="Меню: колбаски и рёбра" loading="lazy"></button>
-      <button class="page" data-lb="menu4"><img src="img/menu4.jpg" data-photo="menu4" alt="Меню: салаты" loading="lazy"></button>
+      <button class="page" data-lb="menu1"><img src="img/menu1.jpg" data-photo="menu1" alt="Menu: pizza, page 1" data-ru-alt="Меню: пицца, стр. 1" loading="lazy"></button>
+      <button class="page" data-lb="menu2"><img src="img/menu2.jpg" data-photo="menu2" alt="Menu: pizza, page 2" data-ru-alt="Меню: пицца, стр. 2" loading="lazy"></button>
+      <button class="page" data-lb="menu3"><img src="img/menu3.jpg" data-photo="menu3" alt="Menu: sausages and ribs" data-ru-alt="Меню: колбаски и рёбра" loading="lazy"></button>
+      <button class="page" data-lb="menu4"><img src="img/menu4.jpg" data-photo="menu4" alt="Menu: salads" data-ru-alt="Меню: салаты" loading="lazy"></button>
     </div>
   </section>
 
   <section class="wrap k-info" id="k-info">
     <div class="k-info-addr" data-reveal>
-      <p class="kicker">Как нас найти</p>
-      <p class="addr">Гастелло, 57А</p>
-      <p>Тамбов, Советский округ, 1 этаж. Тел. <a href="tel:+79204920101">+7 (920) 492-01-01</a>, WhatsApp <a href="https://wa.me/79304748484" target="_blank" rel="noopener">+7 (930) 474-84-84</a>.</p>
+      <p class="kicker"><span data-ru="Как нас найти">Find us</span></p>
+      <p class="addr"><span data-ru="Гастелло, 57А">57 Sample Avenue</span></p>
+      <p><span data-ru="Тамбов, Советский округ, 1 этаж. Тел. ">Ground floor, Alder Bay, OR. Phone: </span><a href="tel:+15035550127" data-ru-href="tel:+79204920101"><span data-ru="+7 (920) 492-01-01">+1 (503) 555-0127</span></a>, WhatsApp <a href="tel:+15035550128" data-ru-href="https://wa.me/79304748484" target="_blank" rel="noopener"><span data-ru="+7 (930) 474-84-84">+1 (503) 555-0128</span></a>.</p>
       <div class="btns">
-        <a class="btn ghost sm" href="https://yandex.ru/maps/org/colibri/114232125414/" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg> Яндекс Карты</a>
-        <a class="btn ghost sm" href="https://2gis.ru/tambov/firm/70000001034351537" target="_blank" rel="noopener">2ГИС</a>
-        <a class="btn ghost sm" href="https://vk.com/colibripizza" target="_blank" rel="noopener">ВКонтакте</a>
+        <a class="btn ghost sm" href="#k-info" data-ru-href="https://yandex.ru/maps/org/colibri/114232125414/" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg><span data-ru=" Яндекс Карты"> Sample review</span></a>
+        <a class="btn ghost sm" href="#k-info" data-ru-href="https://2gis.ru/tambov/firm/70000001034351537" target="_blank" rel="noopener"><span data-ru="2ГИС">Sample review</span></a>
+        <a class="btn ghost sm" href="#bot" data-ru-href="https://vk.com/colibripizza" target="_blank" rel="noopener"><span data-ru="ВКонтакте">Social reference</span></a>
       </div>
     </div>
     <dl class="terms" data-stagger>
-      <div><dt>Доставка <span class="tag">пример</span></dt><dd>Заказ на доставку от 600 ₽. Бесплатно от 1 200 ₽, иначе 150 ₽. Привозим за 60–90 минут. <span class="mut">Реальные условия нужно уточнить у кафе.</span></dd></div>
-      <div><dt>Самовывоз</dt><dd>ул. Гастелло, 57А, 1 этаж. Заказ готов через 30–40 минут. Оплата картой или наличными.</dd></div>
-      <div><dt>Часы</dt><dd>Ежедневно 10:00–21:00 по 2ГИС. Яндекс Карты показывали «до 23:00» — уточнить.</dd></div>
+      <div><dt><span data-ru="Доставка ">Delivery </span><span class="tag"><span data-ru="пример">Sample</span></span></dt><dd><span data-ru="Заказ на доставку от 600 ₽. Бесплатно от 1 200 ₽, иначе 150 ₽. Привозим за 60–90 минут. ">Delivery starts at $12. Orders of $24 or more deliver free. Otherwise delivery is $3. Allow 60–90 minutes. </span><span class="mut"><span data-ru="Реальные условия нужно уточнить у кафе.">Delivery terms are illustrative.</span></span></dd></div>
+      <div><dt><span data-ru="Самовывоз">Pickup</span></dt><dd><span data-ru="ул. Гастелло, 57А, 1 этаж. Заказ готов через 30–40 минут. Оплата картой или наличными.">Pick up at 57 Sample Avenue, ground floor. Allow 30–40 minutes. Cash or card in a live setup.</span></dd></div>
+      <div><dt><span data-ru="Часы">Hours</span></dt><dd><span data-ru="Ежедневно 10:00–21:00 по 2ГИС. Яндекс Карты показывали «до 23:00» — уточнить.">Sample hours: daily, 10 AM–9 PM.</span></dd></div>
     </dl>
   </section>
 
   <section class="wrap k-revs" id="k-revs">
     <div class="sec-h" data-reveal>
-      <h2 class="h2">Что пишут гости</h2>
-      <p class="mut">Настоящие отзывы с Яндекс Карт и 2ГИС — короткие цитаты или пересказ, у каждого ссылка на источник.</p>
+      <h2 class="h2"><span data-ru="Что пишут гости">Sample guest reviews</span></h2>
+      <p class="mut"><span data-ru="Настоящие отзывы с Яндекс Карт и 2ГИС — короткие цитаты или пересказ, у каждого ссылка на источник.">Fictional reviews show how guest feedback could appear on a restaurant website.</span></p>
     </div>
     <div class="revs" id="revs" data-stagger></div>
   </section>
@@ -216,36 +220,36 @@ document.addEventListener('error',function(e){
 <div class="w-kd" id="klondike">
   <section class="wrap kd-intro">
     <div class="kd-intro-txt" data-reveal>
-      <span class="kd-logo"><img src="img/logoKlondike.jpg" data-photo="logoKlondike" alt="Логотип «Клондайк» — крафт-паб, est. MMXVII"></span>
-      <p class="kicker">крафт-паб · est. MMXVII</p>
-      <h2 class="dsp kd">Клондайк</h2>
-      <p class="lead" data-mk-words>Кожаные диваны, зелёные лампы, кирпичная стена с часами и винтажный проигрыватель у окна. Живая музыка, банкеты и корпоративы.</p>
+      <span class="kd-logo"><img src="img/logoKlondike.jpg" data-photo="logoKlondike" alt="Klondike Craft Pub logo" data-ru-alt="Логотип «Клондайк» — крафт-паб, est. MMXVII"></span>
+      <p class="kicker"><span data-ru="крафт-паб · est. MMXVII">Craft pub · est. MMXVII</span></p>
+      <h2 class="dsp kd"><span data-ru="Клондайк">Klondike</span></h2>
+      <p class="lead" data-mk-words><span data-ru="Кожаные диваны, зелёные лампы, кирпичная стена с часами и винтажный проигрыватель у окна. Живая музыка, банкеты и корпоративы.">Leather sofas, green lamps, a brick wall of clocks, and a vintage record player. Drop in for live music or explore private events.</span></p>
       <div class="btns">
-        <a class="btn amber" href="#kd-book" data-scroll="kd-book">Забронировать стол</a>
-        <a class="btn amber-o" href="#kd-afisha" data-scroll="kd-afisha">Афиша</a>
-        <a class="btn amber-o" href="#kd-banq" data-scroll="kd-banq">Банкеты</a>
+        <a class="btn amber" href="#kd-book" data-scroll="kd-book"><span data-ru="Забронировать стол">Book a table</span></a>
+        <a class="btn amber-o" href="#kd-afisha" data-scroll="kd-afisha"><span data-ru="Афиша">Live music</span></a>
+        <a class="btn amber-o" href="#kd-banq" data-scroll="kd-banq"><span data-ru="Банкеты">Private events</span></a>
       </div>
-      <p class="note">Адрес, телефон и часы «Клондайка» в материалах не указаны и в открытых источниках не нашлись — их нужно уточнить у владельца.</p>
+      <p class="note"><span data-ru="Адрес, телефон и часы «Клондайка» в материалах не указаны и в открытых источниках не нашлись — их нужно уточнить у владельца.">Venue hours and contact details in this demo are illustrative.</span></p>
     </div>
-    <figure class="pframe kd-big" data-parallax><img src="img/kl3.jpg" data-photo="kl3" alt="Кирпичная стена с часами разных городов" loading="lazy"></figure>
+    <figure class="pframe kd-big" data-parallax><img src="img/kl3.jpg" data-photo="kl3" alt="Brick wall with clocks from different cities" data-ru-alt="Кирпичная стена с часами разных городов" loading="lazy"></figure>
   </section>
 
-  <section class="wrap kd-gal" aria-label="Интерьер">
-    <button class="g g1" data-lb="kl4" data-reveal><img src="img/kl4.jpg" data-photo="kl4" alt="Зал и барная стойка" loading="lazy"></button>
-    <div class="g-txt" data-reveal><p class="quote">Дерево, латунь и тёплый свет — зал, куда приходят надолго.</p></div>
-    <button class="g g2" data-lb="kl2" data-reveal><img src="img/kl2.jpg" data-photo="kl2" alt="Винтажный проигрыватель у окна" loading="lazy"></button>
-    <button class="g g3" data-lb="kl1" data-reveal><img src="img/kl1.jpg" data-photo="kl1" alt="Зал с зелёными лампами" loading="lazy"></button>
+  <section class="wrap kd-gal" aria-label="Inside Klondike" data-ru-label="Интерьер">
+    <button class="g g1" data-lb="kl4" data-reveal><img src="img/kl4.jpg" data-photo="kl4" alt="Dining room and bar" data-ru-alt="Зал и барная стойка" loading="lazy"></button>
+    <div class="g-txt" data-reveal><p class="quote"><span data-ru="Дерево, латунь и тёплый свет — зал, куда приходят надолго.">Wood, brass, and warm lighting make this a place to settle in.</span></p></div>
+    <button class="g g2" data-lb="kl2" data-reveal><img src="img/kl2.jpg" data-photo="kl2" alt="Vintage record player by the window" data-ru-alt="Винтажный проигрыватель у окна" loading="lazy"></button>
+    <button class="g g3" data-lb="kl1" data-reveal><img src="img/kl1.jpg" data-photo="kl1" alt="Dining room with green lamps" data-ru-alt="Зал с зелёными лампами" loading="lazy"></button>
   </section>
 
   <section class="kd-afisha" id="kd-afisha">
     <div class="wrap afisha-h" data-reveal>
       <div>
-        <h2 class="h2 kd">Афиша живой музыки <span class="tag">пример</span></h2>
-        <p class="mut">Реальной афиши в материалах нет — это пример того, как она будет выглядеть. Концерты добавляются через бота командой администратора.</p>
+        <h2 class="h2 kd"><span data-ru="Афиша живой музыки ">Live music calendar </span><span class="tag"><span data-ru="пример">Sample</span></span></h2>
+        <p class="mut"><span data-ru="Реальной афиши в материалах нет — это пример того, как она будет выглядеть. Концерты добавляются через бота командой администратора.">This sample lineup shows how upcoming concerts would appear. The demo bot illustrates event management.</span></p>
       </div>
       <div class="arrows">
-        <button class="arr" data-afs="-1" aria-label="Назад"><svg class="i"><use href="#i-left"/></svg></button>
-        <button class="arr" data-afs="1" aria-label="Вперёд"><svg class="i"><use href="#i-right"/></svg></button>
+        <button class="arr" data-afs="-1" aria-label="Back" data-ru-label="Назад"><svg class="i"><use href="#i-left"/></svg></button>
+        <button class="arr" data-afs="1" aria-label="Next" data-ru-label="Вперёд"><svg class="i"><use href="#i-right"/></svg></button>
       </div>
     </div>
     <div class="afisha" id="afisha" data-stagger></div>
@@ -253,35 +257,35 @@ document.addEventListener('error',function(e){
 
   <section class="wrap kd-book" id="kd-book">
     <div class="form-side" data-reveal>
-      <h2 class="h2 kd">Бронь стола</h2>
-      <p class="mut">Три коротких шага. Администратор подтвердит бронь звонком, стол держим 15 минут.</p>
-      <figure class="pframe kd-mini"><img src="img/kl2.jpg" data-photo="kl2" alt="Стол у окна рядом с проигрывателем" loading="lazy"></figure>
+      <h2 class="h2 kd"><span data-ru="Бронь стола">Book a table</span></h2>
+      <p class="mut"><span data-ru="Три коротких шага. Администратор подтвердит бронь звонком, стол держим 15 минут.">Preview a table request in three steps. The sample workflow includes phone confirmation and a 15-minute grace period.</span></p>
+      <figure class="pframe kd-mini"><img src="img/kl2.jpg" data-photo="kl2" alt="Window table next to the record player" data-ru-alt="Стол у окна рядом с проигрывателем" loading="lazy"></figure>
     </div>
     <form class="kform" id="bookForm" novalidate data-reveal>
-      <ol class="steps-ind"><li class="on">Когда</li><li>Гости</li><li>Контакты</li></ol>
+      <ol class="steps-ind"><li class="on"><span data-ru="Когда">When</span></li><li><span data-ru="Гости">Guests</span></li><li><span data-ru="Контакты">Contact details</span></li></ol>
       <fieldset class="step">
         <div class="row2">
-          <label>Дата<input type="date" name="date" id="bookDate"></label>
-          <label>Время<select name="time" id="bookTime"></select></label>
+          <label><span data-ru="Дата">Date</span><input type="date" name="date" id="bookDate"></label>
+          <label><span data-ru="Время">Time</span><select name="time" id="bookTime"></select></label>
         </div>
       </fieldset>
       <fieldset class="step">
         <div class="row2">
-          <label>Гостей<select name="guests" id="bookGuests"></select></label>
-          <label>Пожелание<select name="wish"><option>Без пожеланий</option><option>Диван</option><option>У окна</option><option>Ближе к музыкантам</option><option>Тихий стол</option></select></label>
+          <label><span data-ru="Гостей">Guests</span><select name="guests" id="bookGuests"></select></label>
+          <label><span data-ru="Пожелание">Seating preference</span><select name="wish"><option data-ru="Без пожеланий">No preference</option><option data-ru="Диван">Booth</option><option data-ru="У окна">Window table</option><option data-ru="Ближе к музыкантам">Near the stage</option><option data-ru="Тихий стол">Quiet table</option></select></label>
         </div>
       </fieldset>
       <fieldset class="step">
         <div class="row2">
-          <label>Имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
-          <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+          <label><span data-ru="Имя">Name</span><input name="name" autocomplete="name" placeholder="Your name" data-ru-placeholder="Как к вам обращаться"></label>
+          <label><span data-ru="Телефон">Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+1 (503) 555-0188" data-ru-placeholder="+7 900 000-00-00"></label>
         </div>
       </fieldset>
       <p class="err" hidden></p>
       <div class="step-nav">
-        <button type="button" class="btn amber-o" data-step="-1">Назад</button>
-        <button type="button" class="btn amber" data-step="1">Далее <svg class="i"><use href="#i-right"/></svg></button>
-        <button type="submit" class="btn amber">Забронировать</button>
+        <button type="button" class="btn amber-o" data-step="-1"><span data-ru="Назад">Back</span></button>
+        <button type="button" class="btn amber" data-step="1"><span data-ru="Далее ">Next </span><svg class="i"><use href="#i-right"/></svg></button>
+        <button type="submit" class="btn amber"><span data-ru="Забронировать">Request a table</span></button>
       </div>
       <div class="okbox" hidden></div>
     </form>
@@ -289,47 +293,47 @@ document.addEventListener('error',function(e){
 
   <section class="wrap kd-banq" id="kd-banq">
     <div class="sec-h" data-reveal>
-      <h2 class="h2 kd">Банкеты</h2>
-      <p class="lead-s">Дни рождения, корпоративы, свадьбы и выпускные. Зал и меню подберём под компанию.</p>
+      <h2 class="h2 kd"><span data-ru="Банкеты">Private events</span></h2>
+      <p class="lead-s"><span data-ru="Дни рождения, корпоративы, свадьбы и выпускные. Зал и меню подберём под компанию.">Birthdays, company parties, weddings, and graduations. Match the room and menu to your group.</span></p>
     </div>
 
-    <h3 class="h3">Залы <span class="tag">пример</span></h3>
-    <p class="mut">Названия и вместимость условные, в материалах их нет. Фото настоящие, из интерьера «Клондайка».</p>
+    <h3 class="h3"><span data-ru="Залы ">Event spaces </span><span class="tag"><span data-ru="пример">Sample</span></span></h3>
+    <p class="mut"><span data-ru="Названия и вместимость условные, в материалах их нет. Фото настоящие, из интерьера «Клондайка».">Names and capacities are illustrative. The existing photos show the Klondike interior.</span></p>
     <div class="halls" id="halls" data-stagger></div>
 
-    <h3 class="h3">Банкетное меню на человека <span class="tag">пример</span></h3>
-    <p class="mut">Сеты собраны из блюд меню «Колибри» (по ценам с фото) и посчитаны на компанию из 10 гостей. Напитки не входят.</p>
+    <h3 class="h3"><span data-ru="Банкетное меню на человека ">Private-event menu per guest </span><span class="tag"><span data-ru="пример">Sample</span></span></h3>
+    <p class="mut"><span data-ru="Сеты собраны из блюд меню «Колибри» (по ценам с фото) и посчитаны на компанию из 10 гостей. Напитки не входят.">Sample menus combine Colibri dishes for a group of 10. Drinks are separate.</span></p>
     <div class="sets" id="sets" data-stagger></div>
 
     <div class="banq-form">
       <div class="form-side" data-reveal>
-        <h3 class="h3 big">Заявка на банкет</h3>
-        <p class="mut">Менеджер перезвонит в течение часа. Если заявку не взяли, бот напомнит администраторам.</p>
+        <h3 class="h3 big"><span data-ru="Заявка на банкет">Private-event inquiry</span></h3>
+        <p class="mut"><span data-ru="Менеджер перезвонит в течение часа. Если заявку не взяли, бот напомнит администраторам.">Preview how the team receives the inquiry and gets a reminder if it goes unanswered.</span></p>
       </div>
       <form class="kform" id="banqForm" novalidate data-reveal>
-        <ol class="steps-ind"><li class="on">Событие</li><li>Зал</li><li>Контакты</li></ol>
+        <ol class="steps-ind"><li class="on"><span data-ru="Событие">Event</span></li><li><span data-ru="Зал">Dining room</span></li><li><span data-ru="Контакты">Contact details</span></li></ol>
         <fieldset class="step">
           <div class="row2">
-            <label>Дата<input type="date" name="date" id="banqDate"></label>
-            <label>Гостей<input type="number" name="guests" min="5" max="150" placeholder="например, 20" inputmode="numeric"></label>
+            <label><span data-ru="Дата">Date</span><input type="date" name="date" id="banqDate"></label>
+            <label><span data-ru="Гостей">Guests</span><input type="number" name="guests" min="5" max="150" placeholder="For example, 20" data-ru-placeholder="например, 20" inputmode="numeric"></label>
           </div>
-          <label>Повод<select name="reason"><option>День рождения</option><option>Корпоратив</option><option>Свадьба</option><option>Выпускной</option><option>Юбилей</option><option>Другое</option></select></label>
+          <label><span data-ru="Повод">Occasion</span><select name="reason"><option data-ru="День рождения">Birthday</option><option data-ru="Корпоратив">Company party</option><option data-ru="Свадьба">Wedding</option><option data-ru="Выпускной">Graduation</option><option data-ru="Юбилей">Anniversary</option><option data-ru="Другое">Other</option></select></label>
         </fieldset>
         <fieldset class="step">
-          <label>Зал<select name="hall" id="banqHall"></select></label>
-          <label>Комментарий<textarea name="comment" rows="3" placeholder="Меню, бюджет, музыка, торт…"></textarea></label>
+          <label><span data-ru="Зал">Dining room</span><select name="hall" id="banqHall"></select></label>
+          <label><span data-ru="Комментарий">Notes</span><textarea name="comment" rows="3" placeholder="Menu, budget, music, cake…" data-ru-placeholder="Меню, бюджет, музыка, торт…"></textarea></label>
         </fieldset>
         <fieldset class="step">
           <div class="row2">
-            <label>Имя<input name="name" autocomplete="name"></label>
-            <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+            <label><span data-ru="Имя">Name</span><input name="name" autocomplete="name"></label>
+            <label><span data-ru="Телефон">Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+1 (503) 555-0188" data-ru-placeholder="+7 900 000-00-00"></label>
           </div>
         </fieldset>
         <p class="err" hidden></p>
         <div class="step-nav">
-          <button type="button" class="btn amber-o" data-step="-1">Назад</button>
-          <button type="button" class="btn amber" data-step="1">Далее <svg class="i"><use href="#i-right"/></svg></button>
-          <button type="submit" class="btn amber">Отправить заявку</button>
+          <button type="button" class="btn amber-o" data-step="-1"><span data-ru="Назад">Back</span></button>
+          <button type="button" class="btn amber" data-step="1"><span data-ru="Далее ">Next </span><svg class="i"><use href="#i-right"/></svg></button>
+          <button type="submit" class="btn amber"><span data-ru="Отправить заявку">Submit inquiry</span></button>
         </div>
         <div class="okbox" hidden></div>
       </form>
@@ -342,30 +346,30 @@ document.addEventListener('error',function(e){
   <div class="wrap">
     <div class="tg-intro" data-reveal>
       <div>
-        <p class="kicker">Один бот на оба заведения</p>
-        <h2 class="h2">Telegram-бот: демо</h2>
-        <p>Слева чат гостя с ботом, справа чат администраторов. Нажимайте кнопки как в Telegram: закажите пиццу, забронируйте стол или отправьте заявку на банкет, а потом обработайте заказ в чате админов. Задержки сокращены: вместо 2 часов до вопроса «Как вам?» — 5 секунд, вместо часа до напоминания о банкете — 10 секунд.</p>
+        <p class="kicker"><span data-ru="Один бот на оба заведения">One bot for both venues</span></p>
+        <h2 class="h2"><span data-ru="Telegram-бот: демо">Telegram bot demo</span></h2>
+        <p><span data-ru="Слева чат гостя с ботом, справа чат администраторов. Нажимайте кнопки как в Telegram: закажите пиццу, забронируйте стол или отправьте заявку на банкет, а потом обработайте заказ в чате админов. Задержки сокращены: вместо 2 часов до вопроса «Как вам?» — 5 секунд, вместо часа до напоминания о банкете — 10 секунд.">Use the guest chat to order, book a table, or inquire about an event. Switch to the staff chat to handle the request. Feedback appears after 5 seconds and event reminders after 10 seconds in this demo.</span></p>
       </div>
-      <button class="btn ghost" id="tgReset"><svg class="i"><use href="#i-reset"/></svg> Начать заново</button>
+      <button class="btn ghost" id="tgReset"><svg class="i"><use href="#i-reset"/></svg><span data-ru=" Начать заново"> Restart demo</span></button>
     </div>
     <div class="tg-switch">
-      <button data-panel="g" class="on">Гость</button>
-      <button data-panel="a">Чат админов<span class="bdg" id="admBdg" hidden>0</span></button>
+      <button data-panel="g" class="on"><span data-ru="Гость">Guest</span></button>
+      <button data-panel="a"><span data-ru="Чат админов">Staff chat</span><span class="bdg" id="admBdg" hidden>0</span></button>
     </div>
     <div class="tg-wrap">
       <div class="tg-panel" id="tgG">
-        <div class="tg-head"><span class="tg-av c"><img src="img/logoColibri.jpg" data-photo="logoColibri" alt=""></span><div><b>Колибри & Клондайк</b><small>бот</small></div><button class="rs" data-cmd="/start">/start</button></div>
+        <div class="tg-head"><span class="tg-av c"><img src="img/logoColibri.jpg" data-photo="logoColibri" alt=""></span><div><b><span data-ru="Колибри &amp; Клондайк">Colibri & Klondike</span></b><small><span data-ru="бот">bot</span></small></div><button class="rs" data-cmd="/start">/start</button></div>
         <div class="tg-msgs"></div>
         <div class="tg-reply" hidden></div>
-        <form class="tg-in"><input placeholder="Сообщение" aria-label="Сообщение" autocomplete="off"><button aria-label="Отправить"><svg class="i"><use href="#i-send"/></svg></button></form>
+        <form class="tg-in"><input placeholder="Message" data-ru-placeholder="Сообщение" aria-label="Message" data-ru-label="Сообщение" autocomplete="off"><button aria-label="Send" data-ru-label="Отправить"><svg class="i"><use href="#i-send"/></svg></button></form>
       </div>
       <div class="tg-panel adm-p mhide" id="tgA">
-        <div class="tg-head adm"><span class="tg-av k"><img src="img/logoKlondike.jpg" data-photo="logoKlondike" alt=""></span><div><b>Колибри · Клондайк — админы</b><small>3 участника, бот</small></div></div>
+        <div class="tg-head adm"><span class="tg-av k"><img src="img/logoKlondike.jpg" data-photo="logoKlondike" alt=""></span><div><b><span data-ru="Колибри · Клондайк — админы">Colibri & Klondike staff</span></b><small><span data-ru="3 участника, бот">3 participants and a bot</span></small></div></div>
         <div class="tg-msgs"></div>
-        <div class="tg-ro">Здесь нажимают кнопки участники группы ADMIN_CHAT_ID</div>
+        <div class="tg-ro"><span data-ru="Здесь нажимают кнопки участники группы ADMIN_CHAT_ID">Buttons simulate actions by the staff group.</span></div>
       </div>
     </div>
-    <div class="hint" id="tgHint">Начните с кнопки «Меню и заказ „Колибри“» в чате гостя.</div>
+    <div class="hint" id="tgHint"><span data-ru="Начните с кнопки «Меню и заказ „Колибри“» в чате гостя.">Start with “Colibri menu and ordering” in the guest chat.</span></div>
   </div>
 </section>
 </main>
@@ -373,47 +377,48 @@ document.addEventListener('error',function(e){
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <p class="foot-b">Колибри <i>&</i> Клондайк</p>
-      <p>Пиццерия-кафе «Колибри»: Тамбов, ул. Гастелло, 57А · <a href="tel:+79204920101">+7 (920) 492-01-01</a></p>
-      <p><a href="admin.html">Вход для персонала</a></p>
+      <p class="foot-b"><span data-ru="Колибри ">Colibri </span><i>&</i><span data-ru=" Клондайк"> Klondike</span></p>
+      <p><span data-ru="Пиццерия-кафе «Колибри»: Тамбов, ул. Гастелло, 57А · ">Colibri Café & Pizza · 57 Sample Avenue, Alder Bay, OR · </span><a href="tel:+15035550127" data-ru-href="tel:+79204920101"><span data-ru="+7 (920) 492-01-01">+1 (503) 555-0127</span></a></p>
+      <p><a href="admin.html"><span data-ru="Вход для персонала">Staff dashboard</span></a></p>
     </div>
-    <p class="foot-n">Макет сайта. Данные о «Колибри» — из 2ГИС и Яндекс Карт, меню перенесено с фото меню. Блоки с пометкой «пример» нужно заменить реальными данными. Заказы и заявки никуда не отправляются — их видно в демо-чате администраторов. <a href="#top" data-scroll="top">Наверх</a></p>
+    <p class="foot-n"><span data-ru="Макет сайта. Данные о «Колибри» — из 2ГИС и Яндекс Карт, меню перенесено с фото меню. Блоки с пометкой «пример» нужно заменить реальными данными. Заказы и заявки никуда не отправляются — их видно в демо-чате администраторов. ">WEST DIGITAL portfolio demo. Names, contact details, prices, reviews, and events in the English experience are illustrative. Orders and requests stay in this browser. </span><a href="#top" data-scroll="top"><span data-ru="Наверх">Back to top</span></a></p>
   </div>
 </footer>
 
-<nav class="mdock" id="mdock" aria-label="Быстрые действия" hidden><a class="md-menu" href="#menu" data-scroll="menu">Меню</a><a class="md-sw" id="mdSwitch" href="#klondike" data-scroll="klondike">Клондайк →</a><a class="md-book" href="#kd-book" data-scroll="kd-book">Бронь</a></nav>
-<button class="cartbar" id="cartbar" data-open-cart hidden><svg class="i"><use href="#i-bag"/></svg><span id="cbN"></span><b id="cbSum"></b><span class="go">Оформить</span></button>
+<nav class="mdock" id="mdock" aria-label="Quick actions" data-ru-label="Быстрые действия" hidden><a class="md-menu" href="#menu" data-scroll="menu"><span data-ru="Меню">Menu</span></a><a class="md-sw" id="mdSwitch" href="#klondike" data-scroll="klondike"><span data-ru="Клондайк →">Klondike →</span></a><a class="md-book" href="#kd-book" data-scroll="kd-book"><span data-ru="Бронь">Reservation</span></a></nav>
+<button class="cartbar" id="cartbar" data-open-cart hidden><svg class="i"><use href="#i-bag"/></svg><span id="cbN"></span><b id="cbSum"></b><span class="go"><span data-ru="Оформить">Checkout</span></span></button>
 
 <div class="drawer-back" id="cartBack" data-close></div>
-<aside class="drawer" id="cartModal" role="dialog" aria-modal="true" aria-label="Корзина" aria-hidden="true">
-  <div class="dhead"><h2>Корзина</h2><button class="x" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
+<aside class="drawer" id="cartModal" role="dialog" aria-modal="true" aria-label="Cart" data-ru-label="Корзина" aria-hidden="true">
+  <div class="dhead"><h2><span data-ru="Корзина">Cart</span></h2><button class="x" data-close aria-label="Close" data-ru-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="dbody">
-    <div id="cartEmpty"><p>Корзина пока пуста.</p><button class="btn rasp" data-close data-scroll="menu">Открыть меню</button></div>
+    <div id="cartEmpty"><p><span data-ru="Корзина пока пуста.">Your cart is empty.</span></p><button class="btn rasp" data-close data-scroll="menu"><span data-ru="Открыть меню">Open menu</span></button></div>
     <div id="cartFull">
       <ul class="lines" id="cartLines"></ul>
       <div class="sumbox" id="sumbox"></div>
       <form id="orderForm" novalidate>
         <div class="row2">
-          <label>Имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
-          <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+          <label><span data-ru="Имя">Name</span><input name="name" autocomplete="name" placeholder="Your name" data-ru-placeholder="Как к вам обращаться"></label>
+          <label><span data-ru="Телефон">Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+1 (503) 555-0188" data-ru-placeholder="+7 900 000-00-00"></label>
         </div>
-        <fieldset class="seg"><legend>Получение</legend>
-          <label><input type="radio" name="mode" value="pickup" checked> Самовывоз</label>
-          <label><input type="radio" name="mode" value="delivery"> Доставка</label>
+        <fieldset class="seg"><legend><span data-ru="Получение">Fulfillment</span></legend>
+          <label><input type="radio" name="mode" value="pickup" checked><span data-ru=" Самовывоз"> Pickup</span></label>
+          <label><input type="radio" name="mode" value="delivery"><span data-ru=" Доставка"> Delivery</span></label>
         </fieldset>
-        <label id="addrWrap" hidden>Адрес доставки<input name="addr" placeholder="Улица, дом, подъезд, квартира"></label>
-        <label>Время<select name="time" id="timeSel"></select></label>
-        <label>Комментарий<textarea name="comment" rows="2" placeholder="Например: без лука, позвонить за 10 минут"></textarea></label>
+        <label id="addrWrap" hidden><span data-ru="Адрес доставки">Delivery address</span><input name="addr" placeholder="Street address and unit number" data-ru-placeholder="Улица, дом, подъезд, квартира"></label>
+        <label><span data-ru="Время">Time</span><select name="time" id="timeSel"></select></label>
+        <label><span data-ru="Комментарий">Notes</span><textarea name="comment" rows="2" placeholder="For example, no onions or call before arrival" data-ru-placeholder="Например: без лука, позвонить за 10 минут"></textarea></label>
         <p class="err" hidden></p>
-        <button class="btn rasp full" type="submit">Отправить заказ</button>
+        <button class="btn rasp full" type="submit"><span data-ru="Отправить заказ">Place order</span></button>
       </form>
     </div>
     <div id="cartDone" hidden></div>
   </div>
 </aside>
 
-<div class="lb" id="lb" data-close hidden><button class="x" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<div class="lb" id="lb" data-close hidden><button class="x" data-close aria-label="Close" data-ru-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 
+<script>window.portfolioLocale.init();</script>
 <script src="motion.js"></script>
 <script src="app.js"></script>
 <script src="motion-kit.js" defer></script>

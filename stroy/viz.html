@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ремонт и дом в 3D — СтройДемо, Тамбов (пример)</title>
+<title data-ru="Ремонт и дом в 3D — СтройДемо, Тамбов (пример)">BuildWorks – 3D Renovation and Exterior Planner Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap">
-<meta name="description" content="Визуализатор ремонта комнаты и отделки дома снаружи в 3D со сметой. Демо-сайт, все данные — пример.">
+<meta name="description" content="Interactive 3D room and home exterior planner with sample material estimates. A WEST DIGITAL portfolio demo." data-ru-content="Визуализатор ремонта комнаты и отделки дома снаружи в 3D со сметой. Демо-сайт, все данные — пример.">
 <script type="importmap">
 {
   "imports": {
@@ -17,6 +17,8 @@
 }
 </script>
 <!-- Общие цены с калькулятором -->
+<script src="../portfolio-locale.js"></script>
+<script src="locale.js"></script>
 <script src="prices.js"></script>
 <style>
 :root{
@@ -68,7 +70,7 @@ a{color:var(--acc-d)}
   .menu.open{display:flex}
   .menu a{padding:14px 18px;border-top:1px solid var(--line)}
 }
-@media(max-width:420px){ .top-right .btn{display:none} }
+@media(max-width:420px){ .top-right .btn,.logo .tag{display:none} }
 
 /* page head */
 .page-head{padding:26px 0 18px}
@@ -199,56 +201,59 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
 .btn{border-radius:999px}
 </style>
+<style>.stroy-language{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.stroy-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.stroy-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.stroy-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.stroy-language{display:none}}</style>
 </head>
 <body>
 
-<div class="demo-bar">Демо-сайт: компания «СтройДемо», цены, работы и контакты — <b>пример</b></div>
+<div class="demo-bar"><span data-ru="Демо-сайт: компания «СтройДемо», цены, работы и контакты — ">BuildWorks portfolio demo. Services, prices, and contacts are </span><b><span data-ru="пример">Sample</span></b></div>
 
 <header class="top">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="СтройДемо — на главную">
-      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/></svg></span>
-      СтройДемо <span class="tag">пример</span>
+    <a href="index.html" class="logo" aria-label="BuildWorks home" data-ru-label="СтройДемо — на главную">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/></svg></span><span data-ru="
+      СтройДемо ">
+      BuildWorks </span><span class="tag"><span data-ru="пример">Sample</span></span>
     </a>
-    <nav class="menu" id="menu" aria-label="Меню">
-      <a href="index.html#services">Услуги</a>
-      <a href="index.html#calc">Калькулятор</a>
-      <a href="viz.html" class="active" aria-current="page">Ремонт в 3D</a>
-      <a href="index.html#portfolio">Портфолио</a>
-      <a href="index.html#steps">Этапы</a>
-      <a href="index.html#contacts">Контакты</a>
+    <nav class="menu" id="menu" aria-label="Menu" data-ru-label="Меню">
+      <a href="index.html#services"><span data-ru="Услуги">Services</span></a>
+      <a href="index.html#calc"><span data-ru="Калькулятор">Estimator</span></a>
+      <a href="viz.html" class="active" aria-current="page"><span data-ru="Ремонт в 3D">3D planner</span></a>
+      <a href="index.html#portfolio"><span data-ru="Портфолио">Projects</span></a>
+      <a href="index.html#steps"><span data-ru="Этапы">Our process</span></a>
+      <a href="index.html#contacts"><span data-ru="Контакты">Contact</span></a>
     </nav>
     <div class="top-right">
-      <a href="index.html#calc" class="btn btn-acc btn-sm">Рассчитать</a>
-      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
+      <div class="stroy-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+      <a href="index.html#calc" class="btn btn-acc btn-sm"><span data-ru="Рассчитать">Estimate</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" data-ru-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="page-head">
-    <h1><span id="pageTitle">Ремонт в 3D</span> <span class="tag">пример</span></h1>
-    <p id="pageLead">Задайте размеры комнаты, окно и дверь, выберите отделку. Комнату можно покрутить сверху или зайти внутрь. Смета ниже считается по тем же ценам, что и калькулятор.</p>
+    <h1><span id="pageTitle"><span data-ru="Ремонт в 3D">3D planner</span></span> <span class="tag"><span data-ru="пример">Sample</span></span></h1>
+    <p id="pageLead"><span data-ru="Задайте размеры комнаты, окно и дверь, выберите отделку. Комнату можно покрутить сверху или зайти внутрь. Смета ниже считается по тем же ценам, что и калькулятор.">Set the room dimensions, place the window and door, and pick finishes. Rotate the room or step inside. The estimate uses the same sample rates as the main calculator.</span></p>
   </div>
 
   <div class="viz">
     <!-- 3D STAGE -->
     <div class="stage" id="stage">
       <div class="stage-canvas" id="canvasHolder"></div>
-      <div class="stage-msg" id="stageMsg">Загружаем 3D…</div>
+      <div class="stage-msg" id="stageMsg"><span data-ru="Загружаем 3D…">Loading the 3D view…</span></div>
       <div class="stage-top">
-        <div class="seg mode-sw" id="modeSw" role="group" aria-label="Режим визуализатора">
-          <button type="button" data-v="room" aria-pressed="true">Комната</button>
-          <button type="button" data-v="house" aria-pressed="false">Дом снаружи</button>
+        <div class="seg mode-sw" id="modeSw" role="group" aria-label="Planner mode" data-ru-label="Режим визуализатора">
+          <button type="button" data-v="room" aria-pressed="true"><span data-ru="Комната">Room</span></button>
+          <button type="button" data-v="house" aria-pressed="false"><span data-ru="Дом снаружи">Home exterior</span></button>
         </div>
-        <button type="button" class="btn btn-acc btn-sm" id="btnFP" disabled>Войти внутрь</button>
+        <button type="button" class="btn btn-acc btn-sm" id="btnFP" disabled><span data-ru="Войти внутрь">Step inside</span></button>
         <span class="chip" id="stageDims"></span>
       </div>
       <div class="stage-bottom">
         <span class="chip stage-hint" id="stageHint"></span>
         <span style="display:flex;gap:8px;align-items:center;margin-left:auto">
           <span class="chip" id="stageTotal"></span>
-          <button type="button" class="btn btn-light btn-sm" data-want>Хочу так</button>
+          <button type="button" class="btn btn-light btn-sm" data-want><span data-ru="Хочу так">Request this design</span></button>
         </span>
       </div>
       <div class="joy" id="joy" hidden aria-hidden="true"><span id="joyKnob"></span></div>
@@ -258,108 +263,108 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
     <div class="panel">
       <div id="panelRoom">
       <div class="step">
-        <div class="step-title"><span class="step-num">1</span>Шаблон</div>
-        <div class="choices" id="tplGrid" role="radiogroup" aria-label="Шаблон комнаты"></div>
+        <div class="step-title"><span class="step-num">1</span><span data-ru="Шаблон">Preset</span></div>
+        <div class="choices" id="tplGrid" role="radiogroup" aria-label="Room preset" data-ru-label="Шаблон комнаты"></div>
       </div>
 
       <div class="step">
-        <div class="step-title"><span class="step-num">2</span>Размеры</div>
+        <div class="step-title"><span class="step-num">2</span><span data-ru="Размеры">Dimensions</span></div>
         <div class="dim">
-          <label for="inpL">Длина</label>
+          <label for="inpL"><span data-ru="Длина">Length</span></label>
           <div class="qty-row">
-            <input type="range" id="rngL" aria-label="Длина комнаты">
-            <div class="qty-box"><input type="text" id="inpL" inputmode="decimal" autocomplete="off"><span>м</span></div>
+            <input type="range" id="rngL" aria-label="Room length" data-ru-label="Длина комнаты">
+            <div class="qty-box"><input type="text" id="inpL" inputmode="decimal" autocomplete="off"><span><span data-ru="м">m</span></span></div>
           </div>
         </div>
         <div class="dim">
-          <label for="inpW">Ширина</label>
+          <label for="inpW"><span data-ru="Ширина">Width</span></label>
           <div class="qty-row">
-            <input type="range" id="rngW" aria-label="Ширина комнаты">
-            <div class="qty-box"><input type="text" id="inpW" inputmode="decimal" autocomplete="off"><span>м</span></div>
+            <input type="range" id="rngW" aria-label="Room width" data-ru-label="Ширина комнаты">
+            <div class="qty-box"><input type="text" id="inpW" inputmode="decimal" autocomplete="off"><span><span data-ru="м">m</span></span></div>
           </div>
         </div>
         <div class="dim">
-          <label for="inpH">Высота потолка</label>
+          <label for="inpH"><span data-ru="Высота потолка">Ceiling height</span></label>
           <div class="qty-row">
-            <input type="range" id="rngH" aria-label="Высота потолка">
-            <div class="qty-box"><input type="text" id="inpH" inputmode="decimal" autocomplete="off"><span>м</span></div>
+            <input type="range" id="rngH" aria-label="Ceiling height" data-ru-label="Высота потолка">
+            <div class="qty-box"><input type="text" id="inpH" inputmode="decimal" autocomplete="off"><span><span data-ru="м">m</span></span></div>
           </div>
         </div>
         <p class="hint" id="dimHint"></p>
       </div>
 
       <div class="step">
-        <div class="step-title"><span class="step-num">3</span>Окно и дверь</div>
-        <div class="sub">Окно — стена</div>
-        <div class="seg" id="winWall" role="group" aria-label="Стена с окном"></div>
-        <div class="qty-row"><input type="range" id="winPos" min="0" max="100" step="1" aria-label="Положение окна на стене"></div>
-        <div class="sub">Дверь — стена</div>
-        <div class="seg" id="doorWall" role="group" aria-label="Стена с дверью"></div>
-        <div class="qty-row"><input type="range" id="doorPos" min="0" max="100" step="1" aria-label="Положение двери на стене"></div>
+        <div class="step-title"><span class="step-num">3</span><span data-ru="Окно и дверь">Window and door</span></div>
+        <div class="sub"><span data-ru="Окно — стена">Window wall</span></div>
+        <div class="seg" id="winWall" role="group" aria-label="Wall with window" data-ru-label="Стена с окном"></div>
+        <div class="qty-row"><input type="range" id="winPos" min="0" max="100" step="1" aria-label="Window position along the wall" data-ru-label="Положение окна на стене"></div>
+        <div class="sub"><span data-ru="Дверь — стена">Door wall</span></div>
+        <div class="seg" id="doorWall" role="group" aria-label="Wall with door" data-ru-label="Стена с дверью"></div>
+        <div class="qty-row"><input type="range" id="doorPos" min="0" max="100" step="1" aria-label="Door position along the wall" data-ru-label="Положение двери на стене"></div>
         <p class="hint" id="openHint"></p>
       </div>
 
       <div class="step">
-        <div class="step-title"><span class="step-num">4</span>Отделка</div>
-        <div class="sub">Пол</div>
+        <div class="step-title"><span class="step-num">4</span><span data-ru="Отделка">Finishes</span></div>
+        <div class="sub"><span data-ru="Пол">Flooring</span></div>
         <div class="sws" id="floorSw"></div>
-        <div class="sub">Стены</div>
-        <div class="seg" id="wallType" role="group" aria-label="Отделка стен" style="margin-bottom:8px"></div>
+        <div class="sub"><span data-ru="Стены">Walls</span></div>
+        <div class="seg" id="wallType" role="group" aria-label="Wall finish" data-ru-label="Отделка стен" style="margin-bottom:8px"></div>
         <div class="sws" id="wallSw"></div>
-        <div class="sub">Потолок</div>
+        <div class="sub"><span data-ru="Потолок">Ceiling</span></div>
         <div class="sws" id="ceilSw"></div>
       </div>
       </div>
 
       <div id="panelHouse" hidden>
         <div class="step">
-          <div class="step-title"><span class="step-num">1</span>Размеры и этажность</div>
+          <div class="step-title"><span class="step-num">1</span><span data-ru="Размеры и этажность">Dimensions and stories</span></div>
           <div id="hDims"></div>
-          <div class="sub">Этажность</div>
-          <div class="seg" id="hStoreys" role="group" aria-label="Этажность"></div>
+          <div class="sub"><span data-ru="Этажность">Stories</span></div>
+          <div class="seg" id="hStoreys" role="group" aria-label="Stories" data-ru-label="Этажность"></div>
         </div>
 
         <div class="step">
-          <div class="step-title"><span class="step-num">2</span>Крыша</div>
-          <div class="seg" id="hRoof" role="group" aria-label="Тип крыши" style="margin-bottom:10px"></div>
+          <div class="step-title"><span class="step-num">2</span><span data-ru="Крыша">Roof</span></div>
+          <div class="seg" id="hRoof" role="group" aria-label="Roof type" data-ru-label="Тип крыши" style="margin-bottom:10px"></div>
           <div id="hRoofSl"></div>
           <p class="hint" id="hRoofHint"></p>
         </div>
 
         <div class="step">
-          <div class="step-title"><span class="step-num">3</span>Окна, двери, крыльцо</div>
+          <div class="step-title"><span class="step-num">3</span><span data-ru="Окна, двери, крыльцо">Windows, doors, and porch</span></div>
           <div id="hOpen"></div>
-          <div class="sub">Крыльцо у каждой двери</div>
-          <div class="seg" id="hPorch" role="group" aria-label="Крыльцо"></div>
+          <div class="sub"><span data-ru="Крыльцо у каждой двери">Porch at every exterior door</span></div>
+          <div class="seg" id="hPorch" role="group" aria-label="Porch" data-ru-label="Крыльцо"></div>
           <p class="hint" id="hOpenHint"></p>
         </div>
 
         <div class="step">
-          <div class="step-title"><span class="step-num">4</span>Отделка <span class="tag">цены — пример</span></div>
-          <div class="sub">Кровля</div>
+          <div class="step-title"><span class="step-num">4</span><span data-ru="Отделка ">Finishes </span><span class="tag"><span data-ru="цены — пример">Sample pricing</span></span></div>
+          <div class="sub"><span data-ru="Кровля">Roofing</span></div>
           <div class="sws" id="hRoofSw"></div>
-          <div class="sub">Фасад</div>
+          <div class="sub"><span data-ru="Фасад">Siding and cladding</span></div>
           <div class="sws" id="hFacSw"></div>
-          <div class="sub">Водостоки</div>
-          <div class="seg" id="hGut" role="group" aria-label="Водостоки" style="margin-bottom:8px"></div>
+          <div class="sub"><span data-ru="Водостоки">Gutters</span></div>
+          <div class="seg" id="hGut" role="group" aria-label="Gutters" data-ru-label="Водостоки" style="margin-bottom:8px"></div>
           <div class="sws colors" id="hGutSw"></div>
-          <div class="sub">Цоколь</div>
+          <div class="sub"><span data-ru="Цоколь">Foundation skirt</span></div>
           <div class="sws" id="hPlSw"></div>
           <div id="hPlH" style="margin-top:10px"></div>
-          <div class="sub">Старая кровля</div>
-          <div class="seg" id="hDemo" role="group" aria-label="Демонтаж старой кровли"></div>
+          <div class="sub"><span data-ru="Старая кровля">Existing roofing</span></div>
+          <div class="seg" id="hDemo" role="group" aria-label="Remove existing roofing" data-ru-label="Демонтаж старой кровли"></div>
         </div>
       </div>
 
       <aside class="result" aria-live="polite">
-        <div class="lbl" id="estLbl">Смета на отделку</div>
+        <div class="lbl" id="estLbl"><span data-ru="Смета на отделку">Finishes estimate</span></div>
         <div class="res-price" id="estPrice">—</div>
         <div class="res-meta" id="estAreas"></div>
         <table class="res-table"><tbody id="estBody"></tbody></table>
-        <div class="res-note" id="estNote">Цены примерные (демо) — компания заменит их на свои. Площадь стен — за вычетом окна и двери. Точная смета — после бесплатного замера.</div>
+        <div class="res-note" id="estNote"><span data-ru="Цены примерные (демо) — компания заменит их на свои. Площадь стен — за вычетом окна и двери. Точная смета — после бесплатного замера.">Prices are illustrative. Wall area excludes the window and door. A site visit would determine a final quote.</span></div>
         <div class="res-btns">
-          <button type="button" class="btn btn-acc" data-want>Хочу так</button>
-          <a href="index.html#calc" class="btn btn-ghost">Вернуться к калькулятору</a>
+          <button type="button" class="btn btn-acc" data-want><span data-ru="Хочу так">Request this design</span></button>
+          <a href="index.html#calc" class="btn btn-ghost"><span data-ru="Вернуться к калькулятору">Back to the estimator</span></a>
         </div>
       </aside>
     </div>
@@ -368,8 +373,8 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> СтройДемо — демонстрационный сайт, все данные примерные.</span>
-    <a href="index.html" style="color:#d6b47e">На главную</a>
+    <span>© <span id="year">2026</span><span data-ru=" СтройДемо — демонстрационный сайт, все данные примерные."> BuildWorks is a WEST DIGITAL portfolio demo. All figures and details are illustrative.</span></span>
+    <a href="index.html" style="color:#d6b47e"><span data-ru="На главную">Home</span></a>
   </div>
 </footer>
 
@@ -377,38 +382,39 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
 <div class="modal" id="modal" hidden>
   <div class="modal-bg" data-close></div>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button type="button" class="modal-x" data-close aria-label="Закрыть">×</button>
+    <button type="button" class="modal-x" data-close aria-label="Close" data-ru-label="Закрыть">×</button>
     <div id="formView">
-      <h3 id="modalTitle">Хочу такой ремонт</h3>
-      <img class="snap" id="snapImg" alt="Снимок комнаты из 3D" hidden>
+      <h3 id="modalTitle"><span data-ru="Хочу такой ремонт">Request this renovation</span></h3>
+      <img class="snap" id="snapImg" alt="3D room preview" data-ru-alt="Снимок комнаты из 3D" hidden>
       <div class="sum" id="wantSum"></div>
       <form id="wantForm" novalidate>
         <div class="field">
-          <label for="fName">Имя</label>
-          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          <label for="fName"><span data-ru="Имя">Name</span></label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Your name" data-ru-placeholder="Как к вам обращаться">
           <span class="err-msg"></span>
         </div>
         <div class="field">
-          <label for="fPhone">Телефон</label>
-          <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
+          <label for="fPhone"><span data-ru="Телефон">Phone</span></label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 (___) ___-____" data-ru-placeholder="+7 (___) ___-__-__">
           <span class="err-msg"></span>
         </div>
-        <button type="submit" class="btn btn-acc btn-block" id="submitBtn">Отправить заявку</button>
-        <p class="demo-note">Демо-режим: данные никуда не передаются.</p>
+        <button type="submit" class="btn btn-acc btn-block" id="submitBtn"><span data-ru="Отправить заявку">Preview request</span></button>
+        <p class="demo-note"><span data-ru="Демо-режим: данные никуда не передаются.">Details stay in this browser.</span></p>
       </form>
     </div>
     <div id="okView" class="ok" hidden>
       <div class="ok-ico"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg></div>
-      <h3>Отправлено в Telegram компании</h3>
+      <h3><span data-ru="Отправлено в Telegram компании">Telegram request preview</span></h3>
       <p id="okText"></p>
-      <p class="demo-note">Это демонстрация: на рабочем сайте снимок, материалы и смета придут менеджеру в Telegram-бот. Сейчас данные никуда не отправлены.</p>
+      <p class="demo-note"><span data-ru="Это демонстрация: на рабочем сайте снимок, материалы и смета придут менеджеру в Telegram-бот. Сейчас данные никуда не отправлены.">This shows how a live integration would send the design preview, materials, and estimate to a project manager. The demo sends no message.</span></p>
       <div class="btns">
-        <button type="button" class="btn btn-acc" data-close>Готово</button>
+        <button type="button" class="btn btn-acc" data-close><span data-ru="Готово">Done</span></button>
       </div>
     </div>
   </div>
 </div>
 
+<script>window.portfolioLocale.init();</script>
 <script src="viz.js"></script>
 </body>
 </html>
