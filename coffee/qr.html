@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Тейбл-тент с QR — Кофейня «Пример» (демо)</title>
+<title data-ru="Тейбл-тент с QR — Кофейня «Пример» (демо)">Fieldnote Coffee – QR Table Tent Demo</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,39 +56,45 @@ a{color:#83401a}
 }
 @media screen and (max-width:800px){.sheetwrap{overflow-x:auto}}
 </style>
+<script src="../portfolio-locale.js"></script>
+<style>.coffee-language{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.coffee-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.coffee-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.coffee-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.coffee-language{display:none}}</style>
 </head>
 <body>
 <div class="ctl">
-  <h1>Тейбл-тент с QR</h1>
-  <p>Лист А4: печать без полей, сгиб по пунктиру, верхняя половина идёт обратной стороной тента.</p>
-  <label>Адрес, который откроет QR<input id="url" type="url" inputmode="url" spellcheck="false"></label>
+  <div class="coffee-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+  <h1><span data-ru="Тейбл-тент с QR">QR table tent</span></h1>
+  <p><span data-ru="Лист А4: печать без полей, сгиб по пунктиру, верхняя половина идёт обратной стороной тента.">Print on A4 without margins. Fold along the dashed line to make a double-sided sign.</span></p>
+  <label><span data-ru="Адрес, который откроет QR">Destination URL</span><input id="url" type="url" inputmode="url" spellcheck="false"></label>
   <p id="warn" class="warn" hidden></p>
   <p id="err" class="warn" hidden></p>
-  <div class="row"><button class="btn main" id="print">Печать</button><a class="btn" style="text-decoration:none;color:inherit" href="index.html">Экран гостя</a><a class="btn" style="text-decoration:none;color:inherit" href="admin.html">Панель бариста</a></div>
+  <div class="row"><button class="btn main" id="print"><span data-ru="Печать">Print</span></button><a class="btn" style="text-decoration:none;color:inherit" href="index.html"><span data-ru="Экран гостя">Customer view</span></a><a class="btn" style="text-decoration:none;color:inherit" href="admin.html"><span data-ru="Панель бариста">Barista dashboard</span></a></div>
 </div>
 <div class="sheetwrap"><div class="sheet" id="sheet"></div></div>
 
+<script>const coffeeText = window.portfolioLocale.text; window.portfolioLocale.init();</script>
 <script src="qr.js"></script>
 <script>
 'use strict';
 const qs=new URLSearchParams(location.search);
 const input=document.getElementById('url');
-input.value=qs.get('url')||new URL('index.html',location.href).href;
+const destination=new URL('index.html',location.href);
+destination.searchParams.set('lang',window.portfolioLocale.language);
+input.value=qs.get('url')||destination.href;
 const face=(flip,svg)=>`<section class="face${flip?' flip':''}">
-  <div class="brand"><span>Кофейня «Пример»</span><small>ул. Образцовая, 1 · пример</small></div>
-  <div class="pitch"><h2>Закажи заранее — без очереди.</h2><p class="gift">6-й кофе в подарок</p></div>
-  <div class="code">${svg}<p>Наведите камеру телефона на код. Приложение не нужно.</p></div>
-  <ol class="how"><li>Выберите напиток и время «Забрать к…»</li><li>Укажите телефон — это карта гостя</li><li>Заберите у стойки, когда заказ готов</li></ol>
-  <span class="demo-mark">Демо-материал: название, адрес и условия — пример</span>
+  <div class="brand"><span>${coffeeText("Fieldnote Coffee", "Кофейня «Пример»")}</span><small>${coffeeText("101 Sample Lane · Sample address", "ул. Образцовая, 1 · пример")}</small></div>
+  <div class="pitch"><h2>${coffeeText("Order ahead. Skip the line.", "Закажи заранее — без очереди.")}</h2><p class="gift">${coffeeText("Your sixth coffee is free", "6-й кофе в подарок")}</p></div>
+  <div class="code">${svg}<p>${coffeeText("Scan with your phone camera to get started.", "Наведите камеру телефона на код. Приложение не нужно.")}</p></div>
+  <ol class="how"><li>${coffeeText("Choose a drink and a pickup time", "Выберите напиток и время «Забрать к…»")}</li><li>${coffeeText("Enter your phone number to use your rewards", "Укажите телефон — это карта гостя")}</li><li>${coffeeText("Pick up at the counter when your order is ready", "Заберите у стойки, когда заказ готов")}</li></ol>
+  <span class="demo-mark">${coffeeText("Portfolio demo with a sample café, address, and rewards program", "Демо-материал: название, адрес и условия — пример")}</span>
 </section>`;
 function draw(){
   const v=input.value.trim(),w=document.getElementById('warn'),e=document.getElementById('err');
   e.hidden=true;
   w.hidden=!/^file:|\/\/(localhost|127\.)/i.test(v);
-  w.textContent='С этим адресом телефон демо не откроет: он работает только на этом компьютере. Перед печатью выложите папку на хостинг и вставьте сюда её адрес. Код на листе ниже пока не для печати.';
+  w.textContent=coffeeText("Enter the hosted URL before printing so guests can scan the code on their phones.", "С этим адресом телефон демо не откроет: он работает только на этом компьютере. Перед печатью выложите папку на хостинг и вставьте сюда её адрес. Код на листе ниже пока не для печати.");
   try{
-    const svg=QR.toSvg(v,'QR-код: открыть заказ в Кофейне «Пример»');
-    document.getElementById('sheet').innerHTML=face(true,svg)+face(false,svg)+'<div class="fold"><span>сгиб</span></div>';
+    const svg=QR.toSvg(v,coffeeText("QR code for ordering from Fieldnote Coffee", "QR-код: открыть заказ в Кофейне «Пример»"));
+    document.getElementById('sheet').innerHTML=face(true,svg)+face(false,svg)+coffeeText("<div class=\"fold\"><span>Fold</span></div>", "<div class=\"fold\"><span>сгиб</span></div>");
   }catch(x){e.textContent=x.message;e.hidden=false}
 }
 input.addEventListener('input',draw);

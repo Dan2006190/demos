@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Кофейня «Пример» — заказ заранее (демо)</title>
-<meta name="description" content="Демо: заказ в кофейне заранее и электронная карта гостя. Все данные условные.">
+<title data-ru="Кофейня «Пример» — заказ заранее (демо)">Fieldnote Coffee – Order Ahead Demo</title>
+<meta name="description" content="A portfolio demo of café ordering, pickup, and digital loyalty rewards using sample data." data-ru-content="Демо: заказ в кофейне заранее и электронная карта гостя. Все данные условные.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2b1d14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Golos+Text:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="../portfolio-locale.js"></script>
+<style>.head .coffee-language{float:right;margin-inline-start:8px}.coffee-language{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.coffee-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.coffee-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.coffee-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.coffee-language{display:none}}</style>
 </head>
 <body>
 
@@ -30,26 +32,27 @@
 </svg>
 
 <div class="app">
-  <header class="head">
-    <h1>Кофейня «Пример»</h1>
-    <p>г. Примерск, ул. Образцовая, 1 · 08:00–22:00 <span class="tag">пример</span></p>
+  <header class="head"><div class="coffee-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+    <h1><span data-ru="Кофейня «Пример»">Fieldnote Coffee</span></h1>
+    <p><span data-ru="г. Примерск, ул. Образцовая, 1 · 08:00–22:00 ">101 Sample Lane, Alder Bay, OR · 8 AM–10 PM </span><span class="tag"><span data-ru="пример">Sample</span></span></p>
   </header>
-  <div class="demo-strip"><b>Демо.</b> Меню, цены и адрес условные. Заказы, баллы и карта хранятся только в этом браузере и никуда не отправляются.</div>
+  <div class="demo-strip"><b><span data-ru="Демо.">Demo.</span></b><span data-ru=" Меню, цены и адрес условные. Заказы, баллы и карта хранятся только в этом браузере и никуда не отправляются."> Menu, prices, and address are illustrative. Orders and loyalty activity stay in this browser.</span></div>
   <main id="view"></main>
 </div>
 
 <button class="cartbar" id="cartbar" hidden><svg class="i"><use href="#i-bag"/></svg><span id="cbN"></span><b id="cbSum"></b></button>
 
-<nav class="tabbar" aria-label="Разделы"><div class="tabbar-in">
-  <a href="#menu" data-tab="menu"><svg class="i"><use href="#i-cup"/></svg>Меню</a>
-  <a href="#order" data-tab="order"><svg class="i"><use href="#i-clock"/></svg>Мой заказ<i class="dot" id="ordDot" hidden></i></a>
-  <a href="#card" data-tab="card"><svg class="i"><use href="#i-card"/></svg>Карта</a>
+<nav class="tabbar" aria-label="Main navigation" data-ru-label="Разделы"><div class="tabbar-in">
+  <a href="#menu" data-tab="menu"><svg class="i"><use href="#i-cup"/></svg><span data-ru="Меню">Menu</span></a>
+  <a href="#order" data-tab="order"><svg class="i"><use href="#i-clock"/></svg><span data-ru="Мой заказ">My order</span><i class="dot" id="ordDot" hidden></i></a>
+  <a href="#card" data-tab="card"><svg class="i"><use href="#i-card"/></svg><span data-ru="Карта">Rewards</span></a>
 </div></nav>
 
 <div class="shade" id="shade" hidden></div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Выбор напитка" hidden></aside>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Customize your drink" data-ru-label="Выбор напитка" hidden></aside>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script>const coffeeText = window.portfolioLocale.text; window.portfolioLocale.init();</script>
 <script src="core.js"></script>
 <script src="guest.js"></script>
 </body>

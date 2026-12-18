@@ -5,6 +5,7 @@
   if(typeof module==='object'&&module.exports)module.exports=api;else root.QR=api;
 })(typeof self!=='undefined'?self:this,function(){
 'use strict';
+const coffeeText = globalThis.portfolioLocale?.text ?? ((english, russian) => russian);
 /* уровень M: кодовых слов коррекции на блок и число блоков, индекс = версия */
 const ECC_PER_BLOCK=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24];
 const NUM_BLOCKS=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10];
@@ -120,7 +121,7 @@ function encode(text){
   const bytes=utf8(text);
   let v=1;
   while(v<=MAX_VER&&bytes.length+(v<10?2:3)>dataCapacity(v))v++;
-  if(v>MAX_VER)throw new Error('Адрес слишком длинный для QR-кода');
+  if(v>MAX_VER)throw new Error(coffeeText("This URL is too long for the QR code.", "Адрес слишком длинный для QR-кода"));
   const size=v*4+17;
   const mod=[],fn=[];
   for(let y=0;y<size;y++){mod.push(new Array(size).fill(false));fn.push(new Array(size).fill(false))}
@@ -192,7 +193,7 @@ function encode(text){
 function toSvg(text,title){
   const q=encode(text),b=4,n=q.size+b*2;let d='';
   for(let y=0;y<q.size;y++)for(let x=0;x<q.size;x++)if(q.modules[y][x])d+='M'+(x+b)+' '+(y+b)+'h1v1h-1z';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" role="img" aria-label="'+String(title||'QR-код').replace(/"/g,'&quot;')+'"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" role="img" aria-label="'+String(title||coffeeText("QR code", "QR-код")).replace(/"/g,'&quot;')+'"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
 }
 return {encode:encode,toSvg:toSvg,_rs:function(d,e){return rsRemainder(d,rsDivisor(e))},_formatBits:formatBits,_versionBits:versionBits,_dataCapacity:dataCapacity,_align:alignPositions,_encodeData:encodeData,_rawModules:rawModules};
 });

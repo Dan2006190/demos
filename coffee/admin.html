@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Панель бариста — Кофейня «Пример» (демо)</title>
+<title data-ru="Панель бариста — Кофейня «Пример» (демо)">Fieldnote Coffee – Barista Dashboard Demo</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2b1d14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,6 +143,8 @@ th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 .toast{position:fixed;left:50%;bottom:20px;z-index:70;transform:translateX(-50%);background:var(--bean);color:var(--cream);padding:9px 15px;border-radius:var(--r);font-size:14px;max-width:92vw;text-align:center;pointer-events:none}
 </style>
+<script src="../portfolio-locale.js"></script>
+<style>@media(max-width:480px){.top-in{gap:6px;flex-wrap:wrap;padding-block:6px}.top-in .brand{min-width:0;margin-right:auto}}.coffee-language{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap}.coffee-language button{font:inherit;cursor:pointer;padding:7px 4px;background:transparent;border:0;color:inherit;opacity:.72}.coffee-language button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}.coffee-language button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.coffee-language{display:none}}</style>
 </head>
 <body>
 
@@ -154,52 +156,54 @@ th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <header class="top">
   <div class="top-in pad">
-    <div class="brand"><b>Кофейня «Пример»</b><small>панель бариста</small></div>
-    <button class="snd" id="sndBtn" aria-pressed="true" title="Звук нового заказа"><svg class="i"><use href="#i-bell"/></svg><span id="sndTxt">Звук вкл.</span></button>
-    <a class="back" href="index.html">экран гостя</a>
+    <div class="brand"><b><span data-ru="Кофейня «Пример»">Fieldnote Coffee</span></b><small><span data-ru="панель бариста">Barista dashboard</span></small></div>
+    <button class="snd" id="sndBtn" aria-pressed="true" title="New order sounds" data-ru-title="Звук нового заказа"><svg class="i"><use href="#i-bell"/></svg><span id="sndTxt"><span data-ru="Звук вкл.">Sound on</span></span></button>
+    <div class="coffee-language" data-portfolio-language><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" value="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+    <a class="back" href="index.html"><span data-ru="экран гостя">Customer view</span></a>
   </div>
-  <nav class="tabs pad" role="tablist" aria-label="Разделы панели">
-    <button class="tab on" role="tab" data-tab="orders" aria-selected="true">Заказы<span class="bdg" id="bdgOrd" hidden></span></button>
-    <button class="tab" role="tab" data-tab="guests" aria-selected="false">Гости</button>
-    <button class="tab" role="tab" data-tab="menu" aria-selected="false">Меню<span class="bdg" id="bdgOff" hidden></span></button>
-    <button class="tab" role="tab" data-tab="compl" aria-selected="false">Жалобы<span class="bdg" id="bdgComp" hidden></span></button>
+  <nav class="tabs pad" role="tablist" aria-label="Dashboard sections" data-ru-label="Разделы панели">
+    <button class="tab on" role="tab" data-tab="orders" aria-selected="true"><span data-ru="Заказы">Orders</span><span class="bdg" id="bdgOrd" hidden></span></button>
+    <button class="tab" role="tab" data-tab="guests" aria-selected="false"><span data-ru="Гости">Guests</span></button>
+    <button class="tab" role="tab" data-tab="menu" aria-selected="false"><span data-ru="Меню">Menu</span><span class="bdg" id="bdgOff" hidden></span></button>
+    <button class="tab" role="tab" data-tab="compl" aria-selected="false"><span data-ru="Жалобы">Guest feedback</span><span class="bdg" id="bdgComp" hidden></span></button>
   </nav>
 </header>
-<div class="demo"><div class="pad"><b>Демо: данные хранятся только в этом браузере</b><span>Вход без пароля. Заказы, оформленные на экране гостя в этом же браузере, появляются здесь сами. Гости и телефоны условные.</span><button id="resetBtn">Сбросить демо-данные</button></div></div>
-<div class="sndhint" id="sndHint" hidden><div class="pad">Браузер включает звук только после первого нажатия: нажмите в любом месте страницы.</div></div>
+<div class="demo"><div class="pad"><b><span data-ru="Демо: данные хранятся только в этом браузере">Demo data stays in this browser</span></b><span><span data-ru="Вход без пароля. Заказы, оформленные на экране гостя в этом же браузере, появляются здесь сами. Гости и телефоны условные.">Orders made in the customer view appear here. The demo uses sample guests and phone numbers.</span></span><button id="resetBtn"><span data-ru="Сбросить демо-данные">Reset demo data</span></button></div></div>
+<div class="sndhint" id="sndHint" hidden><div class="pad"><span data-ru="Браузер включает звук только после первого нажатия: нажмите в любом месте страницы.">Interact with the page once to enable order sounds.</span></div></div>
 
 <main class="pad">
   <section class="pane" id="pane-orders" role="tabpanel">
-    <div class="pane-h"><h1>Заказы по времени выдачи</h1><button class="btn line" id="testBtn"><svg class="i"><use href="#i-plus"/></svg>Тестовый заказ</button></div>
+    <div class="pane-h"><h1><span data-ru="Заказы по времени выдачи">Orders by pickup time</span></h1><button class="btn line" id="testBtn"><svg class="i"><use href="#i-plus"/></svg><span data-ru="Тестовый заказ">Create test order</span></button></div>
     <p class="summary" id="ordSum"></p>
     <div class="kb" id="kb"></div>
   </section>
 
   <section class="pane" id="pane-guests" role="tabpanel" hidden>
-    <div class="pane-h"><h1>Гости</h1></div>
+    <div class="pane-h"><h1><span data-ru="Гости">Guests</span></h1></div>
     <p class="summary" id="gSum"></p>
     <div class="filters">
-      <button class="filter" data-gf="all" aria-pressed="true">Все</button>
-      <button class="filter" data-gf="away" aria-pressed="false" id="gfAway">Давно не были</button>
-      <input class="search" id="gSearch" type="search" placeholder="Имя или телефон" aria-label="Поиск гостя">
+      <button class="filter" data-gf="all" aria-pressed="true"><span data-ru="Все">All</span></button>
+      <button class="filter" data-gf="away" aria-pressed="false" id="gfAway"><span data-ru="Давно не были">Inactive guests</span></button>
+      <input class="search" id="gSearch" type="search" placeholder="Name or phone" data-ru-placeholder="Имя или телефон" aria-label="Find a guest" data-ru-label="Поиск гостя">
     </div>
-    <div class="tw"><table><thead><tr><th>Гость</th><th>Телефон</th><th class="n">Визиты</th><th>Последний визит</th><th>Штампы</th><th class="n">Баллы</th><th class="n">Оплатил всего</th></tr></thead><tbody id="gBody"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th><span data-ru="Гость">Guest</span></th><th><span data-ru="Телефон">Phone</span></th><th class="n"><span data-ru="Визиты">Visits</span></th><th><span data-ru="Последний визит">Last visit</span></th><th><span data-ru="Штампы">Stamps</span></th><th class="n"><span data-ru="Баллы">Points</span></th><th class="n"><span data-ru="Оплатил всего">Total spent</span></th></tr></thead><tbody id="gBody"></tbody></table></div>
   </section>
 
   <section class="pane" id="pane-menu" role="tabpanel" hidden>
-    <div class="pane-h"><h1>Меню и стоп-лист</h1><button class="btn line" id="offClear" hidden>Вернуть всё в продажу</button></div>
+    <div class="pane-h"><h1><span data-ru="Меню и стоп-лист">Menu availability</span></h1><button class="btn line" id="offClear" hidden><span data-ru="Вернуть всё в продажу">Make all items available</span></button></div>
     <p class="summary" id="mSum"></p>
     <div class="mcats" id="mList"></div>
   </section>
 
   <section class="pane" id="pane-compl" role="tabpanel" hidden>
-    <div class="pane-h"><h1>Жалобы гостей</h1></div>
-    <p class="summary">Сюда попадают оценки от 1 до 3 с формой «Что пошло не так». В рабочей версии жалоба уходит администратору в чат.</p>
+    <div class="pane-h"><h1><span data-ru="Жалобы гостей">Guest feedback</span></h1></div>
+    <p class="summary"><span data-ru="Сюда попадают оценки от 1 до 3 с формой «Что пошло не так». В рабочей версии жалоба уходит администратору в чат.">This panel shows written feedback submitted with a 1–3 star rating.</span></p>
     <div id="cList"></div>
   </section>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script>const coffeeText = window.portfolioLocale.text; window.portfolioLocale.init();</script>
 <script src="core.js"></script>
 <script>
 'use strict';
@@ -222,35 +226,35 @@ $$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 const fresh=new Map();   // id заказа → до какого времени подсвечен
 function untilText(slot){
   const min=Math.round((slot-C.now())/60000);
-  if(min<0)return {t:'опоздание '+(-min)+' мин',c:'late'};
-  if(min===0)return {t:'сейчас',c:'soon'};
-  if(min<=10)return {t:'через '+min+' мин',c:'soon'};
-  if(min<60)return {t:'через '+min+' мин',c:''};
+  if(min<0)return {t:coffeeText("Late by ", "опоздание ")+(-min)+coffeeText(" min", " мин"),c:'late'};
+  if(min===0)return {t:coffeeText("Now", "сейчас"),c:'soon'};
+  if(min<=10)return {t:coffeeText("In ", "через ")+min+coffeeText(" min", " мин"),c:'soon'};
+  if(min<60)return {t:coffeeText("In ", "через ")+min+coffeeText(" min", " мин"),c:''};
   const d=C.dayWord(slot);
-  return {t:d==='сегодня'?'через '+Math.floor(min/60)+' ч '+(min%60)+' мин':d,c:''};
+  return {t:d===coffeeText('today','сегодня')?coffeeText("In ", "через ")+Math.floor(min/60)+coffeeText(" hr ", " ч ")+(min%60)+coffeeText(" min", " мин"):d,c:''};
 }
 function actions(o){
   const b=[];
-  if(o.st==='acc')b.push(`<button class="btn main sm" data-st="cook">Готовится</button><button class="btn ok sm" data-st="ready">Готов</button>`);
-  if(o.st==='cook')b.push(`<button class="btn line sm" data-st="acc" aria-label="Вернуть в «Принят»">Назад</button><button class="btn ok sm" data-st="ready">Готов</button>`);
-  if(o.st==='ready')b.push(`<button class="btn line sm" data-st="cook" aria-label="Вернуть в «Готовится»">Назад</button><button class="btn main sm" data-st="done">Выдан</button>`);
+  if(o.st==='acc')b.push(`<button class="btn main sm" data-st="cook">${coffeeText("In preparation", "Готовится")}</button><button class="btn ok sm" data-st="ready">${coffeeText("Ready", "Готов")}</button>`);
+  if(o.st==='cook')b.push(`<button class="btn line sm" data-st="acc" aria-label="${coffeeText("Move back to Received", "Вернуть в «Принят»")}">${coffeeText("Back", "Назад")}</button><button class="btn ok sm" data-st="ready">${coffeeText("Ready", "Готов")}</button>`);
+  if(o.st==='ready')b.push(`<button class="btn line sm" data-st="cook" aria-label="${coffeeText("Move back to In preparation", "Вернуть в «Готовится»")}">${coffeeText("Back", "Назад")}</button><button class="btn main sm" data-st="done">${coffeeText("Completed", "Выдан")}</button>`);
   return b.join('');
 }
 function ocHtml(o){
   const isF=fresh.has(o.id)&&fresh.get(o.id)>Date.now();
   const bon=[];
-  if(o.gifts)bon.push('подарок на карте: −'+rub(o.giftSum));
-  if(o.used)bon.push('баллы: −'+rub(o.used));
-  const earned=o.st==='done'?`<p class="bon">Начислено: ${o.earn} ${plural(o.earn,'балл','балла','баллов')}, ${o.drinks} ${plural(o.drinks,'штамп','штампа','штампов')}${o.rating?` · оценка ${o.rating}`:''}</p>`:'';
+  if(o.gifts)bon.push(coffeeText("Free drink reward: −", "подарок на карте: −")+rub(o.giftSum));
+  if(o.used)bon.push(coffeeText("Points: −", "баллы: −")+rub(o.used));
+  const earned=o.st==='done'?`<p class="bon">${coffeeText("Earned: ", "Начислено: ")}${o.earn} ${plural(o.earn,coffeeText("point", "балл"),coffeeText("points", "балла"),coffeeText("points", "баллов"))}, ${o.drinks} ${plural(o.drinks,coffeeText("stamp", "штамп"),coffeeText("stamps", "штампа"),coffeeText("stamps", "штампов"))}${o.rating?`${coffeeText(" · Rating: ", " · оценка ")}${o.rating}`:''}</p>`:'';
   return `<article class="oc${isF?' fresh':''}" data-oc="${o.id}">
-    <div class="oc-h"><b>№${o.no}</b><span class="st ${o.st}">${C.ST_NAME[o.st]}</span><span class="md">${o.mode==='delivery'?'доставка':'с собой'}${o.src==='test'?' · тест':''}</span></div>
-    <ul>${o.rows.map(r=>`<li><b>${esc(r.n)} × ${r.q}</b><small>${esc(r.opts)}</small></li>`).join('')}</ul>
-    ${o.mode==='delivery'?`<p>${esc(o.addr)}</p>`:''}
-    <p>${esc(o.name)} · <a href="tel:+7${esc(o.phone)}">${esc(C.fmtPhone(o.phone))}</a></p>
-    ${o.comment?`<p class="cmt">${esc(o.comment)}</p>`:''}
+    <div class="oc-h"><b>${coffeeText('#','№')}${o.no}</b><span class="st ${o.st}">${C.ST_NAME[o.st]}</span><span class="md">${o.mode==='delivery'?coffeeText("Delivery", "доставка"):coffeeText("Pickup", "с собой")}${o.src==='test'?coffeeText(" · Test", " · тест"):''}</span></div>
+    <ul>${o.rows.map(r=>`<li><b>${esc(C.ITEMS[r.id]?.n||r.n)} × ${r.q}</b><small>${esc(C.orderOptionText(r))}</small></li>`).join('')}</ul>
+    ${o.mode==='delivery'?`<p>${esc(C.sampleAddress(o))}</p>`:''}
+    <p>${esc(C.guestName(o.name,o.phone))} · <a href="tel:${esc(C.dialPhone(o.phone))}">${esc(C.fmtPhone(o.phone))}</a></p>
+    ${o.comment?`<p class="cmt">${esc(C.sampleComment(o))}</p>`:''}
     ${bon.length?`<p class="bon">${esc(bon.join(', '))}</p>`:''}${earned}
     <div class="oc-f"><span class="sum">${rub(o.total)}</span>${actions(o)}</div>
-    ${C.isActive(o)?'<button class="x-cancel" data-cancel>Отменить заказ</button>':''}
+    ${C.isActive(o)?coffeeText("<button class=\"x-cancel\" data-cancel>Cancel order</button>", "<button class=\"x-cancel\" data-cancel>Отменить заказ</button>"):''}
   </article>`;
 }
 function renderOrders(){
@@ -262,12 +266,12 @@ function renderOrders(){
     const u=untilText(slot);
     h+=`<div class="col ${u.c}"><div class="col-h"><h2>${hm(slot)}</h2><span>${esc(u.t)}</span></div>${list.map(ocHtml).join('')}</div>`;
   });
-  if(!act.length)h+=`<div class="col"><p class="none">Заказов в работе нет. Оформите заказ на экране гостя или нажмите «Тестовый заказ».</p></div>`;
+  if(!act.length)h+=`<div class="col"><p class="none">${coffeeText("No active orders. Place an order in the customer view or create a test order.", "Заказов в работе нет. Оформите заказ на экране гостя или нажмите «Тестовый заказ».")}</p></div>`;
   const arch=S.orders.filter(o=>!C.isActive(o)).sort((a,b)=>b.stTs-a.stTs).slice(0,6);
-  if(arch.length)h+=`<div class="col arch"><div class="col-h"><h2>Завершённые</h2></div>${arch.map(ocHtml).join('')}</div>`;
+  if(arch.length)h+=`<div class="col arch"><div class="col-h"><h2>${coffeeText("Completed orders", "Завершённые")}</h2></div>${arch.map(ocHtml).join('')}</div>`;
   const keep=$('#kb').scrollLeft;$('#kb').innerHTML=h;$('#kb').scrollLeft=keep;
   const n=act.length,rd=act.filter(o=>o.st==='ready').length;
-  $('#ordSum').innerHTML=`В работе: <b>${n}</b>, ждут у стойки: <b>${rd}</b>. Нажмите «Готовится», затем «Готов». Баллы и штампы начисляются кнопкой «Выдан». Сейчас ${hm(C.now())}.`;
+  $('#ordSum').innerHTML=`${coffeeText("Active: ", "В работе: ")}<b>${n}</b>${coffeeText(", ready for pickup: ", ", ждут у стойки: ")}<b>${rd}</b>${coffeeText(". Move orders to In preparation, then Ready. Completing an order awards points and stamps. Current time: ", ". Нажмите «Готовится», затем «Готов». Баллы и штампы начисляются кнопкой «Выдан». Сейчас ")}${hm(C.now())}.`;
   const nw=act.filter(o=>o.st==='acc').length,e=$('#bdgOrd');e.textContent=nw;e.hidden=!nw;
 }
 $('#kb').addEventListener('click',e=>{
@@ -277,13 +281,13 @@ $('#kb').addEventListener('click',e=>{
     const r=C.setStatus(id,b.dataset.st);
     if(!r.ok){toast(r.err);renderAll();return}
     const o=r.order;
-    toast(`Заказ №${o.no}: ${C.ST_NAME[o.st].toLowerCase()}`+(o.st==='done'?`. Начислено ${o.earn} ${plural(o.earn,'балл','балла','баллов')} и ${o.drinks} ${plural(o.drinks,'штамп','штампа','штампов')}`:''));
+    toast(`${coffeeText("Order #", "Заказ №")}${o.no}: ${C.ST_NAME[o.st].toLowerCase()}`+(o.st==='done'?`${coffeeText(". Earned ", ". Начислено ")}${o.earn} ${plural(o.earn,coffeeText("point", "балл"),coffeeText("points", "балла"),coffeeText("points", "баллов"))}${coffeeText(" and ", " и ")}${o.drinks} ${plural(o.drinks,coffeeText("stamp", "штамп"),coffeeText("stamps", "штампа"),coffeeText("stamps", "штампов"))}`:''));
     renderAll();return;
   }
   if(e.target.closest('[data-cancel]')){
     const o=C.getOrder(id);if(!o)return;
-    if(!confirm(`Отменить заказ №${o.no}, ${o.name}?`+(o.used?` Гостю вернётся ${o.used} ${plural(o.used,'балл','балла','баллов')}.`:'')))return;
-    C.setStatus(id,'cancel');toast('Заказ №'+o.no+' отменён');renderAll();
+    if(!confirm(`${coffeeText("Cancel order #", "Отменить заказ №")}${o.no}, ${o.name}?`+(o.used?`${coffeeText(" The guest will get back ", " Гостю вернётся ")}${o.used} ${plural(o.used,coffeeText("point", "балл"),coffeeText("points", "балла"),coffeeText("points", "баллов"))}.`:'')))return;
+    C.setStatus(id,'cancel');toast(coffeeText("Order #", "Заказ №")+o.no+coffeeText(" canceled", " отменён"));renderAll();
   }
 });
 $('#testBtn').addEventListener('click',()=>{const r=C.testOrder();if(!r.ok)toast(r.err);tick()});
@@ -299,7 +303,7 @@ function ding(){
     o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.55)});
 }
 function sndUi(){
-  $('#sndBtn').setAttribute('aria-pressed',soundOn);$('#sndTxt').textContent=soundOn?'Звук вкл.':'Звук выкл.';
+  $('#sndBtn').setAttribute('aria-pressed',soundOn);$('#sndTxt').textContent=soundOn?coffeeText("Sound on", "Звук вкл."):coffeeText("Sound off", "Звук выкл.");
   $('#sndHint').hidden=!(soundOn&&(!AC||AC.state!=='running'));
 }
 $('#sndBtn').addEventListener('click',()=>{soundOn=!soundOn;C.kvSet('coffee_sound',soundOn);unlock();sndUi();if(soundOn)setTimeout(ding,80)});
@@ -309,15 +313,15 @@ let gf='all';
 function renderGuests(){
   const all=C.guests(),q=$('#gSearch').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');
   const away=all.filter(g=>g.absent);
-  $('#gfAway').textContent='Давно не были ('+away.length+')';
-  $('#gSum').innerHTML=`На картах: <b>${all.length}</b>. «Давно не были» — ${R.absentDays} и больше дней без визита. Всего баллов на руках: <b>${all.reduce((a,g)=>a+g.points,0)}</b>.`;
-  const list=(gf==='away'?away:all).filter(g=>!q||g.name.toLowerCase().includes(q)||(qd&&g.phone.includes(qd)))
+  $('#gfAway').textContent=coffeeText("Inactive guests (", "Давно не были (")+away.length+')';
+  $('#gSum').innerHTML=`${coffeeText("Rewards accounts: ", "На картах: ")}<b>${all.length}</b>${coffeeText(". Inactive guests haven’t visited for ", ". «Давно не были» — ")}${R.absentDays}${coffeeText(" days or more. Total outstanding points: ", " и больше дней без визита. Всего баллов на руках: ")}<b>${all.reduce((a,g)=>a+g.points,0)}</b>.`;
+  const list=(gf==='away'?away:all).filter(g=>!q||C.guestName(g.name,g.phone).toLowerCase().includes(q)||(qd&&(g.phone.includes(qd)||C.dialPhone(g.phone).replace(/\D/g,"").includes(qd))))
     .sort((a,b)=>gf==='away'?b.days-a.days:(b.lastVisit||b.visits)-(a.lastVisit||a.visits));
   $('#gBody').innerHTML=list.map(g=>{
-    const last=g.lastVisit?(g.days===0?'сегодня':g.days+' '+plural(g.days,'день','дня','дней')+' назад'):'заказ ещё не выдан';
+    const last=g.lastVisit?(g.days===0?coffeeText("today", "сегодня"):g.days+' '+plural(g.days,coffeeText("day", "день"),coffeeText("days", "дня"),coffeeText("days", "дней"))+coffeeText(" ago", " назад")):coffeeText("No completed orders", "заказ ещё не выдан");
     const dots=Array.from({length:R.stampEvery-1},(_,i)=>`<i class="${i<g.stamps?'on':''}"></i>`).join('');
-    return `<tr><td><b>${esc(g.name)}</b></td><td><a href="tel:+7${esc(g.phone)}">${esc(C.fmtPhone(g.phone))}</a></td><td class="n">${g.visits}</td><td class="${g.absent?'away':''}">${esc(last)}</td><td><span class="mini">${dots}</span>${g.stamps} из ${R.stampEvery-1}</td><td class="n">${g.points}</td><td class="n">${rub(g.spent)}</td></tr>`;
-  }).join('')||'<tr><td colspan="7" class="mut">Никого не нашли.</td></tr>';
+    return `<tr><td><b>${esc(C.guestName(g.name,g.phone))}</b></td><td><a href="tel:${esc(C.dialPhone(g.phone))}">${esc(C.fmtPhone(g.phone))}</a></td><td class="n">${g.visits}</td><td class="${g.absent?'away':''}">${esc(last)}</td><td><span class="mini">${dots}</span>${g.stamps}${coffeeText(" of ", " из ")}${R.stampEvery-1}</td><td class="n">${g.points}</td><td class="n">${rub(g.spent)}</td></tr>`;
+  }).join('')||coffeeText("<tr><td colspan=\"7\" class=\"mut\">No matching guests.</td></tr>", "<tr><td colspan=\"7\" class=\"mut\">Никого не нашли.</td></tr>");
 }
 $$('[data-gf]').forEach(b=>b.addEventListener('click',()=>{gf=b.dataset.gf;$$('[data-gf]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGuests()}));
 $('#gSearch').addEventListener('input',renderGuests);
@@ -325,28 +329,28 @@ $('#gSearch').addEventListener('input',renderGuests);
 /* ===== меню: стоп-лист ===== */
 function renderMenu(){
   const S=C.state(),offN=Object.keys(S.off).length,total=Object.keys(C.ITEMS).length;
-  $('#mSum').innerHTML=`Позиций в меню-примере: <b>${total}</b>, в стоп-листе: <b>${offN}</b>. Выключенная позиция сразу становится недоступна на экране гостя.`;
+  $('#mSum').innerHTML=`${coffeeText("Menu items: ", "Позиций в меню-примере: ")}<b>${total}</b>${coffeeText(", sold out: ", ", в стоп-листе: ")}<b>${offN}</b>${coffeeText(". Sold-out items can’t be ordered in the customer view.", ". Выключенная позиция сразу становится недоступна на экране гостя.")}`;
   $('#offClear').hidden=!offN;
   const e=$('#bdgOff');e.textContent=offN;e.hidden=!offN;
   $('#mList').innerHTML=C.MENU.map(c=>`<div class="mcat"><h2>${esc(c.t)}</h2>${c.items.map(it=>{const on=!S.off[it.id];
     return `<div class="mrow${on?'':' off'}"><span class="nm">${esc(it.n)}</span><span class="pr">${rub(it.p)}</span>
-      <label class="sw">${on?'в продаже':'стоп'}<input type="checkbox" data-item="${it.id}" ${on?'checked':''} aria-label="${esc(it.n)}: в продаже"><span class="tr"></span></label></div>`}).join('')}</div>`).join('');
+      <label class="sw">${on?coffeeText("Available", "в продаже"):coffeeText("Sold out", "стоп")}<input type="checkbox" data-item="${it.id}" ${on?'checked':''} aria-label="${esc(it.n)}${coffeeText(": available\">", ": в продаже\">")}<span class="tr"></span></label></div>`}).join('')}</div>`).join('');
 }
 $('#mList').addEventListener('change',e=>{
   const id=e.target.dataset.item;if(!id)return;
   C.setOff(id,!e.target.checked);renderAll();
   const again=$(`[data-item="${id}"]`);if(again)again.focus({preventScroll:true});
-  toast(C.ITEMS[id].n+(e.target.checked?': снова в продаже':': в стоп-листе'));
+  toast(C.ITEMS[id].n+(e.target.checked?coffeeText(": back on the menu", ": снова в продаже"):coffeeText(": sold out", ": в стоп-листе")));
 });
-$('#offClear').addEventListener('click',()=>{C.clearOff();renderAll();toast('Всё меню снова в продаже')});
+$('#offClear').addEventListener('click',()=>{C.clearOff();renderAll();toast(coffeeText("All items are available again", "Всё меню снова в продаже"))});
 
 /* ===== жалобы ===== */
 function renderCompl(){
   const S=C.state(),l=S.complaints.slice().sort((a,b)=>(a.st==='new'?0:1)-(b.st==='new'?0:1)||b.ts-a.ts);
   const n=l.filter(c=>c.st==='new').length,e=$('#bdgComp');e.textContent=n;e.hidden=!n;
-  $('#cList').innerHTML=l.map(c=>`<article class="cp ${c.st}"><h3>Оценка ${c.rating} из 5 · заказ №${c.no}</h3><p>${esc(c.text)}</p>
-    <p class="meta">${esc(c.name)} · <a href="tel:+7${esc(c.phone)}">${esc(C.fmtPhone(c.phone))}</a> · ${esc(C.dateTime(c.ts))}</p>
-    <button class="btn ${c.st==='new'?'main':'line'} sm" data-cp="${c.id}">${c.st==='new'?'Разобрано':'Вернуть в работу'}</button></article>`).join('')||'<p class="mut">Жалоб нет.</p>';
+  $('#cList').innerHTML=l.map(c=>`<article class="cp ${c.st}"><h3>${coffeeText("Rating ", "Оценка ")}${c.rating}${coffeeText(" out of 5 · Order #", " из 5 · заказ №")}${c.no}</h3><p>${esc(c.text)}</p>
+    <p class="meta">${esc(C.guestName(c.name,c.phone))} · <a href="tel:${esc(C.dialPhone(c.phone))}">${esc(C.fmtPhone(c.phone))}</a> · ${esc(C.dateTime(c.ts))}</p>
+    <button class="btn ${c.st==='new'?'main':'line'} sm" data-cp="${c.id}">${c.st==='new'?coffeeText("Mark resolved", "Разобрано"):coffeeText("Reopen", "Вернуть в работу")}</button></article>`).join('')||coffeeText("<p class=\"mut\">No feedback yet.</p>", "<p class=\"mut\">Жалоб нет.</p>");
 }
 $('#cList').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;C.resolveComplaint(b.dataset.cp);renderAll()});
 
@@ -361,10 +365,10 @@ function checkNew(){
   let cn=0;S.complaints.forEach(c=>{if(!seenC.has(c.id)){seenC.add(c.id);cn++}});
   if(n){
     ding();
-    toast(n>1?'Новых заказов: '+n:`Новый заказ №${last.no}, к ${hm(last.slot)}`);
+    toast(n>1?coffeeText("New orders: ", "Новых заказов: ")+n:`${coffeeText("New order #", "Новый заказ №")}${last.no}${coffeeText(", due by ", ", к ")}${hm(last.slot)}`);
     setTimeout(renderOrders,9100);
   }
-  if(cn){ding();toast('Новая жалоба гостя, вкладка «Жалобы»')}
+  if(cn){ding();toast(coffeeText("New message in Guest feedback", "Новая жалоба гостя, вкладка «Жалобы»"))}
 }
 function tick(){if(C.raw()!==sig)renderAll()}
 window.addEventListener('storage',tick);
@@ -372,8 +376,8 @@ setInterval(tick,2000);
 setInterval(()=>{renderOrders()},30000);   // обновить «через N мин»
 
 $('#resetBtn').addEventListener('click',()=>{
-  if(!confirm('Удалить все данные демо в этом браузере и создать их заново?'))return;
-  C.reset();seen.clear();seenC.clear();markAll();renderAll();toast('Демо-данные созданы заново');
+  if(!confirm(coffeeText("Reset this browser’s demo to the original sample data?", "Удалить все данные демо в этом браузере и создать их заново?")))return;
+  C.reset();seen.clear();seenC.clear();markAll();renderAll();toast(coffeeText("Demo data reset", "Демо-данные созданы заново"));
 });
 
 C.state();markAll();sndUi();renderAll();
