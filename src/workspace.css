@@ -359,6 +359,8 @@ body:has(.work-suite) > .skip { background: #d6b47e; color: #17181a; border-radi
   }
   .business-catalog-grid td:nth-child(2)::before { content: 'Цена B2B'; }
   .business-catalog-grid td:nth-child(3)::before { content: 'Доступно'; }
+  html[lang="en"] .business-catalog-grid td:nth-child(2)::before { content: 'B2B price'; }
+  html[lang="en"] .business-catalog-grid td:nth-child(3)::before { content: 'Available'; }
   .work-suite .business-catalog-grid .product-add { max-width: 248px; }
 }
 

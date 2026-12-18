@@ -1,12 +1,13 @@
+import { t } from './locale.ts';
 import { icon, link } from './ui.js';
 
-const title = ['МАТЕРИАЛЫ', 'СО СКЛАДА', 'НА ВАШ', 'ОБЪЕКТ'];
+const title = [t("BUILDING", "МАТЕРИАЛЫ"), t("MATERIALS", "СО СКЛАДА"), t("TO YOUR", "НА ВАШ"), t("JOB SITE", "ОБЪЕКТ")];
 const steps = [
-  ['layers', 'Выбор материала', 'Цемент, кирпич и блоки для вашей спецификации.'],
-  ['layout', 'Наличие на складе', 'Проверьте доступное количество в каталоге.'],
-  ['list', 'Комплектация партии', 'Собираем позиции заказа на складе в Тамбове.'],
-  ['truck', 'Доставка на объект', 'Согласуйте окно доставки или выберите самовывоз.'],
-  ['calc', 'Рассчитать объём', 'Уточните количество кирпича или блоков перед заказом.']
+  ['layers', t("Choose materials", "Выбор материала"), t("Cement, brick, and blocks for your project specification.", "Цемент, кирпич и блоки для вашей спецификации.")],
+  ['layout', t("Stock availability", "Наличие на складе"), t("Check available quantities in the catalog.", "Проверьте доступное количество в каталоге.")],
+  ['list', t("Order preparation", "Комплектация партии"), t("Warehouse staff pick and assemble your order at the Alder Bay depot.", "Собираем позиции заказа на складе в Тамбове.")],
+  ['truck', t("Job-site delivery", "Доставка на объект"), t("Choose a delivery window or arrange warehouse pickup.", "Согласуйте окно доставки или выберите самовывоз.")],
+  ['calc', t("Estimate quantities", "Рассчитать объём"), t("Estimate how many bricks or blocks you need before ordering.", "Уточните количество кирпича или блоков перед заказом.")]
 ];
 
 // Match the end of the text sequence to the first roof frames in each master.
@@ -28,16 +29,16 @@ export function cinematicHero() {
     </div>
     <div class="cinematic-script">
       <div class="cinematic-intro">
-        <p class="cinematic-eyebrow">Стройматериалы · Тамбов</p>
+        <p class="cinematic-eyebrow">${t("Construction materials · Alder Bay", "Стройматериалы · Тамбов")}</p>
         <h1 id="cinematic-title" aria-label="${title.join(' ')}">${title.map((line, i) =>
           `<span class="cinematic-mask" aria-hidden="true" style="--line:${i}"><span>${line}</span></span>`).join('')}</h1>
-        ${link('catalog', 'Смотреть каталог')}
+        ${link('catalog', t("Browse catalog", "Смотреть каталог"))}
       </div>
       <ol class="cinematic-steps">${steps.map(([symbol, heading, detail], i) => `
         <li class="cinematic-step">
           ${icon(symbol, 25)}
           <h2>${heading}</h2><p>${detail}</p>
-          ${i === 4 ? link('calculator', 'Открыть калькулятор', 'primary', 'calc') : ''}
+          ${i === 4 ? link('calculator', t("Open calculator", "Открыть калькулятор"), 'primary', 'calc') : ''}
         </li>`).join('')}
       </ol>
     </div>

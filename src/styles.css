@@ -3,6 +3,14 @@
 @import url('./workspace.css');
 @import url('./journey.css');
 
+.language-picker { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.language-picker button { border: 0; color: inherit; background: transparent; cursor: pointer; padding: 7px 4px; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1; opacity: .7; }
+.language-picker button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.language-picker button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 400px) {
+  .work-suite.control .work-top-actions .demo { max-width: 84px; }
+}
+
 :root {
   --ink:#191c16; --paper:#f4f3ec; --white:#fffef8; --line:#d6d7cd; --mute:#5b6054; --lime:#d9ff43;
   --graphite:#151815; --surface:#1c211c; --edge:#343c34; --text:#edf0e7; --muted-dark:#a8b2a7;

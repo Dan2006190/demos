@@ -1,6 +1,9 @@
-export const money = value => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(value) + ' ₽';
-export const number = (value, max = 1) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: max }).format(value);
-export const date = value => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(new Date(value.slice(0, 10) + 'T12:00:00'));
+import { t, locale, language, moneyUnits } from './locale.ts';
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+const rubles = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+export const money = value => language === 'en' ? dollars.format(moneyUnits(value)) : rubles.format(value) + ' ₽';
+export const number = (value, max = 1) => new Intl.NumberFormat(locale, { maximumFractionDigits: max }).format(value);
+export const date = value => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(new Date(value.slice(0, 10) + 'T12:00:00'));
 export const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const icons = {
   play: '<path fill="currentColor" stroke="none" d="M8 5.5v13l10-6.5z"/>',
@@ -23,12 +26,12 @@ const icons = {
   export: '<path d="M12 3v12m-5-5l5 5 5-5M4 16v5h16v-5"/>'
 };
 export const icon = (id, size = 20) => `<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[id] ?? ''}</svg>`;
-export const logo = (text = 'ПРОМРЕЗЕРВ', subtitle = '') => `<a class="brand" href="#/"><img src="/assets/mark.svg" alt="" width="37" height="37"><span>${text}${subtitle ? `<small>${subtitle}</small>` : ''}</span></a>`;
+export const logo = (text = t("PROMRESERVE", "ПРОМРЕЗЕРВ"), subtitle = '') => `<a class="brand" href="#/"><img src="/assets/mark.svg" alt="" width="37" height="37"><span>${text}${subtitle ? `<small>${subtitle}</small>` : ''}</span></a>`;
 export const link = (href, label, style = 'primary', glyph = '') => `<a class="btn ${style}" href="#/${href}">${glyph ? icon(glyph, 18) : ''}${label}</a>`;
 export const btn = (label, action, attrs = '', style = 'secondary') => `<button type="button" class="btn ${style}" data-action="${action}" ${attrs}>${label}</button>`;
 export const option = (val, label, selected) => `<option value="${safe(val)}"${val === selected ? ' selected' : ''}>${safe(label)}</option>`;
 export const label = (title, control) => `<label class="field"><span>${title}</span>${control}</label>`;
-export const demo = `<span class="demo"><i></i> Демонстрационные данные</span>`;
+export const demo = `<span class="demo"><i></i>${t(" Demo data", " Демонстрационные данные")}</span>`;
 export const empty = text => `<div class="empty">${icon('box', 28)}<p>${text}</p></div>`;
 export const heading = (eyebrow, title, lead = '', extra = '') => `<header class="pagehead"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1>${lead ? `<p>${lead}</p>` : ''}</div>${extra}</header>`;
 export const badge = (text, tone = '') => `<span class="badge ${tone}"><i></i>${safe(text)}</span>`;

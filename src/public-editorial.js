@@ -1,32 +1,33 @@
+import { t, contactEmail, salesPhone, dispatchPhone, tel } from './locale.ts';
 import { icon, link } from './ui.js';
 
 const materials = [
-  { file: 'brick', name: 'Кирпич', text: 'Рядовая кладка стен и перегородок.', category: 'Кирпич' },
-  { file: 'cement', name: 'Цемент', text: 'Портландцемент в мешках и навалом.', category: 'Цемент' },
-  { file: 'aerated-concrete', name: 'Газобетон', text: 'Газосиликатные блоки для стен и перегородок.', category: 'Газосиликатные блоки' },
-  { file: 'hollow-concrete-blocks', name: 'Бетонные блоки', text: 'Уточните марки и размеры пустотелых блоков у отдела продаж.' },
-  { file: 'gravel', name: 'Щебень', text: 'Уточните наличие и фракцию гранитного щебня у отдела продаж.' },
-  { file: 'sand', name: 'Песок', text: 'Уточните характеристики партии и условия поставки.' }
+  { file: 'brick', name: t("Brick", "Кирпич"), text: t("Standard masonry for walls and partitions.", "Рядовая кладка стен и перегородок."), category: t("Brick", "Кирпич") },
+  { file: 'cement', name: t("Cement", "Цемент"), text: t("Portland cement, bagged or in bulk.", "Портландцемент в мешках и навалом."), category: t("Cement", "Цемент") },
+  { file: 'aerated-concrete', name: t("Aerated concrete", "Газобетон"), text: t("Autoclaved aerated concrete blocks for walls and partitions.", "Газосиликатные блоки для стен и перегородок."), category: t("AAC blocks", "Газосиликатные блоки") },
+  { file: 'hollow-concrete-blocks', name: t("Concrete blocks", "Бетонные блоки"), text: t("Ask sales about available grades and sizes of hollow blocks.", "Уточните марки и размеры пустотелых блоков у отдела продаж.") },
+  { file: 'gravel', name: t("Crushed stone", "Щебень"), text: t("Ask sales about available aggregate sizes.", "Уточните наличие и фракцию гранитного щебня у отдела продаж.") },
+  { file: 'sand', name: t("Sand", "Песок"), text: t("Ask sales for batch specifications and delivery options.", "Уточните характеристики партии и условия поставки.") }
 ];
 
 const stories = {
   warehouse: {
-    label: 'Складская инфраструктура', title: ['Склад стройматериалов', 'в Тамбове'],
+    label: t("Warehouse operations", "Складская инфраструктура"), title: [t("Construction materials", "Склад стройматериалов"), t("warehouse", "в Тамбове")],
     steps: [
-      ['Хранение', 'Крытый склад для цемента и палетированных материалов.'],
-      ['Наличие', 'Проверьте доступное количество в каталоге.'],
-      ['Самовывоз', 'Уточните условия получения заказа на базе.']
+      [t("Storage", "Хранение"), t("Covered storage for cement and palletized materials.", "Крытый склад для цемента и палетированных материалов.")],
+      [t("Availability", "Наличие"), t("Check available quantities in the catalog.", "Проверьте доступное количество в каталоге.")],
+      [t("Pickup", "Самовывоз"), t("Confirm pickup arrangements with the warehouse.", "Уточните условия получения заказа на базе.")]
     ],
-    action: ['catalog', 'Проверить наличие']
+    action: ['catalog', t("Check availability", "Проверить наличие")]
   },
   logistics: {
-    label: 'Доставка и самовывоз', title: ['Со склада', 'прямо на объект'],
+    label: t("Delivery and pickup", "Доставка и самовывоз"), title: [t("From the warehouse", "Со склада"), t("straight to your job site", "прямо на объект")],
     steps: [
-      ['Выезд со склада', 'Машина выезжает с согласованной партией.'],
-      ['В пути', 'Транспорт подбирается с учётом массы и вида груза.'],
-      ['Подъезд к объекту', 'Адрес и окно доставки согласуются при заказе.']
+      [t("Warehouse dispatch", "Выезд со склада"), t("Your order leaves the warehouse on the assigned vehicle.", "Машина выезжает с согласованной партией.")],
+      [t("En route", "В пути"), t("Vehicle selection accounts for the cargo weight and material type.", "Транспорт подбирается с учётом массы и вида груза.")],
+      [t("Job-site arrival", "Подъезд к объекту"), t("The delivery address and time window are confirmed at checkout.", "Адрес и окно доставки согласуются при заказе.")]
     ],
-    action: ['delivery', 'Условия доставки']
+    action: ['delivery', t("Delivery options", "Условия доставки")]
   }
 };
 
@@ -36,16 +37,16 @@ export const masked = lines => `<span class="reveal-title" data-reveal><span cla
 
 const materialImage = item => `/assets/categories/${item.file}.webp`;
 const materialLink = item => item.category
-  ? link('catalog?category=' + encodeURIComponent(item.category), 'В каталог', 'secondary', 'arrow')
-  : link('contacts', 'Уточнить поставку', 'secondary', 'arrow');
+  ? link('catalog?category=' + encodeURIComponent(item.category), t("Browse catalog", "В каталог"), 'secondary', 'arrow')
+  : link('contacts', t("Discuss delivery", "Уточнить поставку"), 'secondary', 'arrow');
 
 export function assortment() {
   const first = materials[0];
-  return `<section class="wide assortment" aria-label="Ассортимент стройматериалов">
-    <header class="editorial-head"><div><p class="eyebrow">Материалы со склада</p><h2>${masked(['Ассортимент'])}</h2></div>
-      ${link('catalog', 'Весь каталог', 'secondary', 'arrow')}</header>
+  return `<section class="wide assortment" aria-label="${t("Construction materials range", "Ассортимент стройматериалов")}">
+    <header class="editorial-head"><div><p class="eyebrow">${t("Materials from the warehouse", "Материалы со склада")}</p><h2>${masked([t("Product range", "Ассортимент")])}</h2></div>
+      ${link('catalog', t("View catalog", "Весь каталог"), 'secondary', 'arrow')}</header>
     <div class="assortment-grid">
-      <div class="material-index" role="group" aria-label="Выбор материала">
+      <div class="material-index" role="group" aria-label="${t("Choose materials", "Выбор материала")}">
         ${materials.map((item, i) => `<button type="button" data-material="${i}" aria-pressed="${i === 0}">${item.name}${icon('arrow', 18)}</button>`).join('')}
       </div>
       <figure class="material-figure">
@@ -72,7 +73,7 @@ export function filmStory(name, showAction = true) {
         <li class="sequence-item" style="--delay:${i * 105}ms"><span class="film-step-number">0${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
       ${showAction ? `<div class="film-actions">${link(...story.action, 'primary', 'arrow')}</div>` : ''}
     </div>
-    <button class="film-toggle" type="button" aria-label="Воспроизвести видео" aria-controls="film-${name}-video" hidden>
+    <${t("button class=\"film-toggle\" type=\"button\" aria-label=\"Play video\" aria-controls=\"film-", "button class=\"film-toggle\" type=\"button\" aria-label=\"Воспроизвести видео\" aria-controls=\"film-")}${name}-video" hidden>
       <span class="film-play-icon">${icon('play', 18)}</span><span class="film-pause-icon">${icon('pause', 18)}</span>
     </button>
   </section>`;
@@ -82,15 +83,15 @@ export function packingStory() {
   return `<section class="packing-story" aria-labelledby="packing-heading">
     <div class="wide packing-grid">
       <div>
-        <p class="eyebrow">Комплектация</p>
-        <h2 id="packing-heading">${masked(['От материала', 'к партии'])}</h2>
-        <p>Состав заказа объединяет позиции, количество и способ получения. Для поставки по объекту используйте спецификацию в кабинете организации.</p>
+        <p class="eyebrow">${t("Picking", "Комплектация")}</p>
+        <h2 id="packing-heading">${masked([t("From materials", "От материала"), t("to a shipment", "к партии")])}</h2>
+        <p>${t("Every order includes items, quantities, and a fulfillment method. Use the B2B portal to build a specification for a job site.", "Состав заказа объединяет позиции, количество и способ получения. Для поставки по объекту используйте спецификацию в кабинете организации.")}</p>
       </div>
       <ol class="packing-steps" data-reveal>
         ${[
-          ['Позиции', 'Выберите материалы и проверьте доступное количество.'],
-          ['Партия', 'Укажите объём по каждой позиции в спецификации.'],
-          ['Получение', 'Выберите доставку на объект или самовывоз.']
+          [t("Items", "Позиции"), t("Choose materials and check available stock.", "Выберите материалы и проверьте доступное количество.")],
+          [t("Shipment", "Партия"), t("Set quantities for each line in the specification.", "Укажите объём по каждой позиции в спецификации.")],
+          [t("Fulfillment", "Получение"), t("Choose job-site delivery or warehouse pickup.", "Выберите доставку на объект или самовывоз.")]
         ].map(([title,text], i) => `<li class="sequence-item" style="--delay:${i * 105}ms"><strong>${title}</strong><p>${text}</p></li>`).join('')}
       </ol>
     </div>
@@ -98,33 +99,33 @@ export function packingStory() {
 }
 
 export function commercialStory() {
-  return `<section class="commercial-story" aria-label="Расчёт и закупка">
+  return `<section class="commercial-story" aria-label="${t("Estimating and purchasing", "Расчёт и закупка")}">
     <div class="wide commercial-grid">
       <article class="commercial-calc" data-arrive>
-        <p class="eyebrow">Калькулятор кладки</p>
-        <h2>Рассчитать партию</h2>
-        <p>Укажите геометрию кладки и запас. Получите количество изделий, массу и стоимость материалов.</p>
-        ${link('calculator', 'Открыть калькулятор', 'primary', 'calc')}
+        <p class="eyebrow">${t("Masonry calculator", "Калькулятор кладки")}</p>
+        <h2>${t("Estimate material quantities", "Рассчитать партию")}</h2>
+        <p>${t("Enter masonry dimensions and allowance to estimate quantity, weight, and material cost.", "Укажите геометрию кладки и запас. Получите количество изделий, массу и стоимость материалов.")}</p>
+        ${link('calculator', t("Open calculator", "Открыть калькулятор"), 'primary', 'calc')}
       </article>
       <article class="commercial-business" data-arrive>
-        <p class="eyebrow">Поставка организациям</p>
-        <h2>Закупка по объекту</h2>
-        <p>Соберите спецификацию, назначьте дату получения и отслеживайте заказ в кабинете организации.</p>
-        ${link('business', 'Открыть кабинет B2B', 'secondary', 'arrow')}
+        <p class="eyebrow">${t("Contractor supply", "Поставка организациям")}</p>
+        <h2>${t("Purchase for a job site", "Закупка по объекту")}</h2>
+        <p>${t("Build a specification, choose a date, and track the order in the B2B portal.", "Соберите спецификацию, назначьте дату получения и отслеживайте заказ в кабинете организации.")}</p>
+        ${link('business', t("Open B2B portal", "Открыть кабинет B2B"), 'secondary', 'arrow')}
       </article>
     </div>
   </section>`;
 }
 
 export function contactBlock() {
-  return `<section class="contact-band" aria-label="Связаться с отделом продаж"><div class="wide contact-grid">
-    <div><p class="eyebrow">База стройматериалов</p><h2>${masked(['Связаться', 'с отделом продаж'])}</h2>
-      <p>Подберём материалы и согласуем комплектацию, самовывоз или доставку на объект.</p></div>
+  return `<section class="contact-band" aria-label="${t("Contact sales", "Связаться с отделом продаж")}"><div class="wide contact-grid">
+    <div><p class="eyebrow">${t("Materials depot", "База стройматериалов")}</p><h2>${masked([t("Contact", "Связаться"), t("the sales team", "с отделом продаж")])}</h2>
+      <p>${t("Sales can help select materials and arrange pickup or delivery in a live setup.", "Подберём материалы и согласуем комплектацию, самовывоз или доставку на объект.")}</p></div>
     <address>
-      <p>${icon('pin', 20)} Тамбов, бульвар Строителей, 6Б</p>
-      <a href="tel:+74752633116">+7 (4752) 63-31-16</a>
-      <a href="tel:+74752633128">+7 (4752) 63-31-28</a>
-      <a class="contact-email" href="mailto:promrest@mail.ru">promrest@mail.ru</a>
+      <p>${icon('pin', 20)}${t(" 600 Sample Industrial Way, Alder Bay, OR", " Тамбов, бульвар Строителей, 6Б")}</p>
+      <a href="${tel(salesPhone)}">${salesPhone}</a>
+      <a href="${tel(dispatchPhone)}">${dispatchPhone}</a>
+      <a class="contact-email" href="mailto:${contactEmail}">${contactEmail}</a>
     </address>
   </div></section>`;
 }
@@ -226,7 +227,7 @@ export function connectPublic() {
     function updatePlayback() {
       const playing = !video.paused && !video.ended;
       toggle.classList.toggle('is-active', playing);
-      toggle.setAttribute('aria-label', playing ? 'Пауза видео' : 'Воспроизвести видео');
+      toggle.setAttribute('aria-label', playing ? t("Pause video", "Пауза видео") : t("Play video", "Воспроизвести видео"));
     }
 
     function sync() {

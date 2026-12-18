@@ -1,26 +1,27 @@
+import { t, languagePicker } from './locale.ts';
 import { localDate } from './data.ts';
 import { states } from './domain.ts';
 import { date, demo, icon, safe } from './ui.js';
 
 const deliveryStages = [
-  ['new','Оформлен'], ['reserved','Подтверждён'], ['picking','Комплектация'],
-  ['ready','Готов к отгрузке'], ['transit','В пути'], ['complete','Доставлен']
+  ['new',t("Placed", "Оформлен")], ['reserved',t("Confirmed", "Подтверждён")], ['picking',t("Picking", "Комплектация")],
+  ['ready',t("Ready to dispatch", "Готов к отгрузке")], ['transit',t("En route", "В пути")], ['complete',t("Delivered", "Доставлен")]
 ];
 
 export function orderProgress(order) {
   const stages = order.method === 'pickup'
-    ? [...deliveryStages.slice(0, 4), ['complete','Выдан']]
+    ? [...deliveryStages.slice(0, 4), ['complete',t("Collected", "Выдан")]]
     : deliveryStages;
   const reached = order.status === 'cancelled'
     ? ['new', ...Object.keys(states).filter(status => order.history.some(event => event.label === states[status]))]
     : stages.slice(0, stages.findIndex(([status]) => status === order.status) + 1).map(([status]) => status);
-  return `<ol class="order-progress" aria-label="Этапы заказа">
+  return `<ol class="order-progress" aria-label="${t("Order milestones", "Этапы заказа")}">
     ${stages.map(([status, label]) => {
       const current = order.status === status;
       const done = reached.includes(status);
       return `<li class="${current ? 'current' : done ? 'done' : ''}" ${current ? 'aria-current="step"' : ''}>
         <span class="stage-point" aria-hidden="true">${done && !current ? icon('check', 11) : ''}</span>
-        <span>${label}${done && !current ? '<span class="sr-work"> — пройден</span>' : ''}</span>
+        <span>${label}${done && !current ? t("<span class=\"sr-work\"> — complete</span>", "<span class=\"sr-work\"> — пройден</span>") : ''}</span>
       </li>`;
     }).join('')}
   </ol>`;
@@ -30,7 +31,7 @@ export function workspace(view, { mode, title, page, links, primary = '', second
   const linkTo = slug => mode + (slug ? '/' + slug : '');
   const current = links.find(([slug]) => slug === page)?.[1] ?? title;
   const brand = `<a class="work-brand" href="#/${mode}">
-    <img src="/assets/mark-ochre.svg" alt="" width="38" height="38"><span><strong>Промрезерв</strong><small>${title}</small></span>
+    <img src="/assets/mark-ochre.svg" alt="" width="38" height="38"><span><strong>${t("PROMRESERVE", "Промрезерв")}</strong><small>${title}</small></span>
   </a>`;
   return `<div class="workspace work-suite ${mode}">
     <aside class="workspace-sidebar" id="workspace-menu">
@@ -41,8 +42,8 @@ export function workspace(view, { mode, title, page, links, primary = '', second
     </aside>
     <div class="workspace-main">
       <header class="workspace-top">
-        <div class="work-location"><button type="button" class="work-menu" aria-label="Меню разделов" aria-controls="workspace-menu" aria-expanded="false">${icon('list', 20)}</button><span><small>${title}</small><b>${current}</b></span></div>
-        <div class="work-top-actions">${demo}${primary}</div>
+        <div class="work-location"><button type="button" class="work-menu" aria-label="${t("Section menu", "Меню разделов")}" aria-controls="workspace-menu" aria-expanded="false">${icon('list', 20)}</button><span><small>${title}</small><b>${current}</b></span></div>
+        <div class="work-top-actions">${languagePicker}${demo}${primary}</div>
       </header>
       <main id="content" class="workspace-content" tabindex="-1">${view}</main>
     </div>
